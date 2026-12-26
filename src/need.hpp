@@ -1,0 +1,295 @@
+// Backward DP for the cardless game: the least money with which a position can
+// still terraform with `left` production phases to come. It solves a relaxation
+// that is never harder than the real game, so money < need is a proof of failure.
+//
+// Relaxation: geometry is ignored and the first n land (ocean) tiles together
+// pay the most that any n such tiles could pay, per resource. A real position
+// that has collected less than that gets the difference as credit (see Credit).
+// Not for Helion (heat is money) or UNMI (TR action).
+//
+// A position after converting plants and heat is (temp, oxygen, oceans, plants,
+// heat, power plants, cities); TR, income and heat production follow from it.
+// Positions at the caps for power plants or cities may buy more: those pay out
+// everything they would ever yield at once, which is generous.
+#pragma once
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <thread>
+#include <vector>
+
+#include "game.hpp"
+
+namespace mars {
+
+struct Tiles {  // most that the first n tiles can pay in total
+    std::array<int, 60> land_plants{}, land_money{}, ocean_plants{}, ocean_money{};
+};
+
+// loose: the scheme of bound.cpp (every ocean area counts as an ocean).
+// Otherwise: an ocean pair pays once, and only nine areas become oceans.
+inline Tiles tile_limits(bool loose) {
+    Tiles t;
+    std::vector<int> sea, land;
+    for (int i = 0; i < kSpaces; ++i)
+        if (!board()[i].noctis) (board()[i].ocean_area ? sea : land).push_back(i);
+    auto best = [](std::vector<int> v, std::array<int, 60>& out) {
+        std::sort(v.rbegin(), v.rend());
+        int sum = 0;
+        for (size_t n = 1; n < out.size(); ++n) {
+            if (n <= v.size()) sum += v[n - 1];
+            out[n] = std::max(out[n], sum);
+        }
+    };
+    std::vector<int> v;
+    for (int i : sea) v.push_back(board()[i].plants);
+    best(v, t.ocean_plants);
+    v.clear();
+    for (int i : land) v.push_back(board()[i].plants);
+    best(v, t.land_plants);
+    if (loose) {
+        Mask all = 0;
+        for (int i : sea) all |= bit(i);
+        auto adjacent = [&](int i) { return 2 * std::popcount(board()[i].neighbours & all); };
+        std::array<int, 60> cards{}, money{};
+        for (auto [list, out] : {std::pair{&sea, &t.ocean_money}, std::pair{&land, &t.land_money}}) {
+            cards.fill(0);
+            money.fill(0);
+            v.clear();
+            for (int i : *list) v.push_back(board()[i].cards);
+            best(v, cards);
+            v.clear();
+            for (int i : *list) v.push_back(adjacent(i));
+            best(v, money);
+            for (int n = 0; n < 60; ++n) (*out)[n] = cards[n] + money[n];
+        }
+        return t;
+    }
+    for (int pick = 0; pick < 1 << sea.size(); ++pick) {
+        int n = std::popcount(unsigned(pick));
+        if (n > kMaxOceans) continue;
+        Mask oceans = 0;
+        int cards = 0, twice = 0;
+        for (size_t k = 0; k < sea.size(); ++k)
+            if (pick >> k & 1) oceans |= bit(sea[k]), cards += board()[sea[k]].cards;
+        for (size_t k = 0; k < sea.size(); ++k)
+            if (pick >> k & 1) twice += std::popcount(board()[sea[k]].neighbours & oceans);
+        t.ocean_money[n] = std::max(t.ocean_money[n], cards + twice);  // 2 M€ per pair
+        if (n < kMaxOceans) continue;
+        v.clear();
+        for (int i : land) v.push_back(board()[i].cards + 2 * std::popcount(board()[i].neighbours & oceans));
+        best(v, t.land_money);
+    }
+    return t;
+}
+
+struct Credit { int money = 0, plants = 0; };
+
+class Need {
+public:
+    static constexpr int kNever = 20000;
+
+    // Caps on power plants and cities. Past the cap the table is generous, so a
+    // low cap is valid but weak: Tharsis would live on cities bought past 6 (and power plants past 6 also flattered others).
+    const int kPower, kCities;
+
+    Need(Corp corp, bool loose, int power = 12, int cities = 0)
+        : kPower(power), kCities(cities ? cities : corp == Corp::TharsisRepublic ? 14 : 7), corp_(corp), tiles_(tile_limits(loose)) {
+        State s = new_game(corp);
+        per_ = corp == Corp::Ecoline ? 7 : 8;
+        plant_prod_ = s.plant_prod;
+        first_power_ = s.energy_prod;
+        city_income_ = corp == Corp::TharsisRepublic ? 2 : 1;
+        base_income_ = corp == Corp::TharsisRepublic ? 1 : s.money_prod;
+        for (int k = 0; k < 57; ++k) {
+            extra_plants_[k] = extra_money_[k] = 0;
+            for (int j = k; j < 58; ++j) {
+                extra_plants_[k] = std::max(extra_plants_[k], tiles_.land_plants[j + 1] - tiles_.land_plants[j]);
+                extra_money_[k] = std::max(extra_money_[k], tiles_.land_money[j + 1] - tiles_.land_money[j]);
+            }
+        }
+    }
+
+    // Adds layers until `left` production phases are covered.
+    void build(int left) {
+        while (static_cast<int>(layers_.size()) <= left) {
+            layers_.emplace_back(kSize, int16_t(kNever));
+            int r = static_cast<int>(layers_.size()) - 1;
+            std::vector<std::thread> crew;
+            for (int e = 0; e <= kPower; ++e) crew.emplace_back([this, r, e] { fill(r, e); });
+            for (auto& t : crew) t.join();
+        }
+    }
+
+    // Money needed at this moment of a generation, before power plants bought in
+    // it count for heat. `credit` is what the tiles placed could have paid more.
+    int need(const State& s, int left, Credit credit) const {
+        if (!covers(s)) return 0;  // no claim
+        P p = position(s, left);
+        p.plants += credit.plants;
+        int got = settle(p);
+        return std::max(0, layers_[left][index(p)] - got) - credit.money - s.hand;
+    }
+    bool covers(const State& s) const {
+        return std::popcount(s.cities) <= kCities;
+    }
+    int slack(const State& s, int left, Credit credit) const { return s.money - need(s, left, credit); }
+
+    // The most that the tiles on the board could have paid, minus what they did.
+    Credit credit(const State& s, int land_money, int land_plants, int ocean_money, int ocean_plants) const {
+        int k = s.oxygen + std::popcount(s.cities), more = std::popcount(s.greeneries) - s.oxygen;
+        return {tiles_.land_money[k] + more * extra_money_[k] - land_money + tiles_.ocean_money[s.oceans] - ocean_money,
+                tiles_.land_plants[k] + more * extra_plants_[k] - land_plants + tiles_.ocean_plants[s.oceans] -
+                    ocean_plants};
+    }
+
+private:
+    struct P { int temp, oxygen, oceans, plants, heat, power, cities; };
+    const size_t kSize = size_t(kPower + 1) * 20 * 15 * 10 * (kCities + 1) * 64;
+    size_t index(const P& p) const {
+        return (((((size_t(p.power) * 20 + p.temp) * 15 + p.oxygen) * 10 + p.oceans) * (kCities + 1) + p.cities) * 8 +
+                p.plants) * 8 + p.heat;
+    }
+    // Power plants past the cap give all their future heat now, which is generous.
+    P position(const State& s, int left) const {
+        int power = s.energy_prod - first_power_, over = std::max(0, power - kPower);
+        return {s.temp, s.oxygen, s.oceans, s.plants, s.heat + over * left, power - over, std::popcount(s.cities)};
+    }
+
+    int place_ocean(P& p) const {
+        if (p.oceans == kMaxOceans) return 0;
+        int n = p.oceans++;
+        p.plants += tiles_.ocean_plants[n + 1] - tiles_.ocean_plants[n];
+        return tiles_.ocean_money[n + 1] - tiles_.ocean_money[n];
+    }
+    int raise_temp(P& p) const {
+        if (p.temp == kTempSteps) return 0;
+        return ++p.temp == 15 ? place_ocean(p) : 0;
+    }
+    int place_land(P& p) const {  // call before counting the tile
+        int k = p.oxygen + p.cities;
+        p.plants += tiles_.land_plants[k + 1] - tiles_.land_plants[k];
+        return tiles_.land_money[k + 1] - tiles_.land_money[k];
+    }
+    int greenery(P& p) const {
+        int k = p.oxygen + p.cities;
+        if (p.oxygen == kMaxOxygen) {
+            p.plants += extra_plants_[k];
+            return extra_money_[k];
+        }
+        int got = place_land(p);
+        return ++p.oxygen == 8 ? got + raise_temp(p) : got;
+    }
+    // Converts all it can; returns the money gained.
+    int settle(P& p) const {
+        int got = 0;
+        for (;;) {
+            if (p.temp == kTempSteps) p.heat = 0;
+            if (p.heat >= 8) p.heat -= 8, got += raise_temp(p);
+            else if (p.plants >= per_) p.plants -= per_, got += greenery(p);
+            else return got;
+        }
+    }
+
+    void fill(int r, int e) {
+        std::vector<int16_t>& now = layers_[r];
+        const int refund = corp_ == Corp::CrediCor ? 4 : 0;
+        const int power_cost = corp_ == Corp::ThorGate ? 8 : 11;
+        const int city_extra = corp_ == Corp::TharsisRepublic ? 3 : 0;
+        for (int t = kTempSteps; t >= 0; --t)
+        for (int o = kMaxOxygen; o >= 0; --o)
+        for (int w = kMaxOceans; w >= 0; --w)
+        for (int c = kCities; c >= 0; --c)
+        // Tiles past full oxygen or past the city cap may lead to fewer plants
+        // here, an entry not final yet: repeat until nothing changes.
+        for (bool changed = true; changed;) {
+        changed = false;
+        for (int pl = per_ - 1; pl >= 0; --pl)
+        for (int h = t == kTempSteps ? 0 : 7; h >= 0; --h) {
+            const P at{t, o, w, pl, h, e, c};
+            int best = kNever;
+            if (t == kTempSteps && o == kMaxOxygen && w == kMaxOceans) {
+                now[index(at)] = 0;
+                continue;
+            }
+            auto buy = [&](P p, int cost, int got) {
+                got += settle(p);
+                best = std::min(best, std::max(cost, now[index(p)] + cost - got));
+            };
+            if (t < kTempSteps) {
+                P p = at;
+                int got = raise_temp(p);
+                buy(p, 14, got);
+            }
+            if (w < kMaxOceans) {
+                P p = at;
+                int got = place_ocean(p);
+                buy(p, 18, got);
+            }
+            {  // also with oxygen full, for the tile's bonus
+                P p = at;
+                int got = greenery(p);
+                buy(p, 23, got + refund);
+            }
+            if (c < kCities) {
+                P p = at;
+                int got = place_land(p);
+                ++p.cities;
+                buy(p, 25, got + refund + city_extra);
+            } else {  // beyond the cap
+                P p = at;
+                p.plants += extra_plants_[o + c];
+                buy(p, 25, extra_money_[o + c] + refund + city_extra + r * city_income_);
+            }
+            if (e == kPower && r > 1 && t < kTempSteps) {
+                P p = at;
+                p.heat += r - 1;
+                buy(p, power_cost, 0);
+            }
+            if (r > 0) {
+                int income = kSoloStartTr + t + o + w + base_income_ + c * city_income_;
+                P p = at;
+                p.heat += e + first_power_ + (t >= 3) + (t >= 5);
+                p.plants += plant_prod_;
+                income += settle(p);
+                // Power plants can as well be bought last: they pay nothing now.
+                for (int more = 0; e + more <= kPower; ++more) {
+                    p.power = e + more;
+                    int cost = more * power_cost;
+                    best = std::min(best, cost + std::max(0, layers_[r - 1][index(p)] - income));
+                    if (t == kTempSteps) break;
+                }
+            }
+            if (best < now[index(at)]) now[index(at)] = int16_t(best), changed = true;
+        }
+        }
+    }
+
+    Corp corp_;
+    Tiles tiles_;
+    int per_, plant_prod_, first_power_, city_income_, base_income_;
+    std::array<int, 60> extra_plants_{}, extra_money_{};
+    std::vector<std::vector<int16_t>> layers_;
+};
+
+// What the tiles placed between two positions paid. At most one land tile, and
+// it comes before the ocean it may trigger.
+struct Paid {
+    int land_money = 0, land_plants = 0, ocean_money = 0, ocean_plants = 0;
+    void add(const State& before, const State& after) {
+        Mask land = (after.greeneries | after.cities) & ~(before.greeneries | before.cities);
+        Mask sea = after.ocean_tiles & ~before.ocean_tiles;
+        for (; land; land &= land - 1) {
+            const Space& p = board()[std::countr_zero(land)];
+            land_money += p.cards + 2 * std::popcount(p.neighbours & before.ocean_tiles);
+            land_plants += p.plants;
+        }
+        for (; sea; sea &= sea - 1) {
+            const Space& p = board()[std::countr_zero(sea)];
+            ocean_money += p.cards + 2 * std::popcount(p.neighbours & before.ocean_tiles);
+            ocean_plants += p.plants;
+        }
+    }
+};
+
+}  // namespace mars

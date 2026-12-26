@@ -1,0 +1,9 @@
+.venv/
+build/
+runs/
+__pycache__/
+# Training data and nets, except the net the search uses
+data/*
+!data/w40.bin
+# Rulebook (copyrighted, large)
+TMRULESFINAL.pdf
