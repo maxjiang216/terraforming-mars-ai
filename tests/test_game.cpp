@@ -46,6 +46,13 @@ int main() {
     int tr = full.tr;
     CHECK(apply(full, Action::ConvertPlants) && full.tr == tr && std::popcount(full.greeneries) == 1);
 
+    State r = new_game(Corp::RobinsonIndustries);
+    CHECK(!apply(r, Action::UnmiRaiseTr) && apply(r, Action::RaisePlants));
+    CHECK(r.money == 43 && r.plant_prod == 1 && !apply(r, Action::RaiseHeat));  // once per generation
+    produce(r);
+    CHECK(r.plants == 1 && !apply(r, Action::RaisePlants) && apply(r, Action::RaiseSteel));  // lowest only
+    CHECK(!apply(h, Action::RaiseMoney));
+
     int oceans = 0, volcanoes = 0;
     for (int i = 0; i < kSpaces; ++i) {
         const Space& a = board()[i];

@@ -14,23 +14,34 @@ The user wants cards tried as complements to good things, not forced alone; stee
 (play matching cards after the metal arrives). The user approved
 retraining the net (2026-12-26): new files, keep `data/w40.bin`.
 
-## New direction (user, 2026-12-26): corporations of the Prelude expansion
-Not started. First settle with the user:
-- Only the corporations, or the prelude cards too? In that expansion every player also starts with 2 prelude cards out of 4, so with "ideal luck" they would
-  speed things up a lot, and results would not compare with those below. Valley Trust needs prelude cards in any case.
-- With project cards, without, or both? And the solo rules: the deadline is gen 12 with preludes, not 14 (from memory, check the rulebook).
+## Current direction (user, 2026-12-26): win solo whatever the luck, with a simple plan, using Prelude corporations and no cards
+**Goal**: a relatively simple strategy that wins by gen 14 no matter the luck. Without cards the only luck in play is the neutral setup (and which
+corporation is dealt). Robinson Industries interests the user most. Only the corporations are used, no Prelude cards: the rulebook allows that,
+and the limit is 12 generations only with Prelude cards. Valley Trust is left out (its first action needs Prelude cards).
+Start values and abilities were checked against the open-source code, not yet in the user's app.
 
-The five corporations, **from memory, to be checked against the user's app before coding**: Cheung Shing MARS (44 M€, 3 M€ production, building tags cost 2 less),
-Point Luna (38 M€, 1 titanium production, a card per Earth tag played, its own included), Robinson Industries (47 M€, action: 4 M€ raises one of the lowest productions by 1),
-Valley Trust (37 M€, science tags cost 2 less, first action: draw 3 preludes, play one), Vitor (45 M€, first action: fund an award for free, which solo has not;
-3 M€ per card played with VP that are not negative). `cards.html` has none of them.
+| Corp (number) | Bound | Found |
+|---|---|---|
+| Cheung Shing MARS (12) | 15 | 16 |
+| Point Luna (13) | 17 | 18 |
+| Robinson Industries (14) | **14 not ruled out** (slack 2) | **15** |
+| Vitor (15) | 16 | 17 |
 
-What it touches:
-- `Corp` in `src/game.hpp`, `new_game`, `corp_name`, starting tags and effects in `src/cardgame.cpp`, `tools/check_line.py` (own rules), `src/bound.cpp`, `src/need.hpp`.
-- **Trap**: the nets take one input per corporation (`src/az.cpp:77`, loop to `Corp::Count`), so new entries shift every input after it and break
-  `data/w40.bin` and `data/alpha_net.bin`. Keep 12 inputs for those nets, or train new ones. Append new corporations after Teractor, before `Count`; saved lines store the number.
-- Do not rebuild `build/` programs that a running training job uses, and coordinate with the other chat, which works on `src/az.cpp` and `train/`.
-- Without cards most of them are simple: Robinson Industries needs a real change (action once per generation, any production), the others are close to a money and production start.
+- Games: `lines/cardless/prelude/`, from `build/solve 2000 2 <corp>`, all audited. They use the one favourable neutral setup (costs 0, 2, 1, 3).
+  The bounds ignore neutral tiles, so they hold for every setup. Tested, not proved, like the others.
+- `Corp::All` and `Action::All` include the new corporations and Robinson's six `raise-*` moves; they come after `Count` on purpose, since saved nets
+  and card move numbers depend on `Count`. The card engine does not know their abilities: without cards only.
+- `State::unmi_used` also marks Robinson's action as used.
+- `build/raises 14 0 9 6 1`: Robinson's table over all schedules of raises, 82 s, about 2 GB. The rule in it is slightly generous. Equal to the best of all
+  97 and 377 schedules for targets 4 and 5. Given schedules: `build/raises 14 0 4 6 1 hhpmddhhpmddh` (slack -10). Slack 2 means open, not possible.
+- **Trap**: `Need` built the usual way does not know Robinson's action, so `build/exact`, `test_need` and `test_need_lines` are wrong for corporation 14.
+
+Next:
+1. Make `best_schedule_slack` report the schedules with slack 0 or more (only -10 found by hand so far), and tighten it, e.g. energy one generation later, the real
+   lowest-production rule. If it drops below 0, gen 14 is ruled out for Robinson.
+2. If not: forward search for a gen 14 win with those schedules fixed (table per schedule, as `Need::raises`).
+3. With a win: check it on every neutral setup (`layouts()` in `src/exact_search.hpp`), then simplify it to rules for playing by hand.
+4. Without one: a gen 15 plan plus a few cards; that needs testing on many random deals.
 
 ## State
 **Running: `alpha-gpu`** (log `runs/alpha-gpu-3.log`, started 2026-12-26 about 18:20), rounds 16 to 30, 4 to 5 minutes each, all 20 threads at low

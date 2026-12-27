@@ -68,8 +68,8 @@ static int trace_cardless(std::ifstream& in, const std::string& first) {
             int row = 0, column = 0, a = 0, spot = -1;
             const State before = g.s;
             if (name != word) std::sscanf(word.c_str() + name.size(), "@%d,%d", &row, &column);
-            while (a < static_cast<int>(Action::Count) && name != action_name(static_cast<Action>(a))) ++a;
-            if (a == static_cast<int>(Action::Count)) return 1;
+            while (a < static_cast<int>(Action::All) && name != action_name(static_cast<Action>(a))) ++a;
+            if (a == static_cast<int>(Action::All)) return 1;
             bool found = false;
             for (int k = 0; !found; ++k) {  // the choice that lands on the recorded space
                 State next = g.s;

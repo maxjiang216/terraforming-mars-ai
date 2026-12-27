@@ -28,6 +28,17 @@ bool pay_project(State& s, int cost) {
     return true;
 }
 
+// Robinson Industries' action; prod is one of the six productions of s.
+bool raise_lowest(State& s, int16_t& prod) {
+    if (s.corp != Corp::RobinsonIndustries || s.unmi_used) return false;
+    if (prod > std::min({s.money_prod, s.steel_prod, s.titanium_prod, s.plant_prod, s.energy_prod, s.heat_prod}))
+        return false;
+    if (!pay(s, 4)) return false;
+    ++prod;
+    s.unmi_used = true;
+    return true;
+}
+
 // Puts the tile on the board and pays out bonuses.
 void put_tile(State& s, Tile tile, int i) {
     const Space& space = board()[i];
@@ -76,14 +87,16 @@ const char* corp_name(Corp c) {
     static const char* names[] = {
         "CrediCor", "Ecoline", "Helion", "Interplanetary Cinematics", "Inventrix",
         "Mining Guild", "PhoboLog", "Tharsis Republic", "ThorGate",
-        "United Nations Mars Initiative", "Saturn Systems", "Teractor"};
+        "United Nations Mars Initiative", "Saturn Systems", "Teractor",
+        "Cheung Shing MARS", "Point Luna", "Robinson Industries", "Vitor"};
     return names[static_cast<int>(c)];
 }
 
 const char* action_name(Action a) {
     static const char* names[] = {"power-plant", "asteroid", "aquifer", "greenery",
                                   "city", "plants->greenery", "heat->temp",
-                                  "unmi-tr", "sell-card"};
+                                  "unmi-tr", "sell-card", "raise-money", "raise-steel",
+                                  "raise-titanium", "raise-plants", "raise-energy", "raise-heat"};
     return names[static_cast<int>(a)];
 }
 
@@ -207,7 +220,11 @@ State new_game(Corp corp) {
         case Corp::Unmi: s.money = 40; break;
         case Corp::SaturnSystems: s.money = 42; s.titanium_prod = 1; s.money_prod = 1; break;  // own Jovian tag
         case Corp::Teractor: s.money = 60; break;
-        case Corp::Count: break;
+        case Corp::CheungShingMars: s.money = 44; s.money_prod = 3; break;
+        case Corp::PointLuna: s.money = 38; s.titanium_prod = 1; s.hand = 1; break;  // a card for its own Earth tag
+        case Corp::RobinsonIndustries: s.money = 47; break;
+        case Corp::Vitor: s.money = 48; break;  // 45, and 3 for its own VP icon
+        case Corp::All: break;
     }
     return s;
 }
@@ -268,7 +285,13 @@ bool apply(State& s, Action a, int choice, int* placed) {
             --s.hand;
             ++s.money;
             return true;
-        case Action::Count: break;
+        case Action::RaiseMoney: return raise_lowest(s, s.money_prod);
+        case Action::RaiseSteel: return raise_lowest(s, s.steel_prod);
+        case Action::RaiseTitanium: return raise_lowest(s, s.titanium_prod);
+        case Action::RaisePlants: return raise_lowest(s, s.plant_prod);
+        case Action::RaiseEnergy: return raise_lowest(s, s.energy_prod);
+        case Action::RaiseHeat: return raise_lowest(s, s.heat_prod);
+        case Action::All: break;
     }
     return false;
 }

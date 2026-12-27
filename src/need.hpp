@@ -20,6 +20,8 @@
 #include <array>
 #include <atomic>
 #include <bit>
+#include <map>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -110,6 +112,13 @@ public:
     const int kMissed;  // UNMI: most skipped TR actions told apart
     const int horizon;  // UNMI: the target generation
     int threads = 4;
+    // Robinson Industries: what its action raises in each generation, from the
+    // first: p plants, m money, h heat (energy counts as heat, one generation
+    // early, which is generous), d steel or titanium, - nothing. The table is
+    // then for that schedule and `horizon` only, and the lowest-production rule
+    // is up to the caller. Only slack at the start of the game makes sense.
+    std::string raises;
+    bool keep_layers = true;  // false: only the last two, enough for slack at the start
 
     Need(Corp corp, bool loose, int power = 0, int cities = 0, int target = 14)
         : kPower(power ? power : corp == Corp::Helion || corp == Corp::Unmi ? 9 : 12),
@@ -142,10 +151,70 @@ public:
                 crew.emplace_back([&, r] {
                     for (int j; (j = job++) < jobs;)
                         if (corp_ == Corp::Helion) fill_helion(r, j);
-                        else fill(r, j % (kPower + 1), j / (kPower + 1));
+                        else fill(layers_[r], {scheduled(r)}, r, j % (kPower + 1), j / (kPower + 1));
                 });
             for (auto& t : crew) t.join();
+            if (!keep_layers && r) std::vector<int16_t>().swap(layers_[r - 1]);
         }
+    }
+
+    // Robinson Industries with free choice: raises made so far (steel and titanium
+    // together, energy and heat together).
+    struct Raised {
+        int plants = 0, money = 0, heat = 0, metal = 0;
+        auto operator<=>(const Raised&) const = default;
+    };
+    // What may come next, by a rule no stricter than the real one: plants, steel
+    // and titanium production rise only by the action, so they show how low the
+    // lowest production is.
+    static std::vector<Raised> next_raises(Raised a) {
+        const int low = std::min(a.plants, a.metal / 2);
+        std::vector<Raised> out = {a};
+        if (a.plants <= a.metal / 2) out.push_back({a.plants + 1, a.money, a.heat, a.metal});
+        if (a.money <= low) out.push_back({a.plants, a.money + 1, a.heat, a.metal});
+        if (a.heat < 2 * (low + 1)) out.push_back({a.plants, a.money, a.heat + 1, a.metal});
+        if (a.metal < 2 * (a.plants + 1)) out.push_back({a.plants, a.money, a.heat, a.metal + 1});
+        return out;
+    }
+    // Slack at the start for the best schedule of raises, all of them covered.
+    int best_schedule_slack() {
+        std::vector<std::vector<Raised>> reach = {{Raised{}}};  // before each generation's raise
+        while (int(reach.size()) < horizon) {
+            std::vector<Raised> next;
+            for (Raised a : reach.back())
+                for (Raised b : next_raises(a)) next.push_back(b);
+            std::sort(next.begin(), next.end());
+            next.erase(std::unique(next.begin(), next.end()), next.end());
+            reach.push_back(std::move(next));
+        }
+        std::map<Raised, std::vector<int16_t>> later, now;
+        reach.back() = {Raised{}};  // the last generation has no production, so raises made do not matter
+        for (int r = 0; r < horizon; ++r) {
+            now.clear();
+            const std::vector<Raised>& states = reach[horizon - 1 - r];
+            std::vector<std::pair<std::vector<int16_t>*, std::vector<Next>>> work;
+            for (Raised a : states) {
+                auto& table = now[a];
+                table.assign(kSize, int16_t(kNever));
+                std::vector<Next> nexts;
+                if (r > 0)
+                    for (Raised b : next_raises(a))
+                        nexts.push_back({&later.at(r == 1 ? Raised{} : b), b.plants, b.money, b.heat, b == a ? 0 : 4});
+                work.push_back({&table, std::move(nexts)});
+            }
+            std::atomic<size_t> job{0};
+            std::vector<std::thread> crew;
+            for (int t = 0; t < threads; ++t)
+                crew.emplace_back([&] {
+                    for (size_t j; (j = job++) < work.size() * (kPower + 1);)
+                        fill(*work[j / (kPower + 1)].first, work[j / (kPower + 1)].second, r, int(j % (kPower + 1)), 0);
+                });
+            for (auto& t : crew) t.join();
+            later.swap(now);
+        }
+        const State s = new_game(corp_);
+        P p = position(s, horizon - 1);
+        return s.money - later.at({})[index(p)];
     }
 
     // Money needed at this moment of a generation, before power plants bought in
@@ -238,8 +307,26 @@ private:
         }
     }
 
-    void fill(int r, int e, int missed) {
-        std::vector<int16_t>& now = layers_[r];
+    // The table one production later, with the raises of Robinson Industries that
+    // production includes and what this generation's raise costs.
+    struct Next {
+        const std::vector<int16_t>* table = nullptr;
+        int plants = 0, money = 0, heat = 0, cost = 0;
+    };
+    Next scheduled(int r) const {
+        Next n;
+        n.table = r > 0 ? &layers_[r - 1] : nullptr;
+        for (int g = 0; g < horizon - r && g < int(raises.size()); ++g) {
+            n.plants += raises[g] == 'p';
+            n.money += raises[g] == 'm';
+            n.heat += raises[g] == 'h';
+            n.cost = g + 1 == horizon - r && raises[g] != '-' ? 4 : 0;
+        }
+        return n;
+    }
+
+    // One power plant count of one table; power counts do not depend on each other.
+    void fill(std::vector<int16_t>& now, const std::vector<Next>& nexts, int r, int e, int missed) {
         const int refund = corp_ == Corp::CrediCor ? 4 : 0;
         const int power_cost = corp_ == Corp::ThorGate ? 8 : 11;
         const int city_extra = corp_ == Corp::TharsisRepublic ? 3 : 0;
@@ -293,22 +380,22 @@ private:
                 p.heat += r - 1;
                 buy(p, power_cost, 0);
             }
-            if (r > 0) {
-                int income = kSoloStartTr + t + o + w + base_income_ + c * city_income_;
+            if (r > 0) for (const Next& next : nexts) {
+                int income = kSoloStartTr + t + o + w + base_income_ + next.money + c * city_income_;
                 P p = at;
-                p.heat += e + first_power_ + (t >= 3) + (t >= 5);
-                p.plants += plant_prod_;
+                p.heat += e + first_power_ + next.heat + (t >= 3) + (t >= 5);
+                p.plants += plant_prod_ + next.plants;
                 income += settle(p);
                 const bool unmi = corp_ == Corp::Unmi;
                 if (unmi) income += horizon - r - 1 - missed;  // TR actions used before
                 // Power plants can as well be bought last: they pay nothing now.
                 for (int more = 0; e + more <= kPower; ++more) {
                     p.power = e + more;
-                    int cost = more * power_cost;
-                    best = std::min(best, cost + 3 * unmi + std::max(0, layers_[r - 1][index(p)] - income - unmi));
+                    int cost = more * power_cost + next.cost;
+                    best = std::min(best, cost + 3 * unmi + std::max(0, (*next.table)[index(p)] - income - unmi));
                     if (unmi) {  // skipping the TR action
                         p.missed = std::min(missed + 1, kMissed);
-                        best = std::min(best, cost + std::max(0, layers_[r - 1][index(p)] - income));
+                        best = std::min(best, cost + std::max(0, (*next.table)[index(p)] - income));
                         p.missed = missed;
                     }
                     if (t == kTempSteps) break;

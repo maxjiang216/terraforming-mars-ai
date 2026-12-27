@@ -26,7 +26,7 @@ struct Hash {
         uint64_t h = 1469598103934665603ULL;
         for (int v : {int(s.money), int(s.heat), int(s.plants), int(s.energy),
                       int(s.money_prod), int(s.plant_prod), int(s.energy_prod),
-                      int(s.heat_prod), int(s.temp), int(s.oxygen), int(s.oceans),
+                      int(s.heat_prod), int(s.steel_prod), int(s.titanium_prod), int(s.temp), int(s.oxygen), int(s.oceans),
                       int(s.tr), int(s.hand),
                       int(s.tr_raised), int(s.unmi_used)})
             h = (h ^ static_cast<uint64_t>(v)) * 1099511628211ULL;
@@ -42,13 +42,18 @@ struct Node {
     std::vector<Move> moves;  // taken in the parent's generation
 };
 
+// Worth of steel and titanium production to Robinson Industries: no use in
+// itself, but its action can only raise the lowest productions.
+double g_unlock = 5;
+
 double heuristic(const State& s) {
     // Heat only matters while temperature can still rise, and only as much as is needed.
     int heat_needed = 8 * (mars::kTempSteps - s.temp);
     double heat = std::min<int>(s.heat + s.energy, heat_needed);
     double heat_prod = heat_needed > s.heat + s.energy ? s.heat_prod + s.energy_prod : 0;
     return -18.0 * s.steps_left() + s.money + 1.5 * heat + 2.5 * s.plants +
-           5.0 * (s.tr + s.money_prod) + s.hand + 7.0 * heat_prod + 14.0 * s.plant_prod;
+           5.0 * (s.tr + s.money_prod) + s.hand + 7.0 * heat_prod + 14.0 * s.plant_prod +
+           (s.corp == mars::Corp::RobinsonIndustries ? g_unlock * (s.steel_prod + s.titanium_prod) : 0);
 }
 
 struct Result {
@@ -71,7 +76,7 @@ Result search(mars::Corp corp, size_t width, std::vector<Node>& nodes) {
                 auto [state, moves] = std::move(stack.back());
                 stack.pop_back();
                 if (!seen.insert(state).second) continue;
-                for (int a = 0; a < static_cast<int>(Action::Count); ++a) {
+                for (int a = 0; a < static_cast<int>(Action::All); ++a) {
                     Action action = static_cast<Action>(a);
                     int choices = mars::places_tile(action) ? g_choices : 1;
                     for (int k = 0; k < choices; ++k) {
@@ -84,6 +89,7 @@ Result search(mars::Corp corp, size_t width, std::vector<Node>& nodes) {
                 }
                 State after = state;
                 mars::produce(after);
+                after.steel = after.titanium = 0;  // no use without cards
                 if (state.terraformed()) {
                     int vp = mars::final_vp(after);
                     if (!best.found || vp > best.vp) best = {true, gen, vp, index, moves};
@@ -149,12 +155,13 @@ void print_line(mars::Corp corp, const Result& r, const std::vector<Node>& nodes
 
 }  // namespace
 
-// Usage: solve [beam_width] [spaces per tile] [corporation index, to print its line]
+// Usage: solve [beam_width] [spaces per tile] [corporation index, to print its line] [unlock value]
 int main(int argc, char** argv) {
     size_t width = argc > 1 ? std::strtoul(argv[1], nullptr, 10) : 2000;
     g_choices = argc > 2 ? std::atoi(argv[2]) : 2;
     int show = argc > 3 ? std::atoi(argv[3]) : -1;
-    for (int c = 0; c < static_cast<int>(mars::Corp::Count); ++c) {
+    if (argc > 4) g_unlock = std::atof(argv[4]);
+    for (int c = 0; c < static_cast<int>(mars::Corp::All); ++c) {
         if (show >= 0 && c != show) continue;
         std::vector<Node> nodes;
         Result r = search(static_cast<mars::Corp>(c), width, nodes);

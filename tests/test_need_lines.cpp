@@ -41,12 +41,12 @@ int main(int argc, char** argv) {
                     return -1;
                 };
                 int a = 0, spot = spot_at('@'), sea = spot_at('+');
-                while (a < int(Action::Count) && name != action_name(Action(a))) ++a;
+                while (a < int(Action::All) && name != action_name(Action(a))) ++a;
                 State next = s;
                 bool found = false;
-                if (a < int(Action::Count) && sea < 0) {  // the engine's own choice for a bonus ocean
+                if (a < int(Action::All) && sea < 0) {  // the engine's own choice for a bonus ocean
                     for (int k = 0, at = -1; !found && apply(next = s, Action(a), k, &at); ++k) found = spot < 0 || at == spot;
-                } else if (a < int(Action::Count)) {
+                } else if (a < int(Action::All)) {
                     results(s, Action(a), [&](const State& c, Move m) { if (m.spot == spot && m.sea == sea) next = c, found = true; });
                 }
                 if (!found) { std::printf(" ILLEGAL %s\n", word.c_str()); return 1; }

@@ -270,10 +270,9 @@ S start() {
         s.v[MoneyProd] = 2;
         city(s);
     } else {
-        s.v[Money] = real.money * kUnit;
+        s.v[Money] = (real.money + real.hand) * kUnit;  // starting cards are sold
         gain_plants(s, real.plants);
     }
-    if (g_corp == Corp::Inventrix) s.v[Money] += 3 * kUnit;  // three starting cards, sold
     return s;
 }
 

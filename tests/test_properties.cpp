@@ -45,7 +45,7 @@ void check_state(const State& s, int unmi_raises) {
 void random_playout(unsigned seed) {
     g_seed = seed;
     std::mt19937 rng(seed);
-    Corp corp = static_cast<Corp>(rng() % static_cast<int>(Corp::Count));
+    Corp corp = static_cast<Corp>(rng() % static_cast<int>(Corp::All));
     State s = new_game(corp);
     int unmi_raises = 0;
     check_state(s, unmi_raises);
@@ -55,7 +55,7 @@ void random_playout(unsigned seed) {
     for (int generation = 0; generation < 60; ++generation) {
         if (rich) s.money += 100;
         for (int tries = 0; tries < 40; ++tries) {
-            Action a = static_cast<Action>(rng() % static_cast<int>(Action::Count));
+            Action a = static_cast<Action>(rng() % static_cast<int>(Action::All));
             int choice = rng() % 4 ? 0 : rng() % kSpaces;
             State before = s;
             int placed = -1;

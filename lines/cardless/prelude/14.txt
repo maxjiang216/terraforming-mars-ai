@@ -1,0 +1,17 @@
+14 Robinson Industries              gen 15  vp 72
+  neutral setup card costs: 0 2 1 3
+  gen  1: raise-heat asteroid asteroid asteroid
+  gen  2: raise-energy asteroid
+  gen  3: raise-money asteroid
+  gen  4: raise-plants heat->temp asteroid
+  gen  5: raise-steel aquifer@5,5
+  gen  6: raise-titanium heat->temp aquifer@5,6
+  gen  7: raise-plants aquifer@5,4 plants->greenery@4,5 asteroid
+  gen  8: raise-money heat->temp aquifer@4,8
+  gen  9: raise-energy plants->greenery@4,4 asteroid asteroid
+  gen 10: raise-steel heat->temp asteroid asteroid
+  gen 11: greenery@4,6 aquifer@6,7 plants->greenery@5,7 aquifer@6,8 raise-titanium
+  gen 12: raise-plants heat->temp greenery@5,8 plants->greenery@4,3 greenery@5,9
+  gen 13: greenery@4,2 greenery@5,2 plants->greenery@6,2
+  gen 14: heat->temp greenery@6,3 greenery@6,4 plants->greenery@6,5
+  gen 15: heat->temp city@7,6 greenery@7,7 aquifer@2,6 sell-card sell-card aquifer@1,4

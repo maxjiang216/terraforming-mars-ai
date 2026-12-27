@@ -278,6 +278,11 @@ CORPS = {
     "United Nations Mars Initiative": dict(stock={MC: 40}, tags=["earth"]),
     "Saturn Systems": dict(stock={MC: 42}, prod={TI: 1, MC: 1}, tags=["jovian"]),
     "Teractor": dict(stock={MC: 60}, tags=["earth"]),
+    # Prelude expansion, without cards only.
+    "Cheung Shing MARS": dict(stock={MC: 44}, prod={MC: 3}, tags=["building"]),
+    "Point Luna": dict(stock={MC: 38}, prod={TI: 1}, hand=1, tags=["space", "earth"]),
+    "Robinson Industries": dict(stock={MC: 47}),
+    "Vitor": dict(stock={MC: 45 + 3}, tags=["earth"]),
 }
 
 
@@ -746,6 +751,13 @@ class Audit:
                  and self.tr > self.tr_at_start, "corporation action not available")
             self.pay(3)
             self.tr += 1
+            self.unmi_used = True
+        elif move.startswith("raise-"):
+            r = {"money": MC, "steel": ST, "titanium": TI, "plants": PL, "energy": EN, "heat": HE}[move[6:]]
+            need(self.corp == "Robinson Industries" and not self.unmi_used, "corporation action not available")
+            need(self.prod[r] == min(self.prod), "not one of the lowest productions")
+            self.pay(4)
+            self.prod[r] += 1
             self.unmi_used = True
         elif move == "sell-card":
             need(self.free, "no card to sell")

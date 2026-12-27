@@ -72,6 +72,9 @@ build/polish: tools/polish.cpp $(CARD_DEPS) | build
 build/test_need: tests/test_need.cpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
 	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ tests/test_need.cpp src/game.cpp src/board.cpp
 
+build/raises: src/raises.cpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ src/raises.cpp src/game.cpp src/board.cpp
+
 build/exact: src/exact.cpp src/exact_search.hpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
 	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ src/exact.cpp src/game.cpp src/board.cpp
 

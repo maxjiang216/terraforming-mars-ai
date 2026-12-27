@@ -16,12 +16,19 @@ constexpr int kSoloStartTr = 14;
 
 enum class Corp : uint8_t {
     CrediCor, Ecoline, Helion, InterplanetaryCinematics, Inventrix, MiningGuild,
-    PhoboLog, TharsisRepublic, ThorGate, Unmi, SaturnSystems, Teractor, Count
+    PhoboLog, TharsisRepublic, ThorGate, Unmi, SaturnSystems, Teractor, Count,
+    // Prelude expansion, without cards only (the card engine does not know their
+    // abilities). They come after Count because saved nets have one input per
+    // corporation below it.
+    CheungShingMars = Count, PointLuna, RobinsonIndustries, Vitor, All
 };
 
 enum class Action : uint8_t {
     PowerPlant, Asteroid, Aquifer, Greenery, City, ConvertPlants, ConvertHeat,
-    UnmiRaiseTr, SellCard, Count
+    UnmiRaiseTr, SellCard, Count,
+    // Robinson Industries: 4 M€ raise one of the lowest productions, once per
+    // generation. After Count, because the numbers of card moves start there.
+    RaiseMoney = Count, RaiseSteel, RaiseTitanium, RaisePlants, RaiseEnergy, RaiseHeat, All
 };
 
 struct State {
@@ -32,7 +39,8 @@ struct State {
     uint8_t hand = 0, generation = 1;
     Mask ocean_tiles = 0, greeneries = 0, cities = 0, neutral_greeneries = 0, neutral_cities = 0;
     Mask special_tiles = 0;  // placed by cards; ours, but neither greenery nor city
-    bool tr_raised = false, unmi_used = false;
+    bool tr_raised = false;
+    bool unmi_used = false;  // the corporation's action (UNMI, Robinson Industries) was used this generation
     Corp corp = Corp::CrediCor;
 
     bool terraformed() const {
