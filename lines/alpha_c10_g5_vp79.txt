@@ -1,7 +1,0 @@
-corporation: Saturn Systems
-gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Investment Loan], [Optimal Aerobraking], [Business Contacts], [Olympus Conference], [Invention Contest], [Imported GHG], [Convoy From Europa], [Technology Demonstration], [Flooding], [Research], [Local Heat Trapping], plants->greenery, [Nuclear Zone], [Cartel], pass,
-gen 2: buy, buy, pass, [Restricted Area], [Imported Hydrogen], plants->greenery, use[Restricted Area], [Quantum Extractor], [Mass Converter], [Import of Advanced GHG], heat->temp, pass,
-gen 3: buy, buy, buy, pass, [Big Asteroid], [Asteroid], [Deimos Down], heat->temp, use[Restricted Area], [Ore Processor], use[Ore Processor], heat->temp, pass,
-gen 4: buy, buy, pass, [Giant Ice Asteroid], use[Ore Processor], [Towing A Comet], heat->temp, heat->temp, plants->greenery, use[Restricted Area], [Comet], [Mineral Deposit], [Lagrange Observatory], [Steelworks], use[Steelworks], pass,
-gen 5: buy, buy, buy, pass, [Anti-Gravity Technology], [Large Convoy], [Mining Expedition], [Media Archives], use[Steelworks], [Mangrove], use[Ore Processor], [Plantation], heat->temp, heat->temp, [AI Central], use[AI Central], [Imported Nitrogen], plants->greenery, [Special Design], [Immigrant City], plants->greenery, use[Restricted Area], [Interstellar Colony Ship], pass,
-terraformed in generation 5, VP 79

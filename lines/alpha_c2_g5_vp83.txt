@@ -1,7 +1,0 @@
-corporation: Helion
-gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Investment Loan], [Optimal Aerobraking], [Business Contacts], [Olympus Conference], [Technology Demonstration], [Asteroid], [Imported Hydrogen], [Invention Contest], [Convoy From Europa], [Research], [Imported GHG], [Nuclear Zone], plants->greenery, [Restricted Area], [Flooding], use[Restricted Area], [Cartel], pass,
-gen 2: buy, buy, buy, pass, [Quantum Extractor], [Mass Converter], [Import of Advanced GHG], [Ice Asteroid], plants->greenery, use[Restricted Area], [Lagrange Observatory], [Comet], pass,
-gen 3: buy, buy, pass, [Giant Ice Asteroid], [Anti-Gravity Technology], [Media Archives], [Big Asteroid], [Deimos Down], use[Restricted Area], [AI Central], use[AI Central], [Mineral Deposit], [Steelworks], use[Steelworks], pass,
-gen 4: buy, buy, pass, [Towing A Comet], use[Steelworks], [Strip Mine], use[AI Central], [Lava Flows], [Corporate Stronghold], plants->greenery, use[Restricted Area], heat->temp, heat->temp, [Ore Processor], use[Ore Processor], pass,
-gen 5: buy, buy, buy, buy, pass, use[Steelworks], [Research Outpost], heat->temp, [Mangrove], [Mining Expedition], [Shuttles], [Plantation], use[AI Central], [Space Station], [Imported Nitrogen], [Large Convoy], [Interstellar Colony Ship], heat->temp, use[Restricted Area], [Hired Raiders], [Development Center], use[Development Center], asteroid, [Trans-Neptune Probe], plants->greenery, [Rad-Chem Factory], pass,
-terraformed in generation 5, VP 83

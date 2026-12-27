@@ -1,0 +1,8 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Investment Loan], [Convoy From Europa], [Giant Ice Asteroid], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Business Contacts], [Imported GHG], [Imported Hydrogen], [Olympus Conference], [Invention Contest], [Flooding], [Cartel], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Ice Asteroid], [Restricted Area], plants->greenery, [Local Heat Trapping], plants->greenery, [Research], [Quantum Extractor], [Hired Raiders], [Import of Advanced GHG], [Mass Converter], heat->temp, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Towing A Comet], [Asteroid], [Deimos Down], use[Restricted Area], [Steelworks], use[Steelworks], heat->temp, heat->temp, pass,
+gen 5: buy, buy, buy, buy, pass, use[Steelworks], [Research Outpost], [Anti-Gravity Technology], [Mining Expedition], heat->temp, [Ore Processor], use[Ore Processor], [Mangrove], [Mineral Deposit], use[Restricted Area], [Lagrange Observatory], [Media Archives], [AI Central], use[AI Central], [Plantation], plants->greenery, [Miranda Resort], pass,
+gen 6: buy, buy, buy, buy, pass, use[Steelworks], [Ironworks], use[Ore Processor], heat->temp, [Shuttles], [Space Station], [Large Convoy], [Imported Nitrogen], heat->temp, use[AI Central], [Solar Wind Power], [Interstellar Colony Ship], [Development Center], use[Development Center], [Business Network], use[Business Network], [Trans-Neptune Probe], [Inventors' Guild], use[Inventors' Guild], plants->greenery, use[Restricted Area], [Breathing Filters], [Farming], [Nitrogen-Rich Asteroid], [Noctis City], pass,
+terraformed in generation 6, VP 94

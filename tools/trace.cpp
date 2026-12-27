@@ -112,25 +112,9 @@ static int trace_cardless(std::ifstream& in, const std::string& first) {
     return 0;
 }
 
-int main(int argc, char** argv) {
-    std::ifstream in(argc > 1 ? argv[1] : "");
+// Plays the moves of a saved game. False if the engine finds one illegal.
+static bool run(std::ifstream& in, Game& g, bool show) {
     std::string line;
-    if (!std::getline(in, line)) return 1;
-    if (line.rfind("corporation: ", 0) != 0) return trace_cardless(in, line);
-    std::string corp = line.substr(line.find(": ") + 2);
-    int c = 0;
-    while (c < static_cast<int>(Corp::Count) && corp != corp_name(static_cast<Corp>(c))) ++c;
-    if (c == static_cast<int>(Corp::Count)) return 1;
-    Game g = new_card_game(static_cast<Corp>(c));
-    const auto& costs = best_neutral_layout().costs;
-    std::printf("{\"corp\":\"%s\",\"cardless\":false,\"neutral_costs\":[%d,%d,%d,%d],\"actions\":[", corp.c_str(), costs[0], costs[1],
-                costs[2], costs[3]);
-    bool first = true;
-    for (const Card& card : cards())
-        if (!card.actions.empty() || card.special == Special::PowerInfrastructure)
-            std::printf("%s\"%s\"", first ? "" : ",", card.name), first = false;
-    std::printf("]}\n");
-    print(g, "start");
     while (std::getline(in, line)) {
         if (line.rfind("gen ", 0) != 0) continue;
         size_t at = line.find(':') + 1;
@@ -148,10 +132,41 @@ int main(int argc, char** argv) {
             }
             if (it == legal.end()) {
                 std::fprintf(stderr, "illegal in engine: %s\n", name.c_str());
-                return 1;
+                return false;
             }
             play(g, *it);
-            print(g, name);
+            if (show) print(g, name);
         }
     }
+    return true;
+}
+
+int main(int argc, char** argv) {
+    std::ifstream in(argc > 1 ? argv[1] : "");
+    std::string line;
+    if (!std::getline(in, line)) return 1;
+    if (line.rfind("corporation: ", 0) != 0) return trace_cardless(in, line);
+    std::string corp = line.substr(line.find(": ") + 2);
+    int c = 0;
+    while (c < static_cast<int>(Corp::Count) && corp != corp_name(static_cast<Corp>(c))) ++c;
+    if (c == static_cast<int>(Corp::Count)) return 1;
+    // The setup cards are four that the whole game leaves unused, so it is played once unseen.
+    Game g = new_card_game(static_cast<Corp>(c));
+    if (!run(in, g, false)) return 1;
+    std::array<int, 4> costs{}, setup = setup_cards(g);
+    if (setup[0] < 0) return std::fprintf(stderr, "no four cards left for the setup\n"), 1;
+    for (int p = 0; p < 4; ++p) costs[p] = cards()[setup[p]].cost;
+    std::printf("{\"corp\":\"%s\",\"cardless\":false,\"neutral_costs\":[%d,%d,%d,%d],\"setup\":[\"%s\",\"%s\",\"%s\",\"%s\"],\"actions\":[",
+                corp.c_str(), costs[0], costs[1], costs[2], costs[3], cards()[setup[0]].name, cards()[setup[1]].name,
+                cards()[setup[2]].name, cards()[setup[3]].name);
+    bool first = true;
+    for (const Card& card : cards())
+        if (!card.actions.empty() || card.special == Special::PowerInfrastructure)
+            std::printf("%s\"%s\"", first ? "" : ",", card.name), first = false;
+    std::printf("]}\n");
+    g = new_card_game(static_cast<Corp>(c));
+    print(g, "start");
+    in.clear();
+    in.seekg(0);
+    return !run(in, g, true);
 }

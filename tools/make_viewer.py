@@ -38,7 +38,7 @@ def pack(path):
         out.append(row(s, [[k, i] for k in KINDS for i in s[k] if i not in before[k]]) + (more if any(m != 0 for m in more) else []))
         before = s
     ACTIONS.update(head.get("actions", []))
-    return dict(corp=head["corp"], cardless=head["cardless"], costs=head["neutral_costs"],
+    return dict(corp=head["corp"], cardless=head["cardless"], costs=head["neutral_costs"], setup=head.get("setup"),
                 gen=steps[-1]["gen"] - 1, vp=steps[-1]["vp"], file=str(Path(path).relative_to(ROOT)),
                 audit="ok" if not error else "unknown" if unknown else "failed",
                 note=error or "", steps=out)
@@ -55,35 +55,42 @@ def cards():
 
 def main():
     pool = ThreadPoolExecutor(8)
-    lines = list(pool.map(pack, glob.glob(str(ROOT / "lines/cardless/*.txt"))))
-    # Per corporation: its best game that still replays (games from before an engine
-    # fix may not), and for each better generation than 8 the best checked one.
+    # Per corporation, with and without cards: its best game (generation, then VP,
+    # then M€ left after the last production) that still replays (games
+    # from before an engine fix may not) and passes the audit.
     found = {}
-    for p in glob.glob(str(ROOT / "lines/beam_*.txt")) + glob.glob(str(ROOT / "lines/alpha_*.txt")):
-        text = Path(p).read_text()
-        end = re.search(r"generation (\d+), VP (\d+)", text)
-        if end:
-            found.setdefault(text.split("\n")[0].split(": ")[1], []).append((int(end[1]), -int(end[2]), p))
+    for pattern in ("cardless/*", "cardless/deadline/*", "beam_*", "alpha_*"):
+        for p in glob.glob(str(ROOT / f"lines/{pattern}.txt")):
+            text = Path(p).read_text()
+            # Two formats: "0: CrediCor" with the result further down, or all on line 1.
+            end = re.search(r"generation (\d+), VP (\d+)", text)
+            if end:
+                corp = text.split("\n")[0].split(": ")[1]
+            else:
+                end = re.match(r" *\d+ .+? +gen +(\d+) +vp +(\d+)", text)
+                corp = end and re.match(r" *\d+ (.+?) +gen ", text)[1]
+            if end:
+                found.setdefault((corp, pattern.startswith("cardless")), []).append((int(end[1]), -int(end[2]), p))
+            else:
+                print("no result line:", p)
     def best(games):
-        got, lines = set(), []  # generations already shown
+        top = None
         for gen, vp, p in sorted(games):
-            if gen in got or (got and gen > 7):
-                continue
+            if top and (gen, -vp) != (top["gen"], top["vp"]):
+                break
             polished = ROOT / "lines/polished" / Path(p).name
-            for q in [str(polished)] * polished.exists() + [p]:
+            for q in [str(polished)] * ("cardless" not in p and polished.exists()) + [p]:
                 try:
                     line = pack(q)
                 except (subprocess.CalledProcessError, ValueError):
                     continue
-                if line["audit"] == "failed" or line["gen"] != gen or (gen <= 7 and line["audit"] != "ok"):
-                    continue
-                lines.append(line)
-                got.add(gen)
-                break
-        return lines
-    for some in pool.map(best, found.values()):
-        lines += some
-    lines.sort(key=lambda l: (l["cardless"], l["gen"], l["audit"] != "ok", -l["vp"], l["corp"]))
+                if line["audit"] == "ok" and line["gen"] == gen:
+                    if not top or (line["vp"], line["steps"][-1][2][0]) > (top["vp"], top["steps"][-1][2][0]):
+                        top = line
+                    break
+        return top
+    lines = [l for l in pool.map(best, found.values()) if l]
+    lines.sort(key=lambda l: (l["cardless"], l["gen"], -l["vp"], l["corp"]))
     used = {s[0][1:-1].removesuffix(" (b)").split(": ")[0] for l in lines for s in l["steps"] if s[0].startswith("[")}
     used |= {s[0][4:-1].removesuffix(" (b)") for l in lines for s in l["steps"] if s[0].startswith("use[")}
     texts = cards()

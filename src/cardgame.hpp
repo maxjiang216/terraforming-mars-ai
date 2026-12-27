@@ -89,6 +89,8 @@ struct Game {
     std::array<uint8_t, 2> mined{};  // resource + 1 raised by Mining Rights, Mining Area
     bool research = true, over = false;
     bool indentured = false, special_design = false;
+    // Real cards (src/deal.hpp): the setup cards are known, so none need be kept back, and points count.
+    bool dealt = false;
 
     bool won() const { return over && s.terraformed(); }
 };
@@ -110,6 +112,9 @@ bool dominates(const Game& a, const Game& b);
 // Applies a move from legal_moves().
 void play(Game& g, int move);
 int score(const Game& g);  // VP at the end of the game
+// Four unused cards that the neutral setup can have discarded, in the order of
+// NeutralLayout::costs; -1 if there are none.
+std::array<int, 4> setup_cards(const Game& g);
 std::string move_name(int move);
 
 }  // namespace mars

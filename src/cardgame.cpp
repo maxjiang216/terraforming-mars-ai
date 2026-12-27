@@ -159,19 +159,43 @@ int options(const Card& c) {
     return c.special == Special::Insulation ? 2 : 1;
 }
 
-// The neutral setup discarded one card each of cost 1 and 3 (and two fixed ones,
-// see new_card_game). Any will do, so one of each cost must stay unused.
-bool spare_for_setup(const Game& g, int id) {
-    static const auto same_cost = [] {
-        std::array<std::vector<int>, 4> lists;
-        for (size_t i = 0; i < cards().size(); ++i)
-            if (cards()[i].cost == 1 || cards()[i].cost == 3) lists[cards()[i].cost].push_back(static_cast<int>(i));
-        return lists;
+// The neutral setup discarded four cards, whose costs place the neutral tiles. Any four
+// that give the same tiles will do, so no card is ruled out by name: a card can be played
+// as long as four such cards stay unused. For each of the four, the cards that fit:
+const std::array<CardSet, 4>& setup_choices() {
+    static const auto fits = [] {
+        std::array<CardSet, 4> out;
+        const NeutralLayout& best = best_neutral_layout();
+        for (int p = 0; p < 4; ++p)
+            for (size_t i = 0; i < cards().size(); ++i) {
+                auto costs = best.costs;
+                costs[p] = cards()[i].cost;
+                const NeutralLayout same = place_neutrals(costs);
+                if (same.cities == best.cities && same.greeneries == best.greeneries) out[p].set(i);
+            }
+        return out;
     }();
-    int cost = cards()[id].cost;
-    if (cost != 1 && cost != 3) return true;
-    return std::any_of(same_cost[cost].begin(), same_cost[cost].end(),
-                       [&](int i) { return i != id && !g.used[i]; });
+    return fits;
+}
+
+// Four different unused cards exist if every group of k places has k cards to
+// choose from (Hall's theorem).
+bool spare_for_setup(const Game& g, int id) {
+    if (g.dealt) return true;
+    struct Group { CardSet fits; size_t needed; };
+    static const auto groups = [] {
+        std::array<Group, 15> out;
+        for (unsigned places = 1; places < 16; ++places) {
+            CardSet any;
+            for (int p = 0; p < 4; ++p)
+                if (places >> p & 1) any |= setup_choices()[p];
+            out[places - 1] = {any, static_cast<size_t>(std::popcount(places))};
+        }
+        return out;
+    }();
+    for (const Group& x : groups)
+        if (x.fits[id] && (x.fits & ~g.used).count() <= x.needed) return false;
+    return true;
 }
 
 int cities_in_play(const Game& g, bool on_mars) {
@@ -234,7 +258,7 @@ bool can_copy(const Game& g, const Terms& terms, int id) {
         if (have[r] + prod[r] < (r == MC ? -5 : 0)) return false;
         gain |= prod[r] > 0;
     }
-    return gain && affordable(g, terms, cards()[robotic]);
+    return gain && affordable(g, terms, cards()[robotic]) && spare_for_setup(g, robotic);
 }
 
 bool can_play(const Game& g, const Terms& terms, int id, int option) {
@@ -243,7 +267,6 @@ bool can_play(const Game& g, const Terms& terms, int id, int option) {
     const Card& c = index().card[id];
     if ( option >= options(c)) return false;
     if (id == triggers().robotic) return false;  // played through can_copy()
-    if (!spare_for_setup(g, id)) return false;
     // Events without any effect are legal, but worth a move only as triggers.
     if (c.special == Special::NoEffect && !has(g, triggers().media_group) &&
         s.corp != Corp::InterplanetaryCinematics &&
@@ -267,7 +290,7 @@ bool can_play(const Game& g, const Terms& terms, int id, int option) {
         if (have[r] + prod[r] < (r == MC ? -5 : 0)) return false;
     }
     if (c.special == Special::Insulation && s.heat_prod < 1 + option) return false;
-    return affordable(g, terms, c);
+    return affordable(g, terms, c) && spare_for_setup(g, id);
 }
 
 Mask free_spaces(const State& s) {
@@ -578,12 +601,6 @@ Game new_card_game(Corp corp) {
     g.s = new_game(corp);
     g.s.hand = corp == Corp::Inventrix ? 3 : 0;
     g.drawn = g.s.hand;
-    // Two of the four neutral-setup cards (costs 0 and 2) are these; for the
-    // other two see spare_for_setup().
-    for (const char* name : {"Indentured Workers", "Dust Seals"}) {
-        int id = index_of(name);
-        if (id >= 0) g.used.set(id);
-    }
     auto tag = [&](TagId t) { ++g.tags[t]; };
     switch (corp) {
         case Corp::Ecoline: tag(Plant); break;
@@ -764,6 +781,25 @@ int score(const Game& g) {
         vp += c.counter_vp;
     }
     return vp;
+}
+
+std::array<int, 4> setup_cards(const Game& g) {
+    std::array<int, 4> pick{-1, -1, -1, -1};
+    const auto& costs = best_neutral_layout().costs;
+    CardSet left = ~g.used;
+    auto choose = [&](auto& self, int p) -> bool {
+        if (p == 4) return true;
+        for (bool usual : {true, false})  // the usual cost first
+            for (size_t i = 0; i < cards().size(); ++i) {
+                if (!left[i] || !setup_choices()[p][i] || (cards()[i].cost == costs[p]) != usual) continue;
+                left.reset(i), pick[p] = static_cast<int>(i);
+                if (self(self, p + 1)) return true;
+                left.set(i);
+            }
+        return false;
+    };
+    if (!choose(choose, 0)) pick.fill(-1);
+    return pick;
 }
 
 std::string move_name(int move) {

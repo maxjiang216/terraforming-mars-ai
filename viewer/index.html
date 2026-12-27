@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Mars solo replays</title>
-<meta name="claude:search" content="Step-by-step replay viewer for solo Terraforming Mars games found by a computer search. Pick a corporation, with or without project cards, then step through every move on a hex map, or read the generation-by-generation overview with the cards in hand, money, resources, production and the text of each card played. A game replay or move-by-move analysis board on a dark red ground.">
+<meta name="claude:search" content="Step-by-step replay viewer for solo Terraforming Mars games found by a computer search. Pick a corporation to see its best game found, with or without project cards, then step through every move on a hex map, or read the generation-by-generation overview with the cards in hand, money, resources, production and the text of each card played. A game replay or move-by-move analysis board on a dark red ground.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -81,7 +81,7 @@ td b{color:var(--hot)}
 @media(max-width:420px){.track span{font-size:13px}.track .big{font-size:18px}}
 </style></head><body><div class="wrap">
 <header><h1>Solo games, move by move</h1>
-<p>Without cards, no corporation finishes by generation 14, the solo deadline. The best cardless games found take 15 to 19 generations, so they count as losses. With cards and ideal draws, the best takes 6.</p></header>
+<p id="intro"></p></header>
 <div class="pick"><select id="game" aria-label="Game"></select><p id="verdict"></p></div>
 <main>
 <section class="board">
@@ -127,6 +127,7 @@ const genOf=i=>isProduction(i)?L.steps[i][1]-1:L.steps[i][1];
 function info(i){
   const m=L.steps[i][0];
   if(m==='pass')return isProduction(i)?['End of generation '+genOf(i),'Production: leftover energy becomes heat, then gain TR + M€ production and all other production.','End generation']:['Done buying cards','','Done buying'];
+  if(m==='start'&&L.setup)return[STD[m][0],`${STD[m][1]} The neutral tiles come from the costs of four cards set aside: ${L.setup.map((n,k)=>`${n} (${L.costs[k]})`).join(', ')}.`,short[m]];
   if(STD[m])return[...STD[m],short[m]];
   const use=m.startsWith('use['),n=m.slice(use?4:1,-1).replace(/ \(b\)$/,'').split(': ')[0],c=cards[n];
   return[(use?'Use ':'Play ')+n,c.text,(use?'Use ':'')+n,c];
@@ -249,7 +250,7 @@ const group=is=>is.reduce((out,i)=>{const l=out[out.length-1];if(l&&L.steps[i][0
 const go=i=>{at=Math.max(0,Math.min(L.steps.length-1,i));draw()};
 function load(k){
   L=lines[k];L.hands??=hands(L.steps);L.kept??=keep(L.steps);
-  $('verdict').textContent=(L.gen>14?`Finishes in generation ${L.gen}: too late, a loss in a real solo game. `:`Finishes in generation ${L.gen}: a win${L.cardless?'':` with ${L.vp} VP`}. `)+
+  $('verdict').textContent=(L.gen>14?`Finishes in generation ${L.gen}: too late, a loss in a real solo game. `:`Finishes in generation ${L.gen}: a win. `)+`${L.vp} VP, ${L.steps[L.steps.length-1][2][0]} M€ left (the tiebreak). `+
     (L.audit==='ok'?'Passed the second, independent rules check.':L.audit==='failed'?'FAILED the independent rules check: '+L.note:'Not independently checked: it uses cards the checker does not know yet.');
   $('slider').max=L.steps.length-1;
   const by={};L.steps.forEach((s,i)=>(by[genOf(i)]??=[]).push(i));
@@ -262,8 +263,10 @@ function load(k){
     return`<button data-g="${g}" data-i="${end}"><span><span class="big">Generation ${g}</span><small>TR ${s[7]}, ${names.length} card${names.length===1?'':'s'}</small></span><span class="bars">${bar('Heat',4,19,'#e2622f',celsius(s)+' °C')}${bar('Oxygen',5,14,'var(--leaf)',s[5]+'%')}${bar('Oceans',6,9,'var(--sea)',s[6]+'/9')}</span><span class="cards">${names.join(', ')||'No cards played'}</span></button>`}).join('');
   go(0);
 }
-const opts=c=>lines.map((l,i)=>l.cardless===c?`<option value="${i}">${l.corp}, generation ${l.gen}${!c?', '+l.vp+' VP':''}${!c&&l.audit==='ok'?', checked':''}</option>`:'').join('');
+const opts=c=>lines.map((l,i)=>l.cardless===c?`<option value="${i}">${l.corp}, generation ${l.gen}, ${l.vp} VP</option>`:'').join('');
 $('game').innerHTML=`<optgroup label="With cards, ideal draws">${opts(false)}</optgroup><optgroup label="Without cards">${opts(true)}</optgroup>`;
+const span=c=>{const g=lines.filter(l=>l.cardless===c).map(l=>l.gen);return`${Math.min(...g)} to ${Math.max(...g)}`};
+$('intro').textContent=`The best game found for each corporation. With cards and ideal draws they finish in generation ${span(false)}; without cards in ${span(true)}, past the solo deadline of 14.`;
 $('game').onchange=e=>load(+e.target.value);
 $('slider').oninput=e=>go(+e.target.value);
 $('ps').onclick=()=>go(at-1);$('ns').onclick=()=>go(at+1);

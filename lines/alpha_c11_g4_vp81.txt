@@ -1,6 +1,0 @@
-corporation: Teractor
-gen 1: buy, buy, buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Optimal Aerobraking], [Media Group], [Technology Demonstration], [Nuclear Zone], [Business Contacts], [Olympus Conference], [Invention Contest], [Investment Loan], [Research], [Imported GHG], [Restricted Area], [Hired Raiders], [Cartel], [Quantum Extractor], [Mass Converter], [Imported Hydrogen], plants->greenery, heat->temp, use[Restricted Area], [Lagrange Observatory], [Import of Advanced GHG], [Convoy From Europa], [Asteroid], heat->temp, pass,
-gen 2: buy, buy, pass, [Large Convoy], plants->greenery, [Big Asteroid], [Ice Asteroid], [Ore Processor], use[Ore Processor], use[Restricted Area], plants->greenery, heat->temp, heat->temp, pass,
-gen 3: buy, pass, [Giant Ice Asteroid], use[Ore Processor], [Towing A Comet], [Media Archives], [Deimos Down], heat->temp, heat->temp, use[Restricted Area], [Steelworks], use[Steelworks], pass,
-gen 4: buy, buy, buy, buy, pass, [Anti-Gravity Technology], [Mining Expedition], [Mangrove], use[Ore Processor], [Mineral Deposit], heat->temp, use[Steelworks], [AI Central], [Plantation], use[AI Central], [Imported Nitrogen], heat->temp, plants->greenery, [Open City], use[Restricted Area], plants->greenery, [Interstellar Colony Ship], pass,
-terraformed in generation 4, VP 81

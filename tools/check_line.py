@@ -793,6 +793,18 @@ def neutral_layout(costs):
     return tiles
 
 
+def check_setup(head, played):
+    """The four cards set aside have the costs that place the tiles, and are not played."""
+    text = (Path(__file__).parent.parent / "cards.md").read_text()
+    cost = {name: int(c) for name, c in re.findall(
+        r"^\|[^|]*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(?:EVENT|AUTOMATED|ACTIVE)\s*\|", text, re.M)}
+    setup = head["setup"]
+    need(len(set(setup)) == 4, f"setup needs four different cards: {setup}")
+    for name, c in zip(setup, head["neutral_costs"]):
+        need(cost.get(name) == c, f"setup card {name} does not cost {c}")
+        need(name not in played, f"setup card {name} is also played")
+
+
 def check_deal(steps, start, deck, corp):
     """Replays the hand from one fixed deck order, every card known by name.
 
@@ -879,6 +891,7 @@ def audit(records, log=lambda text: None):
             a.compare(step)
         need(a.done, "Mars is not terraformed")
         if not a.cardless:
+            check_setup(head, a.played)
             check_deal(steps, start, a.deck, a.corp)
             log("deal replayed from the fixed deck order")
         # VP: greeneries next to cities score; leftover plants are placed first.
@@ -905,20 +918,12 @@ def audit(records, log=lambda text: None):
 def main():
     records = [json.loads(l) for l in sys.stdin]
     a, failed = audit(records, print)
-    costs = records[0]["neutral_costs"]
     # Real cards for the setup and the filler slots, none used twice.
     data = (Path(__file__).parent.parent / "cards.md").read_text()
     rows = re.findall(r"^\|[^|]*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(?:EVENT|AUTOMATED|ACTIVE)\s*\|", data, re.M)
     if a:
-        rest = [(name, int(cost)) for name, cost in rows if name not in a.played]
-        setup = []
-        for cost in costs:
-            pick = next((c for c in rest if c[1] == cost), None)
-            if pick is None:
-                failed = failed or f"no unused card of cost {cost} for the setup"
-                break
-            rest.remove(pick)
-            setup.append(pick[0])
+        setup = records[0].get("setup", [])  # checked in audit()
+        rest = [(name, int(cost)) for name, cost in rows if name not in a.played and name not in setup]
         if a.revealed:
             microbes = re.findall(r"^\|[^|]*\|\s*([^|]+?)\s*\|\s*\d+\s*\|[^|]*\|[^|]*microbe", data, re.M | re.I)
             left = [c for c, _ in rest if c in microbes]

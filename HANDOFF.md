@@ -2,7 +2,7 @@
 
 ## Goal
 Solo Terraforming Mars, "ideal luck": player picks all randomness, game must stay a legal
-possible game. Minimise the generation Mars is terraformed; tiebreak VP. Any corporation
+possible game. Minimise the generation Mars is terraformed; tiebreak VP, then M€ left after the last production. Any corporation
 (no Beginner). Engine in C++. User checks card data against their phone app.
 
 User decisions: rulebook over the reference implementation; loose reading for tiles that
@@ -63,16 +63,28 @@ Beam search and training in turn (Gumbeldore recipe; no MCTS, in spite of the na
 - Aim (user's idea): one generation below the corporation's best, since round 13.
 - Speed: about 180 s search per round. The GPU takes the net (fused fp16 batches); what is left on the CPU is game rules and beam bookkeeping.
 
-Mean gen at width 4000, nothing forced, `mu` 100 (old net 7.92, with its best opening 7.50): round 5 **6.00**, round 10 **5.33**, round 15 **5.17**.
+Mean gen at width 4000, nothing forced, `mu` 100 (old net 7.92, with its best opening 7.50): round 5 **6.00**, round 10 **5.33**, round 15 **5.17**,
+round 20 **5.08**, round 25 **4.92**: still falling.
 Differences of about 0.2 may be noise.
+
+In `src/az.cpp` since the run started, **not in its binary** (`build/alpha_gpu_run`): UNMI's TR raise is always made last and passes at once, saved
+games are reordered the same way for training (`raise_last`), and ties on VP go to M€ left. The raise rule can lose a rounding case: `pay()` overpays with metal
+only when money is short, so 2 of 150 UNMI pool games cannot be reordered; the export leaves them out ("did not replay 2").
+Also new (user's choice): **no card is banned for the neutral setup**. Any four unused cards that give the same tiles will do (`spare_for_setup`, `setup_cards`), so
+Indentured Workers and Dust Seals can be played; in practice two cards of cost 0 or 1 must stay unused. Trace, audit and viewer name the four cards.
+**Before the next run, once the current one has ended**: 1. `cp build/alpha_gpu build/alpha_gpu_run` (rebuild if `src/` changed). 2. Copy `data/alpha` as a backup, then
+`.venv/bin/python train/free_setup_cards.py data/alpha`, once: the net always saw both cards as used, and this keeps its answers the same without that.
+Without it, width 1000 gives mean gen 5.58 instead of 5.33. Do not mix old search and new export.
+Later (user agreed it can wait): vary the setup layout between training searches, 6 layouts tie for best; and search the spaces of our own tiles.
 
 ## Next
 1. When the run ends: is the mean still falling or flat, and do the pool's games still differ (openings, cards)? Audit the best games
    (`build/alpha lines --games-in FILE --out DIR`, then `build/trace X | python3 tools/check_line.py`), copy them to `lines/alpha_*.txt`, `make viewer`, update the
-   artifact (slug `6c7bed62-187c-4c07-9ae1-8d7edc256da7`, only `data.js` changes). The artifact still has the round 11 games.
+   artifact (slug `6c7bed62-187c-4c07-9ae1-8d7edc256da7`, only `data.js` changes). The artifact has the games of the table below.
 2. If still improving: more rounds (`--iterations 60`). If flat: wider net (GPU time is mostly transfer, so it should cost little; `kHidden` in `src/az.cpp`,
    `HIDDEN` in `train/alpha_net.py`), more variety in the beam, or a full-width run when the user is away.
-3. The time classes start at gen 4: a gen 3 game would count the same as the best gen 4. Extend `kFirstTime` if one turns up.
+3. **Do before the next run:** the time classes start at gen 4, and gen 3 games now exist, so they count the same as the best gen 4. Extend `kFirstTime` in `src/az.cpp`
+   and `TIMES` in `train/alpha_net.py`; the time head and the old value tables (`vN.bin`) must be shifted or dropped with it.
 4. Long-term cards are still undervalued at times: Anti-Gravity Technology forced as first play of gen 2 gave Interplanetary gen 4 in 2 of 6 tries, 0 of 6
    without (small sample). Worth trying as an extra opening in `make_jobs`.
 5. `build/polish` on the best games may gain VP.
@@ -80,7 +92,8 @@ Differences of about 0.2 may be noise.
 Also read: AlphaDev has separate value heads for its two goals and reports a large gain (`alphadev.py` in google-deepmind/alphadev is readable pseudocode).
 
 ## Later
-0. **Is gen 3 possible? On hold until the training searches are done (user, 2026-12-26).** Plan: an optimistic model for an exact solver
+0. **Gen 3 is possible**: Interplanetary, 85 VP, audited (`lines/alpha_c3_g3_vp85.txt`; 16 such games in the pool after round 26 or so).
+   The same question for other corporations, or for gen 2, is on hold until the training searches are done (user, 2026-12-26). Plan: an optimistic model for an exact solver
    (OR-Tools, not installed; ask first): each card yes/no per generation, order within a generation ignored, tiles always fit, exact limits on
    buying, drawing, prices, tags and actions. Infeasible rules gen 3 out; feasible gives a card set to aim the beam at. Check: every saved
    game must be feasible in it. Start with Interplanetary and Teractor. Main weakness: upfront costs before rebates are ignored.
@@ -101,12 +114,15 @@ starts with its 3 microbes (it had 0). Older saved games with Nitrite, Mohole Ar
 Industrial Center, Research Outpost or Tharsis cities off Mars may not replay: those were engine bugs, now fixed.
 Not done: Robotic Workforce copying Mining Guild's own steel production; animals for greeneries placed after the end.
 
-## Best results with cards (generation), all audited, after round 15
+## Best results with cards (generation), all audited, taken from the pool during rounds 26 to 28
 | Gen | Corporations (VP) |
 |---|---|
-| 4 | Interplanetary (86), Teractor (81), CrediCor (71) |
-| 5 | Inventrix (86), Tharsis (86), ThorGate (86), Helion (83), Saturn (79) |
-| 6 | Mining Guild (92), UNMI (90), Ecoline (87), PhoboLog (87) |
+| 3 | Interplanetary (85) |
+| 4 | CrediCor (89), Teractor (86), Inventrix (83) |
+| 5 | Tharsis (91), ThorGate (91), Helion (90), Saturn (85), UNMI (78) |
+| 6 | Mining Guild (94), PhoboLog (94), Ecoline (92) |
+
+The viewer shows only the best game per corporation, with and without cards (user's choice).
 
 Files: `lines/alpha_c<corporation>_g<gen>_vp<vp>.txt`. No bound is known with cards. What follows is from the old net.
 

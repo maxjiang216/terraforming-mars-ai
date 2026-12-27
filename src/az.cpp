@@ -611,6 +611,27 @@ bool write_line(const std::string& path, Corp corp, const std::vector<int>& move
 
 std::atomic<size_t> g_pruned{0}, g_seen{0};
 bool g_dominance = true;  // drop positions that another one beats in everything
+// UNMI's raise costs the same whenever it is made, and nothing reads TR before production, so
+// the beam makes it last: this move also passes. One rare loss: pay() overpays with metal only
+// when money is short, so raising first can make a later card take that metal instead of money.
+constexpr int kRaise = kStandard + static_cast<int>(Action::UnmiRaiseTr);
+
+// The same game with every raise just before the pass that ends its generation.
+std::vector<int> raise_last(const std::vector<int>& moves) {
+    std::vector<int> out;
+    bool due = false;
+    for (int m : moves) {
+        if (m == kRaise) {
+            due = true;
+            continue;
+        }
+        if (m == kPass && due) out.push_back(kRaise), due = false;
+        out.push_back(m);
+    }
+    if (due) out.push_back(kRaise);
+    return out;
+}
+
 bool g_reorder = true;  // improve the order of plays inside the beam
 
 // Tells apart every position whose future can differ. The older hash below leaves out
@@ -832,7 +853,7 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
             return;
         }
     };
-    int best_vp = -1, best_trail = 0;
+    int best_vp = -1, best_money = 0, best_trail = 0;
     thread_local HashSet seen, seen_next;
     std::vector<float> priors;
     while (!frontier.empty() && best_vp < 0 && frontier[0].g.s.generation <= last_generation) {
@@ -860,7 +881,7 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                         return x.second <= e.g.s.generation && !e.g.used[x.first];
                     });
                     if (due != g_plan.end() && g_loose) {
-                        std::erase(legal, kPass);
+                        std::erase(legal, kPass), std::erase(legal, kRaise);
                         if (legal.empty()) continue;
                     } else if (due != g_plan.end()) {
                         if (!is_legal(e.g, kPlay + due->first)) continue;
@@ -873,13 +894,23 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                     int move = legal[m];
                     double logp = priors.empty() ? 0 : e.logp + std::log(priors[m] + g_floor);
                     Game g = e.g;
-                    bool ends = move == kPass && !g.research;
+                    bool ends = (move == kPass && !g.research) || move == kRaise;
                     play(g, move);
+                    int from = e.trail;
+                    if (move == kRaise) {
+                        trail.push_back({from, move});
+                        from = static_cast<int>(trail.size()) - 1;
+                        move = kPass;
+                        play(g, move);
+                    }
                     if (!(ends ? seen_next : seen).insert(hash_game(g))) continue;
-                    trail.push_back({e.trail, move});
+                    trail.push_back({from, move});
                     int at = static_cast<int>(trail.size()) - 1;
                     if (g.won()) {
-                        if (score(g) > best_vp) best_vp = score(g), best_trail = at;
+                        // Ties on VP go to the most M€ left, as in the real game.
+                        int vp = score(g), money = g.s.money;
+                        if (std::pair(vp, money) > std::pair(best_vp, best_money))
+                            best_vp = vp, best_money = money, best_trail = at;
                     } else if (!g.over) {
                         double rank;
                         if (guide.net && guide.use_value) {
@@ -1069,7 +1100,7 @@ std::vector<int> shuffled(int corp, std::vector<int> moves, const Finish& f, std
     const Game start = new_card_game(static_cast<Corp>(corp));
     for (int tries = 0; tries < 60; ++tries) {
         size_t i = rng() % (moves.size() - 1);
-        auto fixed = [](int m) { return m == kPass || m == kBuy; };
+        auto fixed = [](int m) { return m == kPass || m == kBuy || m == kRaise; };
         if (fixed(moves[i]) || fixed(moves[i + 1]) || moves[i] == moves[i + 1]) continue;
         std::swap(moves[i], moves[i + 1]);
         Finish now;
@@ -1171,9 +1202,11 @@ int export_games(const std::string& path, const std::string& out) {
             at = end;
         }
         if (v.size() < 7) continue;
-        const std::vector<int> moves(v.begin() + 5, v.end());
-        Finish f;
-        if (!finish_line(new_card_game(static_cast<Corp>(v[0])), moves, f)) { ++bad; continue; }
+        const std::vector<int> saved(v.begin() + 5, v.end()), moves = raise_last(saved);
+        const Game start = new_card_game(static_cast<Corp>(v[0]));
+        Finish f, before;
+        if (!finish_line(start, saved, before) || !finish_line(start, moves, f) ||
+            f.generation != before.generation || f.vp != before.vp) { ++bad; continue; }
         for (const auto& order : {moves, shuffled(v[0], moves, f, rng)}) {
             Game g = new_card_game(static_cast<Corp>(v[0]));
             for (int m : order) {

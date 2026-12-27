@@ -151,7 +151,16 @@ int main() {
       int tiles = __builtin_popcountll(g.s.special_tiles); play_card(g, "Ecological Zone"); expect("Ecological Zone counts both own tags", counter(g, "Ecological Zone"), 2);
       expect("Ecological Zone: tile", __builtin_popcountll(g.s.special_tiles) - tiles, 1); expect("Decomposers: itself, then two tags", counter(g, "Decomposers"), 3); }
     { Game g = rich(); expect("Sabotage without a use for events: offered", legal(g, "Sabotage"), 0); play_card(g, "Media Group"); int m = g.s.money; play_card(g, "Sabotage"); expect("Sabotage with Media Group: M€", g.s.money - m, 2); }
-    { Game g = rich(); for (size_t i = 0; i < cards().size(); ++i) if (cards()[i].cost == 3 && i != size_t(id_of("Hackers"))) g.used.set(i);
-      expect("last card of cost 3 is needed for the setup", legal(g, "Hackers"), 0); }
+    { // The setup needs two cards of cost 0 or 1; the other two have plenty to choose from.
+      Game g = rich(); play_card(g, "Media Group");
+      expect("Indentured Workers: allowed", legal(g, "Indentured Workers"), 1); expect("Dust Seals: allowed", legal(g, "Dust Seals"), 1);
+      for (size_t i = 0; i < cards().size(); ++i) if (cards()[i].cost < 2) g.used.set(i);
+      for (const char* name : {"Indentured Workers", "Land Claim"}) g.used.reset(id_of(name));
+      expect("two cards of cost 0 or 1 left: needed for the setup", legal(g, "Indentured Workers") + legal(g, "Land Claim"), 0);
+      expect("... and are the ones set aside", setup_cards(g)[0] == id_of("Indentured Workers") && setup_cards(g)[2] == id_of("Land Claim"), 1);
+      g.used.reset(id_of("Sabotage"));
+      expect("three left: one can be played", legal(g, "Indentured Workers") + legal(g, "Land Claim") + legal(g, "Sabotage"), 3);
+      for (size_t i = 0; i < cards().size(); ++i) if (cards()[i].cost == 3 && i != size_t(id_of("Hackers"))) g.used.set(i);
+      expect("last card of cost 3: a card of cost 6 can take its place", legal(g, "Hackers"), 1); }
     return g_failed != 0;
 }

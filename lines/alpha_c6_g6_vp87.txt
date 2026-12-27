@@ -1,8 +1,0 @@
-corporation: PhoboLog
-gen 1: buy, buy, buy, buy, buy, pass, [Optimal Aerobraking], [Earth Office], [Media Group], [Technology Demonstration], [Big Asteroid], [Convoy From Europa], [Business Contacts], [Investment Loan], [Giant Ice Asteroid], heat->temp, [Nuclear Zone], plants->greenery, pass,
-gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Imported GHG], heat->temp, [Olympus Conference], [Invention Contest], [Flooding], [Cartel], pass,
-gen 3: buy, buy, buy, pass, [Ice Asteroid], [Imported Hydrogen], [Restricted Area], plants->greenery, use[Restricted Area], heat->temp, [Research], [Hired Raiders], [Media Archives], [Quantum Extractor], [Import of Advanced GHG], heat->temp, pass,
-gen 4: buy, buy, pass, [Mass Converter], [Towing A Comet], [Asteroid], [Deimos Down], use[Restricted Area], [Lagrange Observatory], heat->temp, [Mineral Deposit], [Steelworks], use[Steelworks], pass,
-gen 5: buy, buy, buy, buy, pass, [Anti-Gravity Technology], [Strip Mine], use[Steelworks], [Ore Processor], heat->temp, use[Restricted Area], [Mining Expedition], [Mangrove], use[Ore Processor], pass,
-gen 6: buy, buy, buy, buy, pass, [Research Outpost], [Plantation], [Shuttles], [Imported Nitrogen], use[Steelworks], use[Ore Processor], [Large Convoy], heat->temp, [Business Network], heat->temp, [AI Central], use[Business Network], use[AI Central], [Immigrant City], plants->greenery, [Interstellar Colony Ship], [Breathing Filters], [Trans-Neptune Probe], use[Restricted Area], [Special Design], [Space Station], [Rad-Chem Factory], pass,
-terraformed in generation 6, VP 87

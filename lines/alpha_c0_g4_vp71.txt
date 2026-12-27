@@ -1,6 +1,0 @@
-corporation: CrediCor
-gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Optimal Aerobraking], [Media Group], [Technology Demonstration], [Convoy From Europa], [Imported Hydrogen], [Business Contacts], [Olympus Conference], [Invention Contest], [Nuclear Zone], plants->greenery, [Research], [Investment Loan], [Restricted Area], [Quantum Extractor], [Imported GHG], use[Restricted Area], [Cartel], heat->temp, pass,
-gen 2: buy, buy, buy, pass, [Mass Converter], [Asteroid], [Lagrange Observatory], [Import of Advanced GHG], [Ice Asteroid], use[Restricted Area], [Ore Processor], use[Ore Processor], heat->temp, heat->temp, pass,
-gen 3: buy, buy, buy, pass, [Big Asteroid], [Towing A Comet], plants->greenery, [Large Convoy], [Flooding], use[Ore Processor], [Comet], [Mineral Deposit], [AI Central], use[AI Central], [Media Archives], plants->greenery, [Mining Expedition], use[Restricted Area], [Steelworks], use[Steelworks], heat->temp, heat->temp, pass,
-gen 4: buy, pass, [Anti-Gravity Technology], [Deimos Down], use[Steelworks], use[AI Central], [Strip Mine], heat->temp, use[Ore Processor], use[Restricted Area], [Imported Nitrogen], heat->temp, [Mangrove], [Lava Flows], plants->greenery, pass,
-terraformed in generation 4, VP 71

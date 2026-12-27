@@ -1,0 +1,8 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Business Contacts], [Investment Loan], [Optimal Aerobraking], pass,
+gen 2: buy, buy, buy, buy, pass, [Imported Hydrogen], [Flooding], [Mineral Deposit], [Technology Demonstration], [Olympus Conference], [Invention Contest], [Imported GHG], [Convoy From Europa], plants->greenery, [Research], plants->greenery, [Restricted Area], [Media Archives], [Nuclear Zone], heat->temp, use[Restricted Area], [Cartel], pass,
+gen 3: buy, buy, pass, [Quantum Extractor], [Mass Converter], [Asteroid], plants->greenery, use[Restricted Area], [Lagrange Observatory], [Import of Advanced GHG], [Ice Asteroid], heat->temp, heat->temp, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Giant Ice Asteroid], use[Restricted Area], plants->greenery, [Towing A Comet], [Local Heat Trapping], [Steelworks], use[Steelworks], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Anti-Gravity Technology], [Deimos Down], plants->greenery, use[Steelworks], use[Restricted Area], heat->temp, [AI Central], use[AI Central], [Mining Expedition], [Ore Processor], use[Ore Processor], heat->temp, [Mangrove], [Miranda Resort], pass,
+gen 6: buy, buy, buy, buy, pass, use[Steelworks], [Research Outpost], [Plantation], use[Ore Processor], [Shuttles], heat->temp, [Imported Nitrogen], use[AI Central], [Solar Wind Power], [Interstellar Colony Ship], [Large Convoy], heat->temp, [Hired Raiders], [Development Center], use[Development Center], [Trans-Neptune Probe], use[Restricted Area], [Business Network], use[Business Network], [Special Design], [Inventors' Guild], [Noctis City], use[Inventors' Guild], plants->greenery, [Magnetic Field Dome], pass,
+terraformed in generation 6, VP 92
