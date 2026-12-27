@@ -1,0 +1,8 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Business Contacts], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Asteroid], [Convoy From Europa], [Nuclear Zone], heat->temp, [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Flooding], [Investment Loan], [Ice Asteroid], [Import of Advanced GHG], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Sponsors], [AI Central], [Bribed Committee], [Comet], [Miranda Resort], heat->temp, heat->temp, use[AI Central], [Imported GHG], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 4: buy, buy, pass, [Anti-Gravity Technology], [Giant Ice Asteroid], [Kelp Farming], [Invention Contest], [Media Archives], [Algae], use[AI Central], [Bushes], heat->temp, heat->temp, pass,
+gen 5: pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, use[AI Central], [Trees], [Large Convoy], heat->temp, plants->greenery, plants->greenery, [Plantation], plants->greenery, [Mangrove], [Insects], pass,
+gen 6: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Strip Mine], [Restricted Area], [Protected Valley], use[Restricted Area], use[AI Central], [Moss], [Local Heat Trapping], [Trans-Neptune Probe], [Noctis Farming], plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 6, VP 90

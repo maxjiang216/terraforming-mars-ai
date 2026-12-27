@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Business Contacts], [Deep Well Heating], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Business Network], [Optimal Aerobraking], [Technology Demonstration], heat->temp, [Investment Loan], [Flooding], use[Business Network], [Subterranean Reservoir], plants->greenery, pass,
+gen 3: buy, pass, [Convoy From Europa], [Nitrophilic Moss], use[Business Network], [Cartel], heat->temp, pass,
+gen 4: buy, pass, [Big Asteroid], use[Business Network], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Business Network], [Corporate Stronghold], heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Lava Flows], [Towing A Comet], heat->temp, [Trees], plants->greenery, plants->greenery, [Bushes], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], use[Business Network], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 8: buy, buy, pass, [Algae], [Insects], use[Business Network], [Methane From Titan], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Black Polar Dust], [Lunar Beam], plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Local Heat Trapping], plants->greenery, use[Business Network], [Invention Contest], [Lagrange Observatory], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 9, VP 82

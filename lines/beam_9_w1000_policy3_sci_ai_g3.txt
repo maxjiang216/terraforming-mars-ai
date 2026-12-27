@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Investment Loan], [Nuclear Zone], [Cartel], unmi-tr, pass,
+gen 2: buy, buy, pass, [Flooding], [Energy Tapping], unmi-tr, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], pass,
+gen 4: pass, use[AI Central], [Quantum Extractor], [Mass Converter], pass,
+gen 5: pass, [Ice Asteroid], [Optimal Aerobraking], use[AI Central], [Earth Office], [Technology Demonstration], [Imported GHG], heat->temp, plants->greenery, [Convoy From Europa], [Import of Advanced GHG], heat->temp, pass,
+gen 6: buy, buy, pass, [Big Asteroid], use[AI Central], heat->temp, [Imported Hydrogen], [Algae], heat->temp, plants->greenery, pass,
+gen 7: pass, [Giant Ice Asteroid], heat->temp, heat->temp, use[AI Central], [Moss], [Nitrophilic Moss], pass,
+gen 8: pass, use[AI Central], [Nitrogen-Rich Asteroid], heat->temp, [Trees], plants->greenery, heat->temp, [Media Archives], [Bushes], pass,
+gen 9: buy, pass, [Kelp Farming], plants->greenery, plants->greenery, use[AI Central], [Plantation], [Insects], unmi-tr, plants->greenery, heat->temp, heat->temp, pass,
+gen 10: buy, pass, [Towing A Comet], plants->greenery, use[AI Central], [Mangrove], [Farming], plants->greenery, plants->greenery, [Business Contacts], [Mining Area], plants->greenery, greenery, unmi-tr, use[Search For Life], [Lagrange Observatory], [Caretaker Contract], use[Caretaker Contract], heat->temp, pass,
+terraformed in generation 10, VP 87

@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Convoy From Europa], [Business Contacts], [Flooding], [Technology Demonstration], [Imported GHG], [Invention Contest], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Cartel], [Investment Loan], [Comet], plants->greenery, heat->temp, pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Imported Hydrogen], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Media Archives], [Algae], heat->temp, pass,
+gen 5: buy, buy, pass, [Nitrophilic Moss], [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, pass,
+gen 6: buy, buy, pass, [Lava Flows], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Large Convoy], [Heather], plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Protected Valley], [Deimos Down], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Trees], pass,
+gen 8: buy, buy, buy, buy, pass, [Farming], [Olympus Conference], [Mohole Area], plants->greenery, plants->greenery, plants->greenery, [Robotic Workforce: Mohole Area], [Restricted Area], use[Restricted Area], [Research], [Mining Area], [Hired Raiders], [Lagrange Observatory], [Sabotage], [Import of Advanced GHG], heat->temp, pass,
+terraformed in generation 8, VP 82

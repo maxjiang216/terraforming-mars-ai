@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], heat->temp, pass,
+gen 4: pass, [Anti-Gravity Technology], [Media Group], [Invention Contest], use[AI Central], heat->temp, [Import of Advanced GHG], [Imported Hydrogen], [Nuclear Zone], heat->temp, [Business Contacts], [Heather], heat->temp, [Cartel], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Algae], heat->temp, plants->greenery, [Moss], heat->temp, pass,
+gen 6: pass, use[AI Central], [Ice Asteroid], [Large Convoy], [Flooding], [Bushes], plants->greenery, plants->greenery, [Insects], heat->temp, [Local Heat Trapping], heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Kelp Farming], plants->greenery, heat->temp, [Trees], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Strip Mine], heat->temp, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Protected Valley], [Farming], [Restricted Area], plants->greenery, use[Restricted Area], [Solar Wind Power], [Miranda Resort], pass,
+gen 9: buy, buy, pass, [Satellites], [Nitrophilic Moss], plants->greenery, use[AI Central], [GHG Factories], [Mining Area], use[Restricted Area], [Methane From Titan], power-plant, use[Search For Life], city, heat->temp, pass,
+terraformed in generation 9, VP 94

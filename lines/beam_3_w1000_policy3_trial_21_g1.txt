@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Deep Well Heating], use[Nitrite Reducing Bacteria], [Mohole Area], [Technology Demonstration], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Flooding], use[Nitrite Reducing Bacteria], [Mining Area], pass,
+gen 3: buy, pass, [Convoy From Europa], plants->greenery, [Lava Flows], [Titanium Mine], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, pass, heat->temp, heat->temp, [Subterranean Reservoir], [Nitrophilic Moss], use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, buy, pass, [Deimos Down], heat->temp, [Carbonate Processing], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 7: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 8: buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, [Algae], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 9: buy, buy, pass, plants->greenery, [Farming], greenery, [Insects], plants->greenery, use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Heather], plants->greenery, plants->greenery, plants->greenery, [Peroxide Power], greenery, greenery, [Business Contacts], [Local Heat Trapping], plants->greenery, [Invention Contest], [Lagrange Observatory], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 10, VP 80

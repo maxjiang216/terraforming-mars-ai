@@ -1,0 +1,11 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Flooding], [Convoy From Europa], [Sponsors], plants->greenery, pass,
+gen 2: buy, buy, pass, [Restricted Area], [Cartel], use[Restricted Area], [Mining Area], pass,
+gen 3: buy, pass, [Lava Flows], [Imported Hydrogen], plants->greenery, use[Restricted Area], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], [Investment Loan], use[Restricted Area], [Algae], pass,
+gen 5: buy, buy, buy, pass, [Black Polar Dust], use[Restricted Area], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, pass, [Media Group], [Optimal Aerobraking], [Ice Asteroid], plants->greenery, [Nitrophilic Moss], [Technology Demonstration], use[Restricted Area], [Imported GHG], [Asteroid], [Business Contacts], [Import of Advanced GHG], [Invention Contest], heat->temp, heat->temp, heat->temp, [Bushes], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, use[Restricted Area], [Towing A Comet], heat->temp, heat->temp, plants->greenery, pass,
+gen 8: buy, buy, pass, [Deimos Down], [Protected Valley], [Trees], use[Restricted Area], [Insects], plants->greenery, pass,
+gen 9: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mohole Area], use[Restricted Area], heat->temp, [Farming], plants->greenery, [Large Convoy], [Local Heat Trapping], plants->greenery, [Lagrange Observatory], [Rover Construction], heat->temp, pass,
+terraformed in generation 9, VP 82

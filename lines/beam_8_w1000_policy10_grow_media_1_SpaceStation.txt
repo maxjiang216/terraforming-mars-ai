@@ -1,0 +1,11 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Investment Loan], [Giant Ice Asteroid], pass,
+gen 2: buy, buy, pass, [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Ice Asteroid], [Algae], heat->temp, pass,
+gen 4: pass, [Convoy From Europa], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, plants->greenery, [Lava Flows], [Nitrophilic Moss], [Mining Area], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Bushes], pass,
+gen 7: buy, buy, buy, pass, [Lichen], [Towing A Comet], plants->greenery, [Insects], plants->greenery, plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Comet], plants->greenery, plants->greenery, [Big Asteroid], plants->greenery, [Deimos Down], heat->temp, pass,
+gen 9: buy, buy, buy, buy, pass, [Cartel], plants->greenery, plants->greenery, [Protected Valley], [Trees], [Large Convoy], [Heather], [Local Heat Trapping], plants->greenery, [Business Contacts], plants->greenery, [Invention Contest], [Media Archives], [Noctis City], pass,
+terraformed in generation 9, VP 82

@@ -1,0 +1,10 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Technology Demonstration], [Business Network], [Business Contacts], [Cartel], [Imported GHG], heat->temp, use[Business Network], pass,
+gen 2: buy, pass, [Flooding], [Convoy From Europa], [Mining Area], plants->greenery, use[Business Network], [Imported Hydrogen], heat->temp, pass,
+gen 3: buy, pass, [Giant Ice Asteroid], use[Business Network], pass,
+gen 4: buy, pass, [Ice Asteroid], [Towing A Comet], [Investment Loan], [Kelp Farming], plants->greenery, use[Business Network], plants->greenery, [Algae], heat->temp, pass,
+gen 5: buy, buy, pass, [Lava Flows], heat->temp, [Bushes], [Nitrophilic Moss], plants->greenery, use[Business Network], [Moss], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Business Network], [Insects], asteroid, pass,
+gen 7: buy, buy, pass, [Deimos Down], plants->greenery, [Import of Advanced GHG], plants->greenery, heat->temp, use[Business Network], [Mohole Area], [Trees], plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Large Convoy], [Invention Contest], [Local Heat Trapping], [Farming], [Robotic Workforce: Mohole Area], plants->greenery, [Media Archives], plants->greenery, plants->greenery, use[Business Network], plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], [Grass], plants->greenery, [Research], [Hired Raiders], [Olympus Conference], heat->temp, pass,
+terraformed in generation 8, VP 82

@@ -1,0 +1,18 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Ganymede Colony], [Power Plant], pass,
+gen 2: buy, buy, buy, buy, pass, [Bribed Committee], [Fueled Generators], sell-card, pass,
+gen 3: buy, buy, pass, [Nuclear Zone], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Sponsors], [Investment Loan], [Flooding], plants->greenery, [Magnetic Field Dome], pass,
+gen 5: buy, buy, buy, pass, pass,
+gen 6: pass, plants->greenery, [Convoy From Europa], [Advanced Alloys], [Mining Area], [Imported GHG], heat->temp, pass,
+gen 7: buy, buy, buy, pass, plants->greenery, [Worms], pass,
+gen 8: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 9: buy, pass, plants->greenery, [Lava Flows], [Grass], [Local Heat Trapping], plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], [Moss], pass,
+gen 11: buy, buy, buy, buy, pass, greenery, [Lichen], plants->greenery, pass,
+gen 12: buy, buy, buy, buy, pass, [Ironworks], [Tropical Resort], plants->greenery, [Ice Asteroid], plants->greenery, heat->temp, pass,
+gen 13: pass, [Kelp Farming], [Towing A Comet], plants->greenery, plants->greenery, [Algae], [Insects], pass,
+gen 14: buy, buy, buy, pass, [Large Convoy], plants->greenery, plants->greenery, [Technology Demonstration], plants->greenery, asteroid, asteroid, [Biomass Combustors], pass,
+gen 15: pass, plants->greenery, plants->greenery, plants->greenery, asteroid, [Trees], asteroid, asteroid, asteroid, pass,
+gen 16: pass, heat->temp, asteroid, asteroid, plants->greenery, plants->greenery, plants->greenery, [Protected Valley], pass,
+terraformed in generation 16, VP 88

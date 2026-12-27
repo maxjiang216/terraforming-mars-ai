@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Flooding], [Mining Rights], pass,
+gen 2: buy, buy, pass, [Asteroid Mining], [Titanium Mine], pass,
+gen 3: buy, pass, [Nuclear Zone], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Deimos Down], [Mohole Area], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, pass,
+gen 7: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Kelp Farming], plants->greenery, heat->temp, heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Technology Demonstration], [Bushes], [Eos Chasma National Park], heat->temp, plants->greenery, plants->greenery, pass,
+gen 9: buy, pass, [Towing A Comet], aquifer, [Moss], [Insects], plants->greenery, plants->greenery, heat->temp, pass,
+gen 10: buy, pass, [Lava Flows], [Protected Valley], [Trees], plants->greenery, plants->greenery, plants->greenery, asteroid, heat->temp, pass,
+gen 11: buy, buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Farming], plants->greenery, plants->greenery, [Mining Area], [Restricted Area], use[Restricted Area], heat->temp, [Business Contacts], [Advanced Alloys], [Lagrange Observatory], [Research], [Imported GHG], [Invention Contest], plants->greenery, plants->greenery, [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 11, VP 86

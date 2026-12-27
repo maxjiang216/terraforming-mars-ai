@@ -1,0 +1,8 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Sponsors], [Nuclear Zone], [Business Contacts], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Ice Asteroid], [Miranda Resort], [Invention Contest], [Import of Advanced GHG], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Anti-Gravity Technology], [Big Asteroid], [Convoy From Europa], [AI Central], [Media Archives], use[AI Central], heat->temp, heat->temp, [Flooding], [Algae], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Giant Ice Asteroid], [Kelp Farming], heat->temp, heat->temp, [Permafrost Extraction], [Imported GHG], [Bushes], use[AI Central], [Bribed Committee], plants->greenery, heat->temp, [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], [Trees], plants->greenery, heat->temp, plants->greenery, heat->temp, use[AI Central], [Plantation], [Insects], pass,
+gen 6: buy, buy, buy, pass, [Lava Flows], [Strip Mine], [Farming], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Mangrove], plants->greenery, [Local Heat Trapping], plants->greenery, [Restricted Area], use[Restricted Area], [Solar Wind Power], [Vesta Shipyard], use[Search For Life], heat->temp, pass,
+terraformed in generation 6, VP 89

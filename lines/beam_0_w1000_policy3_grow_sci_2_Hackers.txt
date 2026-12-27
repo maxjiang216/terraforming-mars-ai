@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], [Convoy From Europa], heat->temp, [Invention Contest], [Imported GHG], [Business Contacts], [Imported Hydrogen], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], heat->temp, use[AI Central], heat->temp, [Cartel], pass,
+gen 4: pass, [Anti-Gravity Technology], [Asteroid], [Comet], [Media Archives], [Big Asteroid], use[AI Central], [Ice Asteroid], heat->temp, heat->temp, heat->temp, [Trees], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Kelp Farming], [Heather], use[AI Central], [Bushes], plants->greenery, [Local Heat Trapping], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Large Convoy], [Protected Valley], [Nitrogen-Rich Asteroid], [Algae], plants->greenery, plants->greenery, use[AI Central], [Nitrophilic Moss], [Insects], pass,
+gen 7: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Farming], [Plantation], greenery, plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 89

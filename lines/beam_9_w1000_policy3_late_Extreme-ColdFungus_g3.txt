@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Flooding], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 2: buy, pass, [Lava Flows], unmi-tr, pass,
+gen 3: buy, buy, buy, pass, [Extreme-Cold Fungus], [Mining Area], [Investment Loan], use[Extreme-Cold Fungus], plants->greenery, unmi-tr, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Extreme-Cold Fungus], unmi-tr, pass,
+gen 5: buy, buy, buy, pass, [Black Polar Dust], plants->greenery, [Nitrophilic Moss], unmi-tr, use[Extreme-Cold Fungus], pass,
+gen 6: buy, pass, [Ice Asteroid], [Kelp Farming], unmi-tr, use[Extreme-Cold Fungus], heat->temp, pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 8: buy, pass, [Convoy From Europa], [Comet], plants->greenery, heat->temp, [Bushes], plants->greenery, use[Extreme-Cold Fungus], [Insects], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Trees], use[Extreme-Cold Fungus], unmi-tr, asteroid, pass,
+gen 10: buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, asteroid, [Mangrove], [Business Contacts], asteroid, unmi-tr, [Olympus Conference], [Invention Contest], sell-card, [Imported GHG], heat->temp, pass,
+terraformed in generation 10, VP 82

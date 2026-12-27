@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 3: buy, pass, [AI Central], heat->temp, use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Invention Contest], use[AI Central], [Import of Advanced GHG], [Media Archives], [Imported Hydrogen], [Nuclear Zone], [Cartel], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Ice Asteroid], use[AI Central], [Kelp Farming], plants->greenery, [Heather], heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, use[AI Central], [Algae], plants->greenery, [Moss], pass,
+gen 7: pass, use[AI Central], [Big Asteroid], [Large Convoy], [Trees], plants->greenery, [Bushes], plants->greenery, [Insects], [Local Heat Trapping], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Black Polar Dust], plants->greenery, plants->greenery, [Farming], plants->greenery, pass,
+gen 9: buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], [Soletta], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Mining Area], [Business Contacts], plants->greenery, [Restricted Area], use[Restricted Area], [Miranda Resort], [Mineral Deposit], [Water Splitting Plant], use[Water Splitting Plant], heat->temp, pass,
+terraformed in generation 9, VP 86

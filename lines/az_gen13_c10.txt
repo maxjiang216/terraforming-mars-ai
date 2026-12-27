@@ -1,0 +1,15 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Nuclear Zone], [Lava Flows], pass,
+gen 2: buy, pass, [Convoy From Europa], [Technology Demonstration], [Flooding], plants->greenery, [Mineral Deposit], pass,
+gen 3: buy, buy, buy, pass, [Mining Area], [Deep Well Heating], [Investment Loan], pass,
+gen 4: buy, buy, buy, pass, [Business Network], [Rad-Chem Factory], [Ice Asteroid], pass,
+gen 5: buy, buy, buy, pass, [Nitrophilic Moss], pass,
+gen 6: pass, [Giant Ice Asteroid], heat->temp, [Algae], pass,
+gen 7: buy, pass, [Moss], use[Business Network], [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, asteroid, use[Business Network], [Mine], pass,
+gen 9: buy, buy, buy, pass, [Deimos Down], plants->greenery, use[Business Network], [Artificial Lake], plants->greenery, pass,
+gen 10: pass, use[Business Network], [Great Dam], [Noctis City], [Kelp Farming], plants->greenery, heat->temp, [Trees], pass,
+gen 11: buy, buy, buy, pass, [Adapted Lichen], [Insects], [Giant Space Mirror], plants->greenery, plants->greenery, [Bribed Committee], asteroid, pass,
+gen 12: buy, pass, plants->greenery, plants->greenery, [Cartel], asteroid, asteroid, asteroid, plants->greenery, use[Business Network], [Big Asteroid], pass,
+gen 13: buy, pass, plants->greenery, plants->greenery, plants->greenery, use[Business Network], plants->greenery, [Optimal Aerobraking], [Imported Hydrogen], power-plant, power-plant, power-plant, power-plant, plants->greenery, pass,
+terraformed in generation 13, VP 85

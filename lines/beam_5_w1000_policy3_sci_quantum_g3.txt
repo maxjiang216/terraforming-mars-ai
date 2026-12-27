@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, buy, pass, [Lagrange Observatory], use[Search For Life], [Investment Loan], [Quantum Extractor], pass,
+gen 3: buy, buy, pass, [Mass Converter], [Optimal Aerobraking], pass,
+gen 4: buy, pass, [Convoy From Europa], [Technology Demonstration], heat->temp, [Flooding], [Corporate Stronghold], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Ice Asteroid], [Kelp Farming], heat->temp, plants->greenery, [Imported GHG], heat->temp, pass,
+gen 7: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, heat->temp, asteroid, plants->greenery, [Algae], pass,
+gen 8: buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Bushes], [Protected Valley], [Farming], plants->greenery, plants->greenery, [Insects], greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Soletta], [Mining Area], greenery, plants->greenery, plants->greenery, plants->greenery, [Local Heat Trapping], plants->greenery, plants->greenery, [Invention Contest], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 10, VP 83

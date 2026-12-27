@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Convoy From Europa], [Imported GHG], [Miranda Resort], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [Media Group], [AI Central], use[AI Central], [Import of Advanced GHG], [Flooding], heat->temp, heat->temp, [Imported Hydrogen], plants->greenery, [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Business Contacts], [Ice Asteroid], [Algae], use[AI Central], heat->temp, heat->temp, [Invention Contest], [Media Archives], [Asteroid], heat->temp, plants->greenery, [Big Asteroid], [Restricted Area], use[Restricted Area], [Solar Wind Power], [Comet], use[Search For Life], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Kelp Farming], [Trees], heat->temp, heat->temp, use[AI Central], plants->greenery, [Bushes], plants->greenery, [Satellites], use[Restricted Area], [Bribed Committee], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Mangrove], [Strip Mine], [Insects], use[Restricted Area], [Mining Rights], plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, pass, [Farming], [Giant Space Mirror], use[AI Central], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, use[Restricted Area], [Development Center], [Local Heat Trapping], use[Development Center], [Industrial Center], [Noctis City], heat->temp, pass,
+terraformed in generation 7, VP 92

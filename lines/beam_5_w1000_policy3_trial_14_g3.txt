@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Mining Rights], pass,
+gen 2: buy, pass, [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Space Elevator], use[Space Elevator], [Deep Well Heating], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], plants->greenery, [Technology Demonstration], use[Space Elevator], [Flooding], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Space Elevator], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Convoy From Europa], [Mohole Area], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Deimos Down], plants->greenery, heat->temp, [Artificial Lake], [Algae], plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Business Contacts], [Trees], use[Space Elevator], [Moss], pass,
+gen 9: buy, pass, [Big Asteroid], use[Space Elevator], [Protected Valley], [Insects], heat->temp, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Mangrove], heat->temp, [Farming], pass,
+gen 11: buy, buy, pass, [Bushes], plants->greenery, [Restricted Area], use[Restricted Area], [Methane From Titan], power-plant, power-plant, power-plant, use[Space Elevator], city, plants->greenery, plants->greenery, plants->greenery, city, heat->temp, pass,
+terraformed in generation 11, VP 89

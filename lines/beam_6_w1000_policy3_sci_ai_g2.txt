@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, pass, [Research], [Search For Life], [Giant Ice Asteroid], [Technology Demonstration], [Investment Loan], [Fueled Generators], pass,
+gen 2: buy, pass, [AI Central], use[AI Central], [Earth Office], pass,
+gen 3: pass, [Flooding], use[AI Central], [Nuclear Zone], plants->greenery, [Quantum Extractor], pass,
+gen 4: buy, pass, [Mass Converter], use[AI Central], [Cartel], pass,
+gen 5: buy, pass, [Ice Asteroid], use[AI Central], [Imported GHG], heat->temp, pass,
+gen 6: buy, pass, [Optimal Aerobraking], [Big Asteroid], [Convoy From Europa], heat->temp, use[AI Central], [Asteroid], [Imported Hydrogen], plants->greenery, heat->temp, heat->temp, [Algae], pass,
+gen 7: pass, use[AI Central], [Kelp Farming], heat->temp, [Artificial Lake], heat->temp, plants->greenery, [Trees], [Heather], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, use[AI Central], [Bushes], plants->greenery, plants->greenery, heat->temp, [Business Contacts], [Ironworks], use[Ironworks], [Mining Area], pass,
+gen 9: pass, use[Ironworks], plants->greenery, use[AI Central], [Farming], [Insects], heat->temp, greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, use[Ironworks], [Mohole Area], [Robotic Workforce: Mohole Area], [Methane From Titan], plants->greenery, plants->greenery, use[AI Central], [Invention Contest], [Media Archives], [Miranda Resort], use[Search For Life], plants->greenery, city, heat->temp, pass,
+terraformed in generation 10, VP 86

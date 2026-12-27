@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Business Network], [Nuclear Zone], [Sponsors], use[Business Network], [Investment Loan], [Cartel], pass,
+gen 2: buy, pass, [Lava Flows], use[Business Network], [Mining Area], pass,
+gen 3: buy, pass, [Ice Asteroid], use[Business Network], plants->greenery, [Business Contacts], [Mining Rights], pass,
+gen 4: pass, [Giant Ice Asteroid], use[Business Network], pass,
+gen 5: buy, pass, [Black Polar Dust], [Convoy From Europa], [Mohole Area], plants->greenery, use[Business Network], [Algae], pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Flooding], use[Business Network], plants->greenery, heat->temp, [Imported GHG], heat->temp, pass,
+gen 7: buy, pass, [Deimos Down], use[Business Network], heat->temp, [Artificial Lake], plants->greenery, [Nitrophilic Moss], [Bushes], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Trees], use[Business Network], plants->greenery, [Local Heat Trapping], plants->greenery, pass,
+gen 9: buy, pass, [Insects], plants->greenery, plants->greenery, use[Business Network], [Towing A Comet], asteroid, plants->greenery, heat->temp, heat->temp, pass,
+gen 10: buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Restricted Area], use[Restricted Area], [Mangrove], use[Business Network], [Technology Demonstration], [Nuclear Power], [Invention Contest], power-plant, [Magnetic Field Generators], asteroid, pass,
+terraformed in generation 10, VP 80

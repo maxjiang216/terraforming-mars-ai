@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Business Contacts], [Imported GHG], [Convoy From Europa], [Invention Contest], heat->temp, [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Protected Valley], [Flooding], plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], pass,
+gen 3: buy, buy, pass, [Imported Hydrogen], heat->temp, heat->temp, [Subterranean Reservoir], plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], [Investment Loan], [Kelp Farming], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Algae], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 6: buy, buy, pass, [Lava Flows], [Trees], heat->temp, heat->temp, plants->greenery, plants->greenery, aquifer, [Insects], pass,
+gen 7: buy, buy, buy, pass, [Towing A Comet], plants->greenery, [Bushes], plants->greenery, plants->greenery, heat->temp, heat->temp, [Farming], pass,
+gen 8: buy, buy, buy, pass, [Heather], plants->greenery, [Nitrophilic Moss], plants->greenery, [Large Convoy], [Cartel], plants->greenery, plants->greenery, [Research], [Local Heat Trapping], [Noctis Farming], heat->temp, pass,
+terraformed in generation 8, VP 80

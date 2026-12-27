@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: buy, pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Investment Loan], pass,
+gen 2: buy, buy, pass, [AI Central], use[AI Central], pass,
+gen 3: pass, [Lagrange Observatory], [Earth Office], [Import of Advanced GHG], [Nuclear Zone], use[AI Central], heat->temp, heat->temp, pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Media Group], [Business Contacts], [Hired Raiders], use[AI Central], heat->temp, [Invention Contest], [Convoy From Europa], [Media Archives], [Cartel], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Bushes], heat->temp, heat->temp, use[AI Central], [Heather], plants->greenery, [Moss], pass,
+gen 6: pass, use[AI Central], [Ice Asteroid], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, heat->temp, plants->greenery, asteroid, pass,
+gen 7: pass, use[AI Central], [Kelp Farming], [Trees], plants->greenery, aquifer, [Greenhouses], [Insects], plants->greenery, pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, use[AI Central], [Farming], [Protected Valley], [Miranda Resort], plants->greenery, heat->temp, pass,
+gen 9: buy, pass, [Algae], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Methane From Titan], [Mining Area], plants->greenery, power-plant, use[Search For Life], city, greenery, heat->temp, pass,
+terraformed in generation 9, VP 92

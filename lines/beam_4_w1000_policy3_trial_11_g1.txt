@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: pass, [Inventors' Guild], [Giant Ice Asteroid], pass,
+gen 2: buy, pass, [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, pass, [Black Polar Dust], [Algae], pass,
+gen 4: buy, pass, [Kelp Farming], plants->greenery, pass,
+gen 5: buy, buy, pass, heat->temp, [Grass], plants->greenery, [Nitrophilic Moss], use[Inventors' Guild], pass,
+gen 6: buy, pass, [Ice Asteroid], plants->greenery, [Insects], use[Inventors' Guild], pass,
+gen 7: pass, [Research], [Quantum Extractor], plants->greenery, [Mass Converter], plants->greenery, use[Inventors' Guild], heat->temp, pass,
+gen 8: pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[Inventors' Guild], heat->temp, [Technology Demonstration], pass,
+gen 9: pass, [Comet], heat->temp, [Convoy From Europa], [Trees], plants->greenery, plants->greenery, plants->greenery, [Imported GHG], heat->temp, pass,
+gen 10: pass, [Deimos Down], heat->temp, heat->temp, asteroid, plants->greenery, plants->greenery, use[Inventors' Guild], [Business Contacts], [Mining Area], plants->greenery, [Invention Contest], [Investment Loan], asteroid, pass,
+terraformed in generation 10, VP 74

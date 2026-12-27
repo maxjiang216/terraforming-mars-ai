@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lava Flows], unmi-tr, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Cartel], [Investment Loan], [Flooding], unmi-tr, pass,
+gen 3: buy, buy, pass, [Black Polar Dust], plants->greenery, [Mining Area], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], unmi-tr, pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], heat->temp, plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Algae], heat->temp, unmi-tr, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Imported Hydrogen], plants->greenery, unmi-tr, pass,
+gen 8: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, [Bushes], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, pass, [Trees], plants->greenery, plants->greenery, plants->greenery, [Business Contacts], [Mohole Area], [Robotic Workforce: Mohole Area], [Technology Demonstration], [Olympus Conference], [Research], [Local Heat Trapping], plants->greenery, unmi-tr, pass,
+gen 10: pass, [Quantum Extractor], [Mass Converter], heat->temp, [AI Central], plants->greenery, [Strip Mine], plants->greenery, use[AI Central], sell-card, unmi-tr, [Imported GHG], heat->temp, pass,
+gen 11: buy, buy, pass, [Viral Enhancers], heat->temp, heat->temp, use[AI Central], [Farming], [Invention Contest], [Media Archives], [Miranda Resort], [Cloud Seeding], unmi-tr, power-plant, power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 11, VP 91

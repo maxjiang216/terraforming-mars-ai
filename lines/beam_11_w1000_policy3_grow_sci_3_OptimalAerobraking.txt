@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Nuclear Zone], [Business Contacts], [Imported GHG], [Cartel], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Convoy From Europa], heat->temp, plants->greenery, [Ice Asteroid], pass,
+gen 3: buy, buy, buy, buy, pass, [Bribed Committee], [AI Central], use[AI Central], heat->temp, [Import of Advanced GHG], [Flooding], [Media Archives], [Algae], plants->greenery, heat->temp, [Miranda Resort], pass,
+gen 4: buy, buy, pass, [Anti-Gravity Technology], [Big Asteroid], use[AI Central], [Towing A Comet], heat->temp, heat->temp, [Bushes], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Trees], [Kelp Farming], heat->temp, heat->temp, use[AI Central], [Invention Contest], [Heather], plants->greenery, [Satellites], pass,
+gen 6: pass, use[AI Central], [Nitrogen-Rich Asteroid], [Protected Valley], [Insects], plants->greenery, [Strip Mine], heat->temp, pass,
+gen 7: buy, buy, pass, [Farming], [Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Robotic Workforce: Mohole Area], [Solar Wind Power], greenery, power-plant, use[Search For Life], [Noctis City], heat->temp, pass,
+terraformed in generation 7, VP 90

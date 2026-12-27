@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Lightning Harvest], pass,
+gen 2: pass, [Lava Flows], pass,
+gen 3: buy, pass, [AI Central], use[AI Central], pass,
+gen 4: pass, [Quantum Extractor], [Mass Converter], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Convoy From Europa], [Flooding], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Big Asteroid], [Ice Asteroid], use[AI Central], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 7: buy, pass, [Deimos Down], [Artificial Lake], use[AI Central], [Towing A Comet], heat->temp, plants->greenery, [Bushes], plants->greenery, pass,
+gen 8: pass, [Nitrogen-Rich Asteroid], [Trees], plants->greenery, use[AI Central], [Algae], [Insects], heat->temp, heat->temp, pass,
+gen 9: buy, pass, use[AI Central], [Strip Mine], [Farming], [Methane From Titan], plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, pass, greenery, use[AI Central], [Beam From A Thorium Asteroid], [Power Grid], heat->temp, [Business Contacts], plants->greenery, [Restricted Area], use[Restricted Area], [Mining Area], use[Search For Life], [Lagrange Observatory], plants->greenery, [Investment Loan], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 87

@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], use[Search For Life], [Convoy From Europa], heat->temp, [Invention Contest], [Imported Hydrogen], [Business Contacts], [Nuclear Zone], plants->greenery, [Imported GHG], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], use[AI Central], [Hired Raiders], heat->temp, [Media Archives], heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Comet], [Asteroid], [Ice Asteroid], use[AI Central], [Algae], plants->greenery, heat->temp, heat->temp, [Miranda Resort], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Towing A Comet], [Kelp Farming], plants->greenery, use[AI Central], [Nitrophilic Moss], pass,
+gen 6: pass, [Large Convoy], [Trees], [Nitrogen-Rich Asteroid], use[AI Central], plants->greenery, [Mohole Area], [Bushes], heat->temp, plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Farming], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, use[AI Central], plants->greenery, [Strip Mine], greenery, [Restricted Area], use[Restricted Area], [Local Heat Trapping], plants->greenery, [Industrial Center], [Mangrove], heat->temp, pass,
+terraformed in generation 7, VP 88

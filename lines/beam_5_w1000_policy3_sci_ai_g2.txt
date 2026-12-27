@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Power Plant], pass,
+gen 2: buy, pass, [AI Central], use[AI Central], pass,
+gen 3: pass, use[AI Central], [Mining Rights], [Investment Loan], [Quantum Extractor], pass,
+gen 4: pass, [Mass Converter], use[AI Central], [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Earth Office], [Business Contacts], [Imported GHG], heat->temp, [Cartel], pass,
+gen 5: buy, pass, [Ice Asteroid], heat->temp, use[AI Central], plants->greenery, [Imported Hydrogen], heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Heather], use[AI Central], [Deep Well Heating], pass,
+gen 7: pass, [Deimos Down], use[AI Central], [Artificial Lake], [Kelp Farming], heat->temp, heat->temp, plants->greenery, plants->greenery, [Nitrophilic Moss], pass,
+gen 8: buy, pass, [Bushes], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, plants->greenery, use[AI Central], [Trees], pass,
+gen 9: pass, [Algae], plants->greenery, use[AI Central], [Farming], plants->greenery, [Insects], pass,
+gen 10: buy, pass, [Mohole Area], plants->greenery, use[AI Central], [Media Archives], [Methane From Titan], pass,
+gen 11: buy, buy, pass, [Robotic Workforce: Mohole Area], [Biomass Combustors], use[AI Central], [Power Grid], [Invention Contest], [Miranda Resort], power-plant, power-plant, use[Search For Life], city, city, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, plants->greenery, plants->greenery, pass,
+terraformed in generation 11, VP 96

@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Business Contacts], [Deep Well Heating], [Technology Demonstration], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Arctic Algae], [Investment Loan], [Flooding], plants->greenery, [Olympus Conference], pass,
+gen 3: buy, buy, pass, [Media Group], [Convoy From Europa], [Robotic Workforce: Mohole Area], heat->temp, [Invention Contest], [Cartel], plants->greenery, pass,
+gen 4: buy, pass, [Lava Flows], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], heat->temp, [Subterranean Reservoir], heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], [Restricted Area], use[Restricted Area], plants->greenery, [Kelp Farming], plants->greenery, plants->greenery, [Sponsors], [Heather], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Restricted Area], [Trees], plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, pass, [Research], [Mass Converter], [Quantum Extractor], [Miranda Resort], [Algae], plants->greenery, use[Restricted Area], plants->greenery, [Bushes], pass,
+gen 9: buy, buy, buy, buy, pass, [Local Heat Trapping], [Large Convoy], [Farming], plants->greenery, plants->greenery, plants->greenery, [Imported GHG], [Bribed Committee], [Media Archives], greenery, plants->greenery, use[Restricted Area], [Inventors' Guild], use[Inventors' Guild], [Business Network], use[Business Network], [Lagrange Observatory], [Mineral Deposit], [Noctis City], plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 89

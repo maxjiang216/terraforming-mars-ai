@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Investment Loan], [Mohole Area], [Mining Area], pass,
+gen 2: buy, pass, [Regolith Eaters], use[Regolith Eaters], pass,
+gen 3: buy, buy, pass, [Mining Rights], heat->temp, use[Regolith Eaters], [Flooding], pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], use[Regolith Eaters], pass,
+gen 5: buy, pass, [Lava Flows], [Deep Well Heating], heat->temp, use[Regolith Eaters], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, [Carbonate Processing], pass,
+gen 7: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, use[Regolith Eaters], heat->temp, pass,
+gen 8: buy, pass, heat->temp, [Towing A Comet], [Kelp Farming], plants->greenery, [Technology Demonstration], [Heather], use[Regolith Eaters], [Insects], pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Regolith Eaters], plants->greenery, heat->temp, [Trees], pass,
+gen 10: buy, buy, pass, [Algae], greenery, [Business Contacts], plants->greenery, plants->greenery, plants->greenery, greenery, [Eos Chasma National Park], plants->greenery, [Bushes], use[Regolith Eaters], heat->temp, pass,
+terraformed in generation 10, VP 73

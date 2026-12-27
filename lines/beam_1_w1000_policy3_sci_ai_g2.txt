@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Investment Loan], [Nuclear Zone], [Fueled Generators], pass,
+gen 2: buy, pass, [AI Central], plants->greenery, use[AI Central], pass,
+gen 3: pass, use[AI Central], [Quantum Extractor], pass,
+gen 4: pass, [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Media Group], use[AI Central], [Imported GHG], [Asteroid], [Convoy From Europa], plants->greenery, heat->temp, [Cartel], heat->temp, pass,
+gen 5: buy, pass, [Ice Asteroid], heat->temp, use[AI Central], [Comet], plants->greenery, [Invention Contest], [Business Contacts], [Imported Hydrogen], [Flooding], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], [Kelp Farming], plants->greenery, [Media Archives], heat->temp, heat->temp, use[AI Central], [Nitrophilic Moss], [Heather], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, use[AI Central], [Trees], plants->greenery, [Bushes], plants->greenery, pass,
+gen 8: buy, pass, [Protected Valley], [Insects], use[AI Central], plants->greenery, [Mohole Area], plants->greenery, heat->temp, [Farming], plants->greenery, pass,
+gen 9: buy, pass, [Algae], plants->greenery, heat->temp, use[AI Central], plants->greenery, plants->greenery, [Robotic Workforce: Mohole Area], [Large Convoy], [Local Heat Trapping], [Tundra Farming], plants->greenery, use[Search For Life], plants->greenery, plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 90

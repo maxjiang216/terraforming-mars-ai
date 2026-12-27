@@ -1,0 +1,9 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Investment Loan], [Convoy From Europa], [Technology Demonstration], [Imported Hydrogen], plants->greenery, [Business Contacts], [Nuclear Zone], [Flooding], plants->greenery, heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Asteroid], [Cartel], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Big Asteroid], [Comet], plants->greenery, heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Algae], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Lava Flows], heat->temp, plants->greenery, [Trees], [Bushes], plants->greenery, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Kelp Farming], plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, pass, [Mangrove], [Insects], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Large Convoy], greenery, plants->greenery, [Invention Contest], [Media Archives], [Industrial Center], [Research], [Imported GHG], heat->temp, [Trans-Neptune Probe], pass,
+terraformed in generation 7, VP 79

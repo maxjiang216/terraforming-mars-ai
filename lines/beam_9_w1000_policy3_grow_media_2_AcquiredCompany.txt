@@ -1,0 +1,10 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Flooding], [Business Contacts], [Imported GHG], [Nuclear Zone], heat->temp, unmi-tr, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Cartel], [Investment Loan], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, pass, [Big Asteroid], [Ice Asteroid], heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Kelp Farming], pass,
+gen 5: buy, pass, [Towing A Comet], [Algae], plants->greenery, heat->temp, [Asteroid], heat->temp, pass,
+gen 6: buy, pass, [Lava Flows], plants->greenery, greenery, greenery, plants->greenery, unmi-tr, pass,
+gen 7: buy, buy, buy, pass, [Deimos Down], [Bushes], [Protected Valley], [Insects], plants->greenery, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, greenery, plants->greenery, greenery, unmi-tr, pass,
+terraformed in generation 8, VP 74

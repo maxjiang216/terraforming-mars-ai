@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Nuclear Zone], use[Nitrite Reducing Bacteria], [Deep Well Heating], pass,
+gen 2: buy, buy, buy, pass, use[Nitrite Reducing Bacteria (b)], [Mohole Area], [Mining Area], [Technology Demonstration], [Investment Loan], [Lava Flows], pass,
+gen 3: buy, pass, [Flooding], [Convoy From Europa], plants->greenery, [Robotic Workforce: Mohole Area], use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, pass, [Subterranean Reservoir], heat->temp, use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Deimos Down], heat->temp, heat->temp, [Artificial Lake], [Heather], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Towing A Comet], [Kelp Farming], plants->greenery, [Nitrophilic Moss], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, use[Nitrite Reducing Bacteria (b)], [Trees], pass,
+gen 9: buy, buy, buy, pass, [Farming], [Algae], use[Nitrite Reducing Bacteria], plants->greenery, [Insects], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Grass], [Soletta], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Local Heat Trapping], plants->greenery, use[Nitrite Reducing Bacteria (b)], [Business Contacts], [Invention Contest], [Media Archives], [Mangrove], city, heat->temp, pass,
+terraformed in generation 10, VP 82

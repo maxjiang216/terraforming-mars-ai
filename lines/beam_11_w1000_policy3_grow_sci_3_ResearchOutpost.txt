@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Invention Contest], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, [Business Contacts], [Imported Hydrogen], [Ice Asteroid], pass,
+gen 3: buy, buy, buy, buy, pass, [Anti-Gravity Technology], [Import of Advanced GHG], [Flooding], [AI Central], use[AI Central], heat->temp, [Media Archives], [Algae], heat->temp, plants->greenery, plants->greenery, [Miranda Resort], pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Giant Ice Asteroid], use[AI Central], [Asteroid], [Comet], heat->temp, heat->temp, heat->temp, heat->temp, [Restricted Area], [Heather], plants->greenery, use[Restricted Area], [Bushes], pass,
+gen 5: buy, buy, pass, [Nitrogen-Rich Asteroid], [Kelp Farming], use[AI Central], [Trees], [Solar Wind Power], heat->temp, heat->temp, plants->greenery, [Satellites], pass,
+gen 6: buy, pass, [Farming], plants->greenery, use[AI Central], [Strip Mine], [Mohole Area], [Insects], use[Restricted Area], [Robotic Workforce: Mohole Area], pass,
+gen 7: buy, buy, buy, pass, [Lunar Beam], [Fusion Power], [Beam From A Thorium Asteroid], [Power Grid], use[AI Central], [Grass], [Corporate Stronghold], use[Restricted Area], [Local Heat Trapping], use[Search For Life], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 7, VP 86

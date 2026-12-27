@@ -1,0 +1,11 @@
+corporation: Helion
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Business Network], [Nuclear Zone], [Business Contacts], [Optimal Aerobraking], [Technology Demonstration], [Cartel], [Imported GHG], heat->temp, use[Business Network], [Investment Loan], pass,
+gen 2: buy, pass, [Big Asteroid], use[Business Network], [Imported Hydrogen], heat->temp, pass,
+gen 3: buy, buy, pass, [Lava Flows], [Flooding], plants->greenery, use[Business Network], [Mining Area], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], heat->temp, use[Business Network], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Bushes], pass,
+gen 6: buy, pass, [Deimos Down], heat->temp, use[Business Network], [Artificial Lake], plants->greenery, [Algae], plants->greenery, pass,
+gen 7: buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, use[Business Network], [Lichen], pass,
+gen 8: buy, pass, [Farming], [Kelp Farming], use[Business Network], plants->greenery, [Insects], plants->greenery, asteroid, plants->greenery, pass,
+gen 9: buy, pass, plants->greenery, plants->greenery, [Insulation], plants->greenery, use[Business Network], [Miranda Resort], greenery, greenery, greenery, pass,
+terraformed in generation 9, VP 79

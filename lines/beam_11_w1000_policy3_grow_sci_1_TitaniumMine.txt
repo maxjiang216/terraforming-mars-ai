@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Convoy From Europa], [Invention Contest], [Flooding], plants->greenery, [Miranda Resort], pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, [Optimal Aerobraking], [Imported GHG], heat->temp, [Asteroid], [Import of Advanced GHG], [Ice Asteroid], heat->temp, pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Giant Ice Asteroid], use[AI Central], [Bribed Committee], [Business Contacts], [Comet], [Media Archives], [Kelp Farming], heat->temp, [Algae], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Nitrophilic Moss], use[AI Central], [Nitrogen-Rich Asteroid], [Large Convoy], [Bushes], plants->greenery, heat->temp, plants->greenery, heat->temp, heat->temp, [Trees], pass,
+gen 6: pass, use[AI Central], [Protected Valley], [Plantation], [Insects], heat->temp, plants->greenery, heat->temp, plants->greenery, greenery, pass,
+gen 7: buy, buy, pass, [Farming], [Titanium Mine], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Methane From Titan], [Open City], plants->greenery, power-plant, city, use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 97

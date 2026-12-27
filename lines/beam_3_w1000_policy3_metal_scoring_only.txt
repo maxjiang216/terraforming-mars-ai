@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mohole Area], [Technology Demonstration], [Mining Area], [Deep Well Heating], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Investment Loan], [Subterranean Reservoir], [Robotic Workforce: Mohole Area], plants->greenery, pass,
+gen 3: buy, pass, [Lava Flows], heat->temp, pass,
+gen 4: buy, pass, [Deimos Down], heat->temp, heat->temp, [Heather], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, [Kelp Farming], heat->temp, plants->greenery, [Moss], pass,
+gen 7: buy, buy, pass, heat->temp, [Trees], [Business Contacts], [Algae], plants->greenery, [Farming], pass,
+gen 8: buy, buy, pass, [Bushes], plants->greenery, plants->greenery, [Insects], greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, pass, [Corporate Stronghold], [Energy Saving], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Cloud Seeding], [Medical Lab], plants->greenery, [Invention Contest], [Local Heat Trapping], plants->greenery, plants->greenery, city, heat->temp, greenery, pass,
+terraformed in generation 10, VP 82

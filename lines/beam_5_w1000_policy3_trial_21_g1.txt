@@ -1,0 +1,14 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Nuclear Zone], use[Nitrite Reducing Bacteria], [Mining Rights], pass,
+gen 2: buy, pass, [Flooding], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 4: pass, [Lava Flows], [Deep Well Heating], use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], pass,
+gen 6: buy, buy, pass, [Convoy From Europa], [Mohole Area], plants->greenery, [Algae], use[Nitrite Reducing Bacteria], pass,
+gen 7: buy, buy, pass, [Black Polar Dust], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 8: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], [Investment Loan], [Bushes], plants->greenery, use[Nitrite Reducing Bacteria], pass,
+gen 9: buy, buy, pass, heat->temp, [Trees], use[Nitrite Reducing Bacteria], heat->temp, plants->greenery, [Technology Demonstration], plants->greenery, [Insects], pass,
+gen 10: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, heat->temp, [Farming], [Mangrove], pass,
+gen 11: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Heather], [Nitrophilic Moss], [Protected Valley], pass,
+gen 12: buy, buy, buy, buy, pass, [Tundra Farming], [Mine], plants->greenery, [Mining Area], use[Nitrite Reducing Bacteria], [Business Contacts], [Biomass Combustors], [Invention Contest], [Restricted Area], use[Restricted Area], [Development Center], use[Development Center], [Research], [Open City], [Medical Lab], plants->greenery, plants->greenery, heat->temp, pass,
+terraformed in generation 12, VP 90

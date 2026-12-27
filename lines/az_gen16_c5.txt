@@ -1,0 +1,18 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Industrial Center], use[Industrial Center], [Mining Rights], pass,
+gen 2: buy, buy, pass, use[Industrial Center], [Mine], [Nuclear Zone], pass,
+gen 3: buy, buy, buy, pass, [Flooding], pass,
+gen 4: buy, pass, use[Industrial Center], [Ice Asteroid], plants->greenery, [Mohole Area], [Business Contacts], [Moss], pass,
+gen 5: buy, buy, buy, pass, [Nitrophilic Moss], [Technology Demonstration], [Deep Well Heating], pass,
+gen 6: buy, pass, [Import of Advanced GHG], use[Industrial Center], [Peroxide Power], [Development Center], use[Development Center], sell-card, heat->temp, pass,
+gen 7: buy, buy, buy, buy, pass, [Cartel], [Local Heat Trapping], use[Development Center], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, use[Industrial Center], [Sponsors], [Imported GHG], use[Development Center], [Mining Area], pass,
+gen 9: buy, buy, buy, buy, pass, [Security Fleet], use[Industrial Center], plants->greenery, use[Development Center], heat->temp, heat->temp, heat->temp, pass,
+gen 10: buy, buy, buy, buy, pass, use[Industrial Center], [Solar Wind Power], [Business Network], [Medical Lab], [AI Central], use[AI Central], [Physics Complex], plants->greenery, heat->temp, use[Development Center], pass,
+gen 11: pass, [Mass Converter], use[Industrial Center], [Lightning Harvest], [Interstellar Colony Ship], use[AI Central], heat->temp, use[Development Center], pass,
+gen 12: buy, buy, buy, buy, pass, use[Industrial Center], use[AI Central], [Quantum Extractor], use[Business Network], [Heat Trappers], plants->greenery, heat->temp, [Magnetic Field Generators], [Earth Office], heat->temp, [Underground City], use[Development Center], pass,
+gen 13: buy, buy, buy, buy, pass, use[Industrial Center], [Giant Ice Asteroid], use[AI Central], [Artificial Lake], [Release of Inert Gases], heat->temp, plants->greenery, heat->temp, plants->greenery, [Caretaker Contract], use[Development Center], [Magnetic Field Dome], pass,
+gen 14: pass, use[Industrial Center], use[Caretaker Contract], [Kelp Farming], [Trees], use[AI Central], [Insects], [Algae], heat->temp, [Domed Crater], use[Development Center], pass,
+gen 15: buy, buy, pass, use[Industrial Center], use[Caretaker Contract], [Nitrogen-Rich Asteroid], [Lake Marineris], use[AI Central], [Anti-Gravity Technology], use[Development Center], heat->temp, [Ice Cap Melting], [Noctis City], plants->greenery, plants->greenery, [Bushes], plants->greenery, plants->greenery, plants->greenery, [Subterranean Reservoir], [Open City], [Investment Loan], [Mangrove], pass,
+gen 16: pass, use[Industrial Center], use[Caretaker Contract], use[Development Center], use[AI Central], [Biomass Combustors], plants->greenery, plants->greenery, plants->greenery, [Lava Flows], [Strip Mine], [Protected Valley], [Farming], [Deimos Down], city, [Solar Power], [Eos Chasma National Park], plants->greenery, [Urbanized Area], [Hired Raiders], sell-card, use[Business Network], sell-card, [Energy Tapping], [Invention Contest], [Optimal Aerobraking], sell-card, [CEO's Favorite Project], pass,
+terraformed in generation 16, VP 125

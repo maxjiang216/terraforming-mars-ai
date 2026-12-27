@@ -1,0 +1,11 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Optimal Aerobraking], [Giant Ice Asteroid], [Convoy From Europa], [Technology Demonstration], [Investment Loan], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], [Flooding], pass,
+gen 3: buy, pass, [Lava Flows], use[Extreme-Cold Fungus], [Mining Area], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], use[Extreme-Cold Fungus], heat->temp, [Algae], pass,
+gen 5: buy, buy, buy, pass, [Kelp Farming], [Imported GHG], heat->temp, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, [Trees], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 7: buy, buy, pass, [Big Asteroid], [Nitrogen-Rich Asteroid], plants->greenery, [Heather], [Insects], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 8: buy, buy, buy, pass, [Farming], plants->greenery, use[Extreme-Cold Fungus], plants->greenery, [Nitrophilic Moss], plants->greenery, [Bushes], pass,
+gen 9: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], [Business Contacts], use[Extreme-Cold Fungus], plants->greenery, [Mangrove], [Invention Contest], [Import of Advanced GHG], power-plant, city, heat->temp, pass,
+terraformed in generation 9, VP 82

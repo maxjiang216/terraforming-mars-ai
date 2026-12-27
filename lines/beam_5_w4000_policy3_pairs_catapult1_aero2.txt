@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Earth Catapult], [Mining Rights], pass,
+gen 2: buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Business Contacts], [Nuclear Zone], [Imported GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Asteroid], [Convoy From Europa], [Cartel], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Comet], [Mohole Area], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 5: buy, buy, buy, pass, [Flooding], [Imported Hydrogen], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Giant Ice Asteroid], [Bushes], heat->temp, heat->temp, pass,
+gen 7: buy, pass, [Towing A Comet], [Kelp Farming], plants->greenery, plants->greenery, heat->temp, heat->temp, [Trees], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Research], [Algae], plants->greenery, [Protected Valley], [Insects], heat->temp, pass,
+gen 9: buy, buy, buy, pass, plants->greenery, [Farming], [Large Convoy], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Local Heat Trapping], plants->greenery, heat->temp, [Business Network], use[Business Network], [Invention Contest], [Lagrange Observatory], [Mars University], heat->temp, pass,
+terraformed in generation 9, VP 83

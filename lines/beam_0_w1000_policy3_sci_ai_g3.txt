@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Fueled Generators], [Giant Ice Asteroid], pass,
+gen 2: buy, buy, pass, [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [AI Central], [Earth Office], use[AI Central], [Investment Loan], [Quantum Extractor], pass,
+gen 4: buy, pass, [Mass Converter], use[AI Central], [Technology Demonstration], [Cartel], pass,
+gen 5: pass, [Optimal Aerobraking], [Big Asteroid], [Ice Asteroid], heat->temp, use[AI Central], [Import of Advanced GHG], [Convoy From Europa], heat->temp, pass,
+gen 6: pass, [Towing A Comet], use[AI Central], [Comet], plants->greenery, [Kelp Farming], heat->temp, heat->temp, heat->temp, pass,
+gen 7: pass, [Bushes], plants->greenery, [Lava Flows], heat->temp, use[AI Central], [Trees], pass,
+gen 8: buy, pass, [Algae], [Nitrogen-Rich Asteroid], use[AI Central], plants->greenery, heat->temp, [Farming], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Imported GHG], [Business Contacts], [Invention Contest], [Strip Mine], [Local Heat Trapping], [Media Archives], [Protected Valley], use[AI Central], plants->greenery, plants->greenery, [Mangrove], plants->greenery, plants->greenery, [Mining Area], use[Search For Life], [Miranda Resort], heat->temp, pass,
+terraformed in generation 9, VP 80

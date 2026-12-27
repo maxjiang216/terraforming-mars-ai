@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], heat->temp, pass,
+gen 4: pass, [Anti-Gravity Technology], [Media Group], [Invention Contest], use[AI Central], heat->temp, [Import of Advanced GHG], [Imported Hydrogen], [Nuclear Zone], heat->temp, [Business Contacts], [Heather], heat->temp, [Cartel], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Bushes], heat->temp, heat->temp, plants->greenery, [Moss], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Trees], heat->temp, heat->temp, [Ice Cap Melting], plants->greenery, pass,
+gen 7: pass, use[AI Central], [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, [Farming], [Insects], heat->temp, plants->greenery, pass,
+gen 8: pass, use[AI Central], [Black Polar Dust], plants->greenery, [Algae], plants->greenery, plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: pass, use[AI Central], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, [Restricted Area], [Local Heat Trapping], use[Restricted Area], [Tundra Farming], power-plant, power-plant, city, plants->greenery, use[Search For Life], city, heat->temp, pass,
+terraformed in generation 9, VP 95

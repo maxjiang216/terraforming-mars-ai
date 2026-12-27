@@ -1,0 +1,8 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Business Contacts], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Sponsors], [Nuclear Zone], [Cartel], [Imported GHG], heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Ice Asteroid], [Asteroid], [Convoy From Europa], heat->temp, [Development Center], use[Development Center], plants->greenery, [Invention Contest], [Imported Hydrogen], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Giant Ice Asteroid], [Media Archives], heat->temp, use[Development Center], [Large Convoy], [Flooding], heat->temp, [Investment Loan], [Restricted Area], [Miranda Resort], plants->greenery, plants->greenery, use[Restricted Area], [Algae], pass,
+gen 4: buy, pass, [Deimos Down], heat->temp, heat->temp, use[Restricted Area], [Kelp Farming], plants->greenery, use[Development Center], [Trees], pass,
+gen 5: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], use[Restricted Area], [Protected Valley], plants->greenery, [Insects], heat->temp, pass,
+gen 6: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, [Strip Mine], [Mining Expedition], [Mangrove], use[Restricted Area], plants->greenery, use[Development Center], [Bribed Committee], [Fusion Power], [Local Heat Trapping], plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 6, VP 82

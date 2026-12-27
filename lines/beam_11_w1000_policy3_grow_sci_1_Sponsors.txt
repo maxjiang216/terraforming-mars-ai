@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Media Group], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Ice Asteroid], [Convoy From Europa], [Import of Advanced GHG], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], [Flooding], [Imported Hydrogen], [Algae], use[AI Central], heat->temp, heat->temp, [Imported GHG], [Media Archives], [Miranda Resort], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], use[AI Central], [Giant Ice Asteroid], [Restricted Area], plants->greenery, plants->greenery, [Kelp Farming], heat->temp, use[Restricted Area], [Invention Contest], [Heather], heat->temp, heat->temp, pass,
+gen 5: pass, use[AI Central], [Nitrogen-Rich Asteroid], [Lava Flows], heat->temp, heat->temp, [Trees], [Mining Area], use[Restricted Area], plants->greenery, plants->greenery, [Solar Wind Power], [Satellites], pass,
+gen 6: pass, use[AI Central], [Strip Mine], [Large Convoy], [Grass], [Protected Valley], [Insects], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Carbonate Processing], heat->temp, heat->temp, pass,
+gen 7: buy, pass, [Farming], use[AI Central], [Bushes], plants->greenery, plants->greenery, plants->greenery, [Methane From Titan], use[Restricted Area], [Nitrophilic Moss], power-plant, power-plant, power-plant, use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 90

@@ -1,0 +1,13 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Extreme-Cold Fungus], [Technology Demonstration], [Deep Well Heating], use[Extreme-Cold Fungus], [Mohole Area], pass,
+gen 2: buy, buy, buy, pass, [Nuclear Zone], [Mining Area], [Carbonate Processing], use[Extreme-Cold Fungus], pass,
+gen 3: buy, buy, buy, pass, [Flooding], heat->temp, [Investment Loan], plants->greenery, [Convoy From Europa], [Imported GHG], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 4: buy, buy, pass, [Lava Flows], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 5: pass, [Deimos Down], heat->temp, use[Extreme-Cold Fungus], plants->greenery, [Artificial Lake], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Kelp Farming], heat->temp, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 7: buy, pass, [Giant Ice Asteroid], plants->greenery, [Trees], use[Extreme-Cold Fungus], heat->temp, heat->temp, pass,
+gen 8: buy, buy, pass, [Algae], plants->greenery, heat->temp, [Bushes], [Farming], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], [Insects], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 10: buy, buy, pass, [Heather], use[Extreme-Cold Fungus], [Cloud Seeding], pass,
+gen 11: buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Soletta], [Business Contacts], [Tundra Farming], [Restricted Area], power-plant, power-plant, power-plant, use[Restricted Area], [Invention Contest], use[Extreme-Cold Fungus], [Research], [Caretaker Contract], use[Caretaker Contract], [Local Heat Trapping], heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, pass,
+terraformed in generation 11, VP 84

@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Nuclear Zone], [Business Contacts], [Sponsors], [Investment Loan], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Mining Rights], [Technology Demonstration], [Imported GHG], [Invention Contest], [Flooding], [Cartel], pass,
+gen 3: buy, buy, pass, [Black Polar Dust], [Mohole Area], plants->greenery, pass,
+gen 4: buy, buy, pass, [Lava Flows], [Convoy From Europa], [Nitrophilic Moss], heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, heat->temp, [Deep Well Heating], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], plants->greenery, heat->temp, [Bushes], heat->temp, [Moss], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 8: buy, buy, pass, [Trees], [Towing A Comet], heat->temp, plants->greenery, plants->greenery, plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Big Asteroid], [Mangrove], [Farming], plants->greenery, plants->greenery, [Development Center], use[Development Center], plants->greenery, plants->greenery, heat->temp, [Large Convoy], [Local Heat Trapping], plants->greenery, [Business Network], use[Business Network], [Industrial Center], [Research], [Media Archives], [Noctis City], asteroid, pass,
+terraformed in generation 9, VP 87

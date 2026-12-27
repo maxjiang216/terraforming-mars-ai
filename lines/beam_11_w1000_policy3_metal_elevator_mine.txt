@@ -1,0 +1,12 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Mine], [Giant Ice Asteroid], [Flooding], [Technology Demonstration], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Space Elevator], [Earth Office], pass,
+gen 3: buy, buy, buy, pass, [Sponsors], [Cartel], use[Space Elevator], [Deep Well Heating], pass,
+gen 4: buy, buy, buy, pass, [Lava Flows], [Imported Hydrogen], plants->greenery, [Business Contacts], use[Space Elevator], [Mining Area], pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Media Archives], [Kelp Farming], [Moss], use[Space Elevator], pass,
+gen 6: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, pass,
+gen 7: buy, pass, [Convoy From Europa], [Towing A Comet], plants->greenery, plants->greenery, [Nitrophilic Moss], use[Space Elevator], [Insects], pass,
+gen 8: buy, buy, pass, plants->greenery, [Deimos Down], plants->greenery, heat->temp, asteroid, use[Space Elevator], [Trees], pass,
+gen 9: buy, buy, pass, [Bushes], plants->greenery, plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, [Mangrove], [Methane From Titan], use[Space Elevator], pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, [Miranda Resort], use[Space Elevator], heat->temp, [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Invention Contest], power-plant, [Noctis City], asteroid, pass,
+terraformed in generation 10, VP 89

@@ -1,0 +1,17 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Lava Flows], unmi-tr, pass,
+gen 2: buy, buy, pass, [Power Infrastructure], [Mining Area], [Technology Demonstration], [Investment Loan], [Lagrange Observatory], pass,
+gen 3: pass, [Geothermal Power], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], pass,
+gen 5: buy, buy, pass, [Comet], pass,
+gen 6: buy, buy, buy, pass, heat->temp, [Rad-Suits], pass,
+gen 7: buy, buy, pass, [Lichen], [Big Asteroid], pass,
+gen 8: buy, buy, buy, buy, pass, [Heather], [Flooding], heat->temp, plants->greenery, plants->greenery, [Imported Hydrogen], unmi-tr, pass,
+gen 9: buy, buy, pass, [Capital], plants->greenery, [Cartel], pass,
+gen 10: pass, [Development Center], [Giant Ice Asteroid], plants->greenery, heat->temp, sell-card, [Algae], sell-card, pass,
+gen 11: buy, buy, buy, pass, [Deimos Down], [Noctis Farming], plants->greenery, [Nitrophilic Moss], unmi-tr, pass,
+gen 12: buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], pass,
+gen 13: buy, buy, buy, buy, pass, plants->greenery, [Insects], plants->greenery, [Kelp Farming], plants->greenery, [Imported Nitrogen], heat->temp, [Peroxide Power], pass,
+gen 14: buy, buy, buy, buy, pass, [Farming], [Black Polar Dust], [Underground City], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Development Center], [Towing A Comet], pass,
+gen 15: pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Media Group], [Bushes], [Business Contacts], [Mangrove], [Equatorial Magnetizer], [Invention Contest], [Convoy From Europa], power-plant, use[Equatorial Magnetizer], [Inventors' Guild], use[Inventors' Guild], power-plant, pass,
+terraformed in generation 15, VP 94

@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Nuclear Zone], [Lava Flows], [Business Contacts], [Olympus Conference], [Cartel], pass,
+gen 2: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Flooding], plants->greenery, [Imported Hydrogen], [Research], heat->temp, [Media Group], [Invention Contest], [Imported GHG], heat->temp, [Restricted Area], [Investment Loan], use[Restricted Area], plants->greenery, [Lagrange Observatory], [Mass Converter], [Media Archives], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], use[Restricted Area], [Algae], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Towing A Comet], plants->greenery, [Import of Advanced GHG], [Kelp Farming], plants->greenery, heat->temp, heat->temp, heat->temp, use[Restricted Area], [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Nitrogen-Rich Asteroid], [Asteroid], heat->temp, heat->temp, use[Restricted Area], [Trees], plants->greenery, pass,
+gen 6: buy, buy, pass, [Bushes], [Insects], heat->temp, plants->greenery, plants->greenery, use[Restricted Area], [Farming], greenery, pass,
+gen 7: buy, buy, pass, [Quantum Extractor], heat->temp, plants->greenery, [Mohole Area], [Miranda Resort], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Robotic Workforce: Mohole Area], [Large Convoy], [Local Heat Trapping], plants->greenery, [Business Network], use[Business Network], [Industrial Center], [Development Center], use[Development Center], [Trans-Neptune Probe], [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 7, VP 88

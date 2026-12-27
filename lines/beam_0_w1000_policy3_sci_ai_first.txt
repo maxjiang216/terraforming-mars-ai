@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Deep Well Heating], pass,
+gen 2: buy, buy, pass, [AI Central], [Investment Loan], use[AI Central], [Quantum Extractor], pass,
+gen 3: buy, pass, [Mass Converter], [Lagrange Observatory], use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Optimal Aerobraking], use[AI Central], [Technology Demonstration], heat->temp, [Media Group], [Imported GHG], [Invention Contest], heat->temp, [Convoy From Europa], [Flooding], pass,
+gen 5: buy, pass, [Big Asteroid], [Ice Asteroid], use[AI Central], [Towing A Comet], plants->greenery, [Grass], heat->temp, plants->greenery, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], use[AI Central], [Artificial Lake], [Kelp Farming], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 7: pass, [Nitrogen-Rich Asteroid], greenery, heat->temp, use[AI Central], [Trees], plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, buy, pass, [Algae], [Methane From Titan], use[AI Central], [Bushes], plants->greenery, [Farming], plants->greenery, pass,
+gen 9: buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, greenery, use[AI Central], [Cartel], [Business Contacts], [Import of Advanced GHG], use[Search For Life], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 9, VP 92

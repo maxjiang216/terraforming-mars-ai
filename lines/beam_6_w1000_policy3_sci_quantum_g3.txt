@@ -1,0 +1,13 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Giant Ice Asteroid], pass,
+gen 2: pass, [Lagrange Observatory], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, pass, [Quantum Extractor], [Mass Converter], pass,
+gen 4: buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], heat->temp, pass,
+gen 5: buy, buy, pass, [Big Asteroid], [Ice Asteroid], heat->temp, [Satellites], heat->temp, pass,
+gen 6: buy, pass, [Deimos Down], heat->temp, [Artificial Lake], heat->temp, plants->greenery, [Trees], pass,
+gen 7: buy, pass, heat->temp, [Kelp Farming], [Bushes], [Lichen], plants->greenery, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, heat->temp, greenery, pass,
+gen 9: buy, buy, buy, pass, [Algae], plants->greenery, [Farming], [Insects], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Nitrophilic Moss], [Mohole Area], [Robotic Workforce: Mohole Area], pass,
+gen 11: buy, buy, buy, buy, pass, [Earth Office], [Large Convoy], [Invention Contest], [Methane From Titan], [Import of Advanced GHG], [Carbonate Processing], [Business Contacts], [Media Archives], use[Search For Life], power-plant, power-plant, [Restricted Area], use[Restricted Area], plants->greenery, [Herbivores], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 11, VP 92

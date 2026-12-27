@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Nuclear Zone], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, pass, [Mohole Area], [Mining Area], use[Nitrite Reducing Bacteria (b)], pass,
+gen 3: buy, buy, buy, pass, [Mining Rights], use[Nitrite Reducing Bacteria (b)], [Investment Loan], [Comet], pass,
+gen 4: buy, pass, [Convoy From Europa], plants->greenery, [Robotic Workforce: Mohole Area], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 5: buy, pass, [Lava Flows], [Deep Well Heating], use[Nitrite Reducing Bacteria], heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Ice Asteroid], [Technology Demonstration], [Algae], plants->greenery, heat->temp, [Artificial Lake], use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: buy, pass, [Towing A Comet], [Kelp Farming], plants->greenery, heat->temp, [Trees], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Nitrite Reducing Bacteria], [Business Contacts], plants->greenery, [Bushes], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 10: buy, buy, pass, [Protected Valley], [Insects], greenery, use[Nitrite Reducing Bacteria (b)], heat->temp, plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, buy, pass, [Farming], [GHG Factories], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], use[Nitrite Reducing Bacteria (b)], [Invention Contest], power-plant, [Research], [Caretaker Contract], use[Caretaker Contract], [Noctis City], heat->temp, pass,
+terraformed in generation 11, VP 87

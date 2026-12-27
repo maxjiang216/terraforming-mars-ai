@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Earth Office], [Nuclear Zone], [Convoy From Europa], [Technology Demonstration], [Flooding], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, pass, [Lava Flows], plants->greenery, [Lunar Beam], pass,
+gen 3: buy, buy, pass, [AI Central], [Investment Loan], use[AI Central], [Olympus Conference], [Mass Converter], [Imported GHG], pass,
+gen 4: buy, buy, pass, [Black Polar Dust], heat->temp, [Media Archives], use[AI Central], [Mining Area], [Miranda Resort], pass,
+gen 5: buy, buy, pass, [Deimos Down], heat->temp, heat->temp, [Bribed Committee], use[AI Central], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Artificial Lake], [Imported Hydrogen], plants->greenery, use[AI Central], [Heather], plants->greenery, pass,
+gen 7: buy, pass, [Kelp Farming], heat->temp, [Trees], [Algae], [Bushes], heat->temp, use[AI Central], plants->greenery, [Ironworks], use[Ironworks], pass,
+gen 8: buy, pass, use[Ironworks], [Insects], [Quantum Extractor], use[AI Central], [Nitrogen-Rich Asteroid], plants->greenery, [Farming], plants->greenery, pass,
+gen 9: buy, buy, pass, use[Ironworks], plants->greenery, plants->greenery, plants->greenery, [Open City], plants->greenery, use[AI Central], [Mangrove], [Robotic Workforce: Open City], [Giant Space Mirror], [Invention Contest], [Solar Wind Power], use[Search For Life], power-plant, [Lagrange Observatory], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 9, VP 87

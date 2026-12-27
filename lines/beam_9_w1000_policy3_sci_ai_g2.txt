@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Energy Tapping], [Nuclear Zone], [Investment Loan], unmi-tr, pass,
+gen 2: buy, pass, [AI Central], use[AI Central], pass,
+gen 3: pass, [Quantum Extractor], use[AI Central], pass,
+gen 4: pass, [Mass Converter], [Optimal Aerobraking], use[AI Central], [Media Group], [Technology Demonstration], [Flooding], [Imported GHG], heat->temp, [Invention Contest], pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Ice Asteroid], [Convoy From Europa], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 6: pass, heat->temp, use[AI Central], [Deimos Down], heat->temp, [Artificial Lake], unmi-tr, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], use[AI Central], heat->temp, heat->temp, [Heather], plants->greenery, [Bushes], pass,
+gen 8: pass, [Kelp Farming], [Trees], use[AI Central], [Algae], plants->greenery, heat->temp, plants->greenery, [Farming], pass,
+gen 9: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[AI Central], [Tundra Farming], [Insects], unmi-tr, pass,
+gen 10: buy, buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], use[AI Central], [Aerobraked Ammonia Asteroid], [Cartel], plants->greenery, [Magnetic Field Dome], pass,
+gen 11: buy, buy, buy, buy, pass, [Local Heat Trapping], [Lagrange Observatory], [Earth Office], [Lunar Beam], [Business Contacts], use[AI Central], [Mining Area], [Media Archives], [Methane From Titan], [Miranda Resort], [Satellites], use[Search For Life], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, unmi-tr, pass,
+terraformed in generation 11, VP 95

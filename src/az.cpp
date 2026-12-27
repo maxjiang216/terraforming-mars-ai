@@ -3,9 +3,15 @@
 //   az selfplay --games N --sims S [--weights W] [--out data.bin] [--threads T]
 //   az imitate --games N --width W --out data.bin   (warm-start data from beam search)
 //   az beam --width W [--corp C] [--weights W --rank policy|value --lambda L]
+//   az import games.txt line files...              (saved lines to the games format)
+//   az search --jobs jobs.txt --weights W --games-out games.txt --out values.bin
+//   az export --games-in games.txt --out policy.bin
+//   az lines --games-in games.txt --out folder
+// The last four belong to train/alpha.py, which describes the files.
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <memory>
 #include <bit>
 #include <cmath>
 #include <cstdio>
@@ -14,15 +20,22 @@
 #include <fstream>
 #include <mutex>
 #include <random>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 #include "cardgame.hpp"
+#include "gpu_net.hpp"
 
 using namespace mars;
+
+#ifndef WITH_GPU  // never made without --gpu, but the class must be complete
+struct GpuNet::Impl {};
+GpuNet::~GpuNet() {}
+void GpuNet::run(GpuRequest&) {}
+#endif
 
 namespace {
 
@@ -88,19 +101,74 @@ std::vector<Feature> sample_features(const Game& g) {
 
 // ---------------------------------------------------------------- network
 
+// Finishing times: generations 4 to 15, each cut in four by how much of the planet was
+// still missing when the last generation began (see finishing_time()).
+constexpr int kFirstTime = 3, kTimeParts = 4, kTimes = 48;
+constexpr int kLastGeneration = kFirstTime + kTimes / kTimeParts;
+
+// output = bias + sum of value * row over the inputs, for rows of kHidden weights stored in
+// blocks of kBlock outputs: [block][input][kBlock]. A block's sums stay in registers.
+constexpr int kHidden = 256, kBlock = 64;
+struct Input { int row; float value; };
+void accumulate(const float* bias, const std::vector<float>& weights, int rows, const Input* in, int n, float* out) {
+    typedef float V __attribute__((vector_size(32), aligned(4), may_alias));
+    constexpr int kParts = kBlock / 8;
+    for (int block = 0; block < kHidden; block += kBlock) {
+        const float* w = &weights[static_cast<size_t>(block) * rows];
+        V sum[kParts];
+        for (int k = 0; k < kParts; ++k) sum[k] = *reinterpret_cast<const V*>(bias + block + 8 * k);
+        for (int i = 0; i < n; ++i) {
+            const V* row = reinterpret_cast<const V*>(w + static_cast<size_t>(in[i].row) * kBlock);
+            #pragma GCC unroll 8
+            for (int k = 0; k < kParts; ++k) sum[k] += in[i].value * row[k];
+        }
+        for (int k = 0; k < kParts; ++k) *reinterpret_cast<V*>(out + block + 8 * k) = sum[k];
+    }
+}
+// start + a * b, for kHidden values: four sums, so that no add waits for the one before.
+float dot(float start, const float* a, const float* b) {
+    typedef float V __attribute__((vector_size(32), aligned(4), may_alias));
+    V sum[4] = {};
+    for (int i = 0; i < kHidden; i += 32)
+        #pragma GCC unroll 4
+        for (int k = 0; k < 4; ++k)
+            sum[k] += *reinterpret_cast<const V*>(a + i + 8 * k) * *reinterpret_cast<const V*>(b + i + 8 * k);
+    V all = (sum[0] + sum[1]) + (sum[2] + sum[3]);
+    for (int k = 0; k < 8; ++k) start += all[k];
+    return start;
+}
+std::vector<float> blocked(const std::vector<float>& w, int rows) {
+    std::vector<float> out(w.size());
+    for (int r = 0; r < rows; ++r)
+        for (int j = 0; j < kHidden; ++j)
+            out[static_cast<size_t>(j / kBlock * kBlock) * rows + r * kBlock + j % kBlock] =
+                w[static_cast<size_t>(r) * kHidden + j];
+    return out;
+}
+
 struct Net {
     int hidden = 0;
     // A net that never saw the late cards has random opinions on them. Their moves
     // then get this fixed probability and are left out of the softmax (0: off).
     float late_prior = 0;
-    std::vector<float> w1, b1, w2, b2, wp, bp, wv, bv;  // w1, w2 are [input][output], wp [move][hidden]
+    std::vector<float> w1, b1, w2, b2, wp, bp, wv, bv;  // w1, w2 are blocked(), wp [move][hidden]
+    // Newer nets predict a distribution over the finishing time and the VP instead of wv.
+    std::vector<float> wt, bt, ws, bs;  // wt is [hidden][class]
+    bool timed() const { return !wt.empty(); }
 
     bool load(const char* path) {
         std::ifstream in(path, std::ios::binary);
-        int32_t dims[3];
+        int32_t dims[3], version = 0;
         if (!in.read(reinterpret_cast<char*>(dims), sizeof dims)) return false;
+        if (dims[0] == -2) {  // newer nets: marker, number of time classes, then as before
+            if (dims[1] != kTimes) return false;
+            version = 2;
+            dims[0] = dims[2];
+            if (!in.read(reinterpret_cast<char*>(dims + 1), 2 * sizeof(int32_t))) return false;
+        }
         if (dims[0] != kFeatures || dims[2] != kMoves) return false;
         hidden = dims[1];
+        if (hidden != kHidden) return false;
         auto read = [&](std::vector<float>& v, size_t n) {
             v.resize(n);
             in.read(reinterpret_cast<char*>(v.data()), n * sizeof(float));
@@ -108,11 +176,18 @@ struct Net {
         size_t h = hidden;
         read(w1, kFeatures * h); read(b1, h);
         read(w2, h * h); read(b2, h);
+        w1 = blocked(w1, kFeatures), w2 = blocked(w2, kHidden);
         read(wp, h * kMoves); read(bp, kMoves);
         std::vector<float> by_input = std::move(wp);  // stored as [hidden][move]
         wp.resize(h * kMoves);
         for (size_t i = 0; i < h; ++i)
             for (size_t m = 0; m < kMoves; ++m) wp[m * h + i] = by_input[i * kMoves + m];
+        if (version == 2) {
+            read(wt, h * kTimes);
+            read(bt, kTimes); read(ws, h); read(bs, 1);
+            wv.assign(h, 0), bv.assign(1, 0);
+            return bool(in);
+        }
         read(wv, h); read(bv, 1);
         double size = 0;  // of the late cards' policy weights; about 0.5 untrained, 8 trained
         for (int m = kPlay + kFirstLateCard; m < kPlay + kMaxCards; ++m) {
@@ -131,31 +206,66 @@ struct Net {
         return id >= kFirstLateCard || (move >= kPlayAlt && copies(id));
     }
 
-    // Policy priors over `moves` and the value in [0, 1].
-    float evaluate(const Game& g, const std::vector<int>& moves, std::vector<float>& priors) const {
-        thread_local std::vector<float> a, b;
+    // The kHidden activations of the last hidden layer.
+    void trunk(const Game& g, float* b) const {
         thread_local Features x;
-        a = b1, b = b2;
+        std::array<Input, kFeatures> in;
+        alignas(32) std::array<float, kHidden> a;
         features(g, x);
+        int n = 0;
         for (Feature f : x) {
             if (late_prior > 0 && f.index >= kScalar && (f.index - kScalar) % kMaxCards >= kFirstLateCard) continue;
-            const float* row = &w1[static_cast<size_t>(f.index) * hidden];
-            for (int j = 0; j < hidden; ++j) a[j] += f.value * row[j];
+            in[n++] = {f.index, f.value};
         }
-        for (int i = 0; i < hidden; ++i) {
-            float x = a[i];
-            if (x <= 0) continue;
-            const float* row = &w2[static_cast<size_t>(i) * hidden];
-            for (int j = 0; j < hidden; ++j) b[j] += x * row[j];
+        accumulate(b1.data(), w1, kFeatures, in.data(), n, a.data());
+        n = 0;
+        for (int i = 0; i < kHidden; ++i) {
+            in[n] = {i, a[i]};
+            n += a[i] > 0;
         }
-        for (float& x : b) x = std::max(x, 0.f);
+        accumulate(b2.data(), w2, kHidden, in.data(), n, b);
+        for (int i = 0; i < kHidden; ++i) b[i] = std::max(b[i], 0.f);
+    }
+
+    // Predicted finishing time in generations, averaged over the best quarter of the
+    // distribution (as AlphaTensor does), and the predicted VP.
+    std::pair<float, float> finish(const float* b) const {
+        typedef float V __attribute__((vector_size(32), aligned(4), may_alias));
+        constexpr int kParts = kTimes / 8;
+        static_assert(kTimes % 8 == 0);
+        std::array<float, kTimes> p;
+        V sum_of[kParts];
+        for (int k = 0; k < kParts; ++k) sum_of[k] = *reinterpret_cast<const V*>(&bt[8 * k]);
+        for (int i = 0; i < kHidden; ++i) {
+            if (b[i] <= 0) continue;
+            const V* row = reinterpret_cast<const V*>(&wt[static_cast<size_t>(i) * kTimes]);
+            #pragma GCC unroll 8
+            for (int k = 0; k < kParts; ++k) sum_of[k] += b[i] * row[k];
+        }
+        std::memcpy(p.data(), sum_of, sizeof p);
+        const float highest = *std::max_element(p.begin(), p.end()), vp = dot(bs[0], b, ws.data());
+        float total = 0;
+        for (float& x : p) total += x = std::exp(x - highest);
+        float left = 0.25f, sum = 0;
+        for (int t = 0; t < kTimes && left > 0; ++t) {
+            float take = std::min(left, p[t] / total);
+            sum += take * t, left -= take;
+        }
+        return {kFirstTime + (sum / (0.25f - left) + 0.5f) / kTimeParts, 100 * vp};
+    }
+
+    // Policy priors over `moves` and the value in [0, 1].
+    float evaluate(const Game& g, const std::vector<int>& moves, std::vector<float>& priors) const {
+        std::array<float, kHidden> b;
+        trunk(g, b.data());
+        return evaluate(b.data(), moves, priors);
+    }
+    float evaluate(const float* b, const std::vector<int>& moves, std::vector<float>& priors) const {
         priors.resize(moves.size());
         float highest = -1e30f, total = 0, value = bv[0];
         for (size_t m = 0; m < moves.size(); ++m) {
             if (late_prior > 0 && late(moves[m])) continue;
-            float logit = bp[moves[m]];
-            const float *row = &wp[static_cast<size_t>(moves[m]) * hidden], *in = b.data();
-            for (int i = 0; i < hidden; ++i) logit += in[i] * row[i];
+            const float logit = dot(bp[moves[m]], b, &wp[static_cast<size_t>(moves[m]) * hidden]);
             priors[m] = logit;
             highest = std::max(highest, logit);
         }
@@ -167,6 +277,36 @@ struct Net {
         return 1.f / (1.f + std::exp(-value));
     }
 };
+
+GpuNet* g_gpu = nullptr;  // with --gpu 1 (build/alpha_gpu): evaluates whole layers
+
+// The last hidden layer (kHidden values) and, for newer nets, finish() of n positions.
+template <class Position>
+void evaluate_all(const Net& net, int n, Position position, float* hidden, std::pair<float, float>* finish) {
+    if (!g_gpu) {
+        for (int i = 0; i < n; ++i) {
+            net.trunk(position(i), hidden + static_cast<size_t>(i) * kHidden);
+            if (finish) finish[i] = net.finish(hidden + static_cast<size_t>(i) * kHidden);
+        }
+        return;
+    }
+    thread_local GpuRequest r;
+    thread_local std::vector<float> out;
+    thread_local Features x;
+    for (int from = 0; from < n; from += 4096) {
+        r.count = std::min(4096, n - from);
+        r.at.clear(), r.value.clear();
+        for (int i = 0; i < r.count; ++i) {
+            features(position(from + i), x);
+            for (Feature f : x) r.at.push_back(i * kFeatures + f.index), r.value.push_back(f.value);
+        }
+        if (out.size() < 2u * r.count) out.resize(2 * r.count);
+        r.hidden = hidden + static_cast<size_t>(from) * kHidden, r.finish = out.data();
+        g_gpu->run(r);
+        for (int i = 0; finish && i < r.count; ++i)
+            finish[from + i] = {kFirstTime + (out[2 * i] + 0.5f) / kTimeParts, 100 * out[2 * i + 1]};
+    }
+}
 
 // ---------------------------------------------------------------- values
 
@@ -185,10 +325,10 @@ int card_id(const std::string& name) {
 int g_force = -1, g_force_generation = 1;
 bool g_potential = false;
 // Cards to play in this order, each as soon as its generation starts: (card, generation).
-std::vector<std::pair<int, int>> g_plan;
+thread_local std::vector<std::pair<int, int>> g_plan;
 // Cards the ranking favours once in play: (card, credit in M€). When to play them, if at
 // all, is left to the search.
-std::vector<std::pair<int, int>> g_like;
+thread_local std::vector<std::pair<int, int>> g_like;
 bool g_loose = false;  // plan cards in any order, but before their generation ends
 // Extra credit per science tag, up to seven (what Anti-Gravity Technology needs).
 double g_science = 0;
@@ -197,7 +337,7 @@ bool g_metal = false;
 
 // Ranking for a chosen finishing generation (0: off). Income, production and lasting card
 // effects are then worth what they still bring by that generation.
-int g_target = 0;
+thread_local int g_target = 0;
 double g_engine = 1;  // scales the credit for lasting card effects
 double g_floor = 1e-4;  // added to the net's probabilities: limits how much it can hold against a move
 double g_growth = 1;  // what 1 M€ now is worth in M€ one generation later, if invested
@@ -250,6 +390,8 @@ double targeted(const Game& g, const Weights& w) {
     for (size_t i = in_play._Find_first(); i < kMaxCards; i = in_play._Find_next(i))
         engine += lasting.effect[i] * spending + lasting.action[i] * (later + now * !g.acted[i]);
     if (g.played[algae]) engine += 2 * w[3] * (kMaxOceans - s.oceans) * 0.7;
+    for (auto [id, credit] : g_like)
+        if (cards()[id].type == Type::Event ? g.used[id] : g.played[id]) engine += credit;
     double heat = 0;  // only what still raises the temperature
     if (s.temp < kTempSteps)
         heat = std::min<double>(s.heat + s.energy + phases * s.heat_prod + std::max(phases - 1, 0.) * s.energy_prod,
@@ -476,37 +618,59 @@ bool g_reorder = true;  // improve the order of plays inside the beam
 bool g_exact_hash = false;
 
 uint64_t exact_hash(const Game& g) {
-    uint64_t h = 0x9E3779B97F4A7C15ULL;
-    auto mix = [&](uint64_t x) {
-        h = (h ^ x) * 0xD6E8FEB86659FD93ULL;
-        h ^= h >> 32;
-    };
-    auto pack = [&](std::initializer_list<int> values) {  // four 16-bit values at a time
-        uint64_t x = 0;
-        int n = 0;
-        for (int v : values) {
-            x = x << 16 | static_cast<uint16_t>(v);
-            if (++n % 4 == 0) mix(x), x = 0;
-        }
-        mix(x);
+    std::array<uint64_t, 64> word;
+    int n = 0;
+    auto pack = [&](int a, int b, int c, int d) {
+        word[n++] = uint64_t(uint16_t(a)) << 48 | uint64_t(uint16_t(b)) << 32 | uint64_t(uint16_t(c)) << 16 | uint16_t(d);
     };
     const State& s = g.s;
-    pack({s.money, s.heat, s.plants, s.energy, s.steel, s.titanium, s.steel_prod, s.titanium_prod,
-          s.money_prod, s.plant_prod, s.energy_prod, s.heat_prod, s.temp, s.oxygen, s.oceans, s.tr,
-          s.hand, s.generation, s.tr_raised, s.unmi_used, g.drawn, g.bought, g.events, g.card_vp,
-          g.mined[0], g.mined[1], g.research, g.over, g.indentured, g.special_design});
-    for (Mask m : {s.ocean_tiles, s.greeneries, s.cities, s.special_tiles}) mix(m);
-    for (const auto* set : {&g.used, &g.played, &g.acted}) {
-        for (size_t i = set->_Find_first(); i < kMaxCards; i = set->_Find_next(i)) mix(i + 1);
-        mix(0);
+    pack(s.money, s.heat, s.plants, s.energy);
+    pack(s.steel, s.titanium, s.steel_prod, s.titanium_prod);
+    pack(s.money_prod, s.plant_prod, s.energy_prod, s.heat_prod);
+    pack(s.temp, s.oxygen, s.oceans, s.tr);
+    pack(s.hand, s.generation, s.tr_raised, s.unmi_used);
+    pack(g.drawn, g.bought, g.events, g.card_vp);
+    pack(g.mined[0], g.mined[1], g.research, g.over);
+    pack(g.indentured, g.special_design, 0, 0);
+    for (Mask m : {s.ocean_tiles, s.greeneries, s.cities, s.special_tiles}) word[n++] = m;
+    static_assert(sizeof g.used == 32);
+    for (const auto* set : {&g.used, &g.played, &g.acted}) std::memcpy(&word[n], set, 32), n += 4;
+    std::memcpy(&word[n], g.counter.data(), kMaxCards), n += kMaxCards / 8;
+    static_assert(8 + 4 + 12 + kMaxCards / 8 == 50);
+    // Pairs of words are mixed independently, each with its own constants.
+    uint64_t h = 0;
+    for (int i = 0; i < n; i += 2) {
+        const uint64_t salt = 0x9E3779B97F4A7C15ULL * (i + 1);
+        auto x = static_cast<unsigned __int128>(word[i] ^ salt) * (word[i + 1] ^ (salt + 0xD6E8FEB86659FD93ULL));
+        h += static_cast<uint64_t>(x) ^ static_cast<uint64_t>(x >> 64);
     }
-    for (int c = 0; c < kMaxCards; c += 8) {
-        uint64_t eight;
-        std::memcpy(&eight, &g.counter[c], 8);
-        if (eight) mix(c), mix(eight);
-    }
-    return h;
+    h = (h ^ h >> 32) * 0xD6E8FEB86659FD93ULL;
+    return h ^ h >> 32;
 }
+
+// A set of hashes in one flat table.
+class HashSet {
+    std::vector<uint64_t> slot = std::vector<uint64_t>(1024);
+    size_t count = 0;
+    bool put(uint64_t h) {
+        size_t at = h & (slot.size() - 1);
+        for (; slot[at]; at = (at + 1) & (slot.size() - 1))
+            if (slot[at] == h) return false;
+        slot[at] = h;
+        return true;
+    }
+public:
+    void clear() { slot.assign(1024, 0), count = 0; }
+    bool insert(uint64_t h) {  // false if it was there
+        if (!put(h ? h : 1)) return false;
+        if (++count * 2 > slot.size()) {
+            std::vector<uint64_t> old(slot.size() * 2);
+            old.swap(slot);
+            for (uint64_t x : old) if (x) put(x);
+        }
+        return true;
+    }
+};
 
 uint64_t hash_game(const Game& g) {
     if (g_exact_hash) return exact_hash(g);
@@ -529,12 +693,20 @@ struct Guide {
     const Net* net = nullptr;
     double lambda = 0;
     bool use_value = false;
+    double mu = 0;        // M€ per generation of predicted finishing time (newer nets)
+    double mu_vp = 0;     // M€ per predicted VP
+    bool alone = false;   // rank by the prediction only
 };
 
-std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guide guide = {}) {
-    struct Entry { Game g; int trail; double rank; double logp; int root; };
+// Where beam_line() leaves one random candidate per layer, to be labelled later.
+thread_local std::vector<Game>* t_sampled = nullptr;
+thread_local std::mt19937 t_rng;
+
+std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guide guide = {},
+                           const Game* start = nullptr, int last_generation = 99) {
+    struct Entry { Game g; int trail; double rank; double logp; int root; int act = -1; };
     std::vector<std::pair<int, int>> trail = {{-1, 0}};  // (previous, move)
-    std::vector<Entry> frontier = {{new_card_game(corp), 0, 0, 0, 0}};
+    std::vector<Entry> frontier = {{start ? *start : new_card_game(corp), 0, 0, 0, 0}};
     // Positions that can be compared at all share these.
     auto group_of = [](const Game& g) {
         uint64_t h = std::hash<std::bitset<kMaxCards>>()(g.played);
@@ -570,8 +742,46 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
         g_seen += v.size();
         v.erase(v.begin() + kept, v.end());
     };
-    auto trim = [&](std::vector<Entry>& v) {
+    // The net's last hidden layer for entries that trim() evaluated (Entry::act), used again
+    // when they are expanded.
+    thread_local std::vector<float> acts, acts_next;
+    thread_local std::vector<std::pair<float, float>> finishes;
+    // Evaluates the entries of a layer that trim() did not, or that reorder() changed since.
+    std::vector<int> missing;
+    auto complete = [&](std::vector<Entry>& v) {
+        missing.clear();
+        int used = 0;
+        for (size_t i = 0; i < v.size(); ++i) {
+            if (v[i].act < 0) missing.push_back(static_cast<int>(i));
+            used = std::max(used, v[i].act + 1);
+        }
+        if (missing.empty()) return;
+        if (acts.size() < (used + missing.size()) * kHidden) acts.resize((used + missing.size()) * kHidden);
+        evaluate_all(*guide.net, static_cast<int>(missing.size()), [&](int i) -> const Game& { return v[missing[i]].g; },
+                     &acts[static_cast<size_t>(used) * kHidden], nullptr);
+        for (int i : missing) v[i].act = used++;
+    };
+    auto trim = [&](std::vector<Entry>& v, std::vector<float>& buffer) {
         if (g_dominance) prune(v);
+        if (guide.net && guide.net->timed() && (guide.mu > 0 || guide.alone) && v.size() > width) {
+            // The prediction costs a net evaluation, so only the better candidates get one.
+            if (v.size() > 3 * width) {
+                std::nth_element(v.begin(), v.begin() + 3 * width, v.end(),
+                                 [](const Entry& a, const Entry& b) { return a.rank > b.rank; });
+                v.erase(v.begin() + 3 * width, v.end());
+            }
+            if (buffer.size() < v.size() * kHidden) buffer.resize(v.size() * kHidden);
+            finishes.resize(v.size());
+            evaluate_all(*guide.net, static_cast<int>(v.size()), [&](int i) -> const Game& { return v[i].g; },
+                         buffer.data(), finishes.data());
+            for (Entry& e : v) {
+                e.act = static_cast<int>(&e - v.data());
+                auto [time, vp] = finishes[e.act];
+                double predicted = -guide.mu * time + guide.mu_vp * vp;
+                e.rank = guide.alone ? -time + 1e-3 * vp : e.rank + predicted;
+            }
+        }
+        if (t_sampled && !v.empty()) t_sampled->push_back(v[t_rng() % v.size()].g);
         if (v.size() > width) {
             std::nth_element(v.begin(), v.begin() + width, v.end(),
                              [](const Entry& a, const Entry& b) { return a.rank > b.rank; });
@@ -617,14 +827,17 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                 at = static_cast<int>(trail.size()) - 1;
             }
             e.g = g;
+            e.act = -1;
             e.trail = at;
             return;
         }
     };
     int best_vp = -1, best_trail = 0;
-    while (!frontier.empty() && best_vp < 0) {
+    thread_local HashSet seen, seen_next;
+    std::vector<float> priors;
+    while (!frontier.empty() && best_vp < 0 && frontier[0].g.s.generation <= last_generation) {
         std::vector<Entry> next, layer = std::move(frontier);
-        std::unordered_set<uint64_t> seen, seen_next;
+        seen.clear(), seen_next.clear();
         roots.clear();
         root_trails.clear();
         for (Entry& e : layer) {
@@ -634,6 +847,7 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
         }
         while (!layer.empty()) {  // one layer per move within the generation
             std::vector<Entry> deeper;
+            if (guide.net && !guide.use_value) complete(layer);
             for (const Entry& e : layer) {
                 std::vector<int> legal = legal_moves(e.g);
                 if (g_force >= 0 && !e.g.research && !e.g.used[g_force] &&
@@ -653,15 +867,15 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                         legal = {kPlay + due->first};
                     }
                 }
-                std::vector<float> priors;
-                if (guide.net && !guide.use_value) guide.net->evaluate(e.g, legal, priors);
+                if (guide.net && !guide.use_value)
+                    guide.net->evaluate(&acts[static_cast<size_t>(e.act) * kHidden], legal, priors);
                 for (size_t m = 0; m < legal.size(); ++m) {
                     int move = legal[m];
                     double logp = priors.empty() ? 0 : e.logp + std::log(priors[m] + g_floor);
                     Game g = e.g;
                     bool ends = move == kPass && !g.research;
                     play(g, move);
-                    if (!(ends ? seen_next : seen).insert(hash_game(g)).second) continue;
+                    if (!(ends ? seen_next : seen).insert(hash_game(g))) continue;
                     trail.push_back({e.trail, move});
                     int at = static_cast<int>(trail.size()) - 1;
                     if (g.won()) {
@@ -685,12 +899,13 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                     }
                 }
             }
-            trim(deeper);
+            trim(deeper, acts_next);
             if (g_reorder)
                 for (Entry& e : deeper) reorder(e);
             layer = std::move(deeper);
+            std::swap(acts, acts_next);
         }
-        trim(next);
+        trim(next, acts);
         frontier = std::move(next);
     }
     std::vector<int> moves;
@@ -752,6 +967,228 @@ Played imitate(Corp corp, size_t width, unsigned seed) {
     return result;
 }
 
+// ---------------------------------------------------------------- data for train/alpha.py
+
+struct Finish {
+    int generation = 99, left = 0, vp = 0;  // left: steps missing when the last generation began
+};
+
+// Plays the moves from g on. False if one is illegal or Mars is not terraformed.
+bool finish_line(Game g, const std::vector<int>& moves, Finish& f) {
+    f.left = g.s.steps_left();
+    int generation = g.s.generation;
+    for (int m : moves) {
+        if (g.over || !is_legal(g, m)) return false;
+        play(g, m);
+        if (g.over) break;
+        if (g.s.generation != generation) generation = g.s.generation, f.left = g.s.steps_left();
+    }
+    if (!g.won()) return false;
+    f.generation = g.s.generation - 1;
+    f.vp = score(g);
+    return true;
+}
+
+// Class of a finish. Saved games start their last generation 1 to 15 steps short.
+int time_class(const Finish& f) {
+    if (f.generation > kLastGeneration) return kTimes - 1;
+    int part = std::min(f.left * kTimeParts / 16, kTimeParts - 1);
+    return std::clamp((f.generation - 1 - kFirstTime) * kTimeParts + part, 0, kTimes - 1);
+}
+
+// Training samples, written column by column: count, sizes, then the arrays.
+struct Table {
+    std::vector<int64_t> x_end, m_end;
+    std::vector<int16_t> x_index, move, chosen, time, vp;
+    std::vector<float> x_value;
+    std::vector<int32_t> group;  // samples of one group belong on the same side of a split
+
+    void add(const Game& g, const std::vector<int>& legal, int choice, int time_, int vp_, int group_) {
+        thread_local Features x;
+        features(g, x);
+        for (Feature f : x) x_index.push_back(f.index), x_value.push_back(f.value);
+        x_end.push_back(static_cast<int64_t>(x_index.size()));
+        for (int m : legal) move.push_back(static_cast<int16_t>(m));
+        m_end.push_back(static_cast<int64_t>(move.size()));
+        chosen.push_back(static_cast<int16_t>(choice));
+        time.push_back(static_cast<int16_t>(time_));
+        vp.push_back(static_cast<int16_t>(vp_));
+        group.push_back(group_);
+    }
+    bool write(const std::string& path) const {
+        std::ofstream out(path, std::ios::binary);
+        int64_t head[3] = {static_cast<int64_t>(x_end.size()), static_cast<int64_t>(x_index.size()),
+                           static_cast<int64_t>(move.size())};
+        out.write(reinterpret_cast<const char*>(head), sizeof head);
+        auto put = [&](const auto& v) {
+            out.write(reinterpret_cast<const char*>(v.data()), v.size() * sizeof v[0]);
+        };
+        put(x_end), put(m_end), put(x_value), put(group), put(x_index), put(move), put(chosen), put(time), put(vp);
+        return bool(out.flush());
+    }
+};
+
+std::string game_text(int corp, const Finish& f, int job, const std::vector<int>& moves) {
+    std::string text = std::to_string(corp);
+    for (int v : {f.generation, f.left, f.vp, job}) text += " " + std::to_string(v);
+    for (int m : moves) text += " " + std::to_string(m);
+    return text + "\n";
+}
+
+// Reads a saved line; empty if it does not replay on this engine.
+std::vector<int> read_line(const std::string& path, int& corp) {
+    std::ifstream in(path);
+    std::string line;
+    if (!std::getline(in, line) || line.rfind("corporation: ", 0) != 0) return {};
+    for (corp = 0; corp < static_cast<int>(Corp::Count); ++corp)
+        if (line.substr(13) == corp_name(static_cast<Corp>(corp))) break;
+    if (corp == static_cast<int>(Corp::Count)) return {};
+    Game g = new_card_game(static_cast<Corp>(corp));
+    std::vector<int> moves;
+    while (std::getline(in, line)) {
+        if (line.rfind("gen ", 0) != 0) continue;
+        for (size_t at = line.find(':') + 1, end; (end = line.find(',', at)) != std::string::npos; at = end + 1) {
+            std::string name = line.substr(at + 1, end - at - 1);
+            auto legal = legal_moves(g);
+            auto find = [&](const std::string& n) {
+                return std::find_if(legal.begin(), legal.end(), [&](int m) { return move_name(m) == n; });
+            };
+            auto it = find(name);
+            if (it == legal.end() && name.rfind("use[", 0) == 0)  // older lines do not mark second options
+                it = find(name.substr(0, name.size() - 1) + " (b)]");
+            if (it == legal.end() || g.over) return {};
+            moves.push_back(*it);
+            play(g, *it);
+        }
+    }
+    return g.won() ? moves : std::vector<int>{};
+}
+
+// The same game with plays of one generation in another order, where that changes nothing that counts.
+std::vector<int> shuffled(int corp, std::vector<int> moves, const Finish& f, std::mt19937& rng) {
+    const Game start = new_card_game(static_cast<Corp>(corp));
+    for (int tries = 0; tries < 60; ++tries) {
+        size_t i = rng() % (moves.size() - 1);
+        auto fixed = [](int m) { return m == kPass || m == kBuy; };
+        if (fixed(moves[i]) || fixed(moves[i + 1]) || moves[i] == moves[i + 1]) continue;
+        std::swap(moves[i], moves[i + 1]);
+        Finish now;
+        if (!finish_line(start, moves, now) || now.generation != f.generation || now.vp < f.vp)
+            std::swap(moves[i], moves[i + 1]);
+    }
+    return moves;
+}
+
+struct Job {
+    int corp = 0, target = 6;
+    size_t width = 300;
+    double lambda = 3, mu = 0, noise = 0;
+    unsigned seed = 0;
+    std::vector<std::pair<int, int>> plan, like;
+};
+
+// "id:number,id:number", or "-" for none.
+std::vector<std::pair<int, int>> pairs(const std::string& text) {
+    std::vector<std::pair<int, int>> out;
+    for (const char* at = text.c_str(); at && *at && *at != '-'; at = std::strchr(at, ','), at += at ? 1 : 0) {
+        int a, b;
+        if (std::sscanf(at, "%d:%d", &a, &b) == 2) out.push_back({a, b});
+    }
+    return out;
+}
+
+// Runs every job's beam. Then labels up to `per_game` of the positions it looked at with
+// what a narrow beam makes of them, so that the net sees poor positions as well as good ones.
+int run_jobs(const std::string& path, const Net& net, Guide label, size_t label_width, size_t per_game,
+             int threads, const std::string& games_path, const std::string& table_path) {
+    std::vector<Job> jobs;
+    std::ifstream in(path);
+    Job j;
+    std::string plan, like;
+    while (in >> j.corp >> j.width >> j.target >> j.lambda >> j.mu >> j.noise >> j.seed >> plan >> like) {
+        j.plan = pairs(plan), j.like = pairs(like);
+        jobs.push_back(j);
+    }
+    if (jobs.empty()) return std::printf("no jobs in '%s'\n", path.c_str()), 1;
+    std::ofstream games(games_path);
+    Table table;
+    std::mutex lock;
+    std::atomic<size_t> todo{0};
+    std::vector<std::thread> pool;
+    for (int t = 0; t < threads; ++t)
+        pool.emplace_back([&] {
+            std::vector<Game> sampled;
+            for (size_t i; (i = todo++) < jobs.size();) {
+                const Job& job = jobs[i];
+                const Corp corp = static_cast<Corp>(job.corp);
+                t_rng.seed(job.seed);
+                Weights w = kWeights;
+                std::normal_distribution<double> noise(0, 1);
+                if (job.noise > 0)
+                    for (double& x : w) x *= std::exp(job.noise * noise(t_rng));
+                g_target = job.target, g_plan = job.plan, g_like = job.like;
+                sampled.clear();
+                t_sampled = per_game ? &sampled : nullptr;
+                Guide guide{&net, job.lambda, false, job.mu, 0, false};
+                std::vector<int> moves = beam_line(corp, job.width, w, guide);
+                t_sampled = nullptr;
+                Finish f;
+                bool ok = !moves.empty() && finish_line(new_card_game(corp), moves, f);
+                g_plan.clear(), g_like.clear();  // the labels keep the aim of the job
+                std::shuffle(sampled.begin(), sampled.end(), t_rng);
+                if (sampled.size() > per_game) sampled.resize(per_game);
+                std::vector<Finish> labels;
+                for (const Game& g : sampled) {
+                    Finish end;
+                    std::vector<int> rest = beam_line(corp, label_width, kWeights, label, &g, kLastGeneration);
+                    if (rest.empty() || !finish_line(g, rest, end)) end = Finish{};
+                    labels.push_back(end);
+                }
+                std::lock_guard<std::mutex> guard(lock);
+                games << game_text(job.corp, ok ? f : Finish{}, static_cast<int>(i), ok ? moves : std::vector<int>{});
+                for (size_t k = 0; k < sampled.size(); ++k)
+                    table.add(sampled[k], {}, -1, time_class(labels[k]),
+                              labels[k].generation > kLastGeneration ? -1 : labels[k].vp, static_cast<int>(job.seed));
+            }
+        });
+    for (auto& t : pool) t.join();
+    return table_path.empty() || table.write(table_path) ? 0 : 1;
+}
+
+// Policy samples from a games file (corp gen left vp group moves...), each game also in another order.
+int export_games(const std::string& path, const std::string& out) {
+    std::ifstream in(path);
+    std::string line;
+    Table table;
+    std::mt19937 rng(1);
+    int bad = 0;
+    while (std::getline(in, line)) {
+        std::vector<int> v;
+        for (const char* at = line.c_str(); *at;) {
+            char* end;
+            v.push_back(static_cast<int>(std::strtol(at, &end, 10)));
+            if (end == at) { v.pop_back(); break; }
+            at = end;
+        }
+        if (v.size() < 7) continue;
+        const std::vector<int> moves(v.begin() + 5, v.end());
+        Finish f;
+        if (!finish_line(new_card_game(static_cast<Corp>(v[0])), moves, f)) { ++bad; continue; }
+        for (const auto& order : {moves, shuffled(v[0], moves, f, rng)}) {
+            Game g = new_card_game(static_cast<Corp>(v[0]));
+            for (int m : order) {
+                std::vector<int> legal = legal_moves(g);
+                auto it = std::find(legal.begin(), legal.end(), m);
+                if (legal.size() > 1 && it != legal.end())
+                    table.add(g, legal, static_cast<int>(it - legal.begin()), time_class(f), f.vp, v[4]);
+                play(g, m);
+            }
+        }
+    }
+    std::printf("policy samples %zu, games that did not replay %d\n", table.chosen.size(), bad);
+    return table.write(out) ? 0 : 1;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -762,7 +1199,24 @@ int main(int argc, char** argv) {
     unsigned seed = 1;
     std::vector<int> corps;  // empty: all
     double lambda = 0, late_prior = -1;
-    std::string rank = "policy", extra_tag;
+    std::string rank = "policy", extra_tag, jobs_path, games_in, games_out;
+    double mu = 0, mu_vp = 0;
+    int gpu = 0;
+    size_t label_width = 20, per_game = 0;
+    if (mode == "import") {  // az import out.txt files...
+        std::ofstream out(argc > 2 ? argv[2] : "");
+        int kept = 0;
+        for (int i = 3; i < argc; ++i) {
+            int c = 0;
+            std::vector<int> moves = read_line(argv[i], c);
+            Finish f;
+            if (moves.empty() || !finish_line(new_card_game(static_cast<Corp>(c)), moves, f)) continue;
+            out << game_text(c, f, -1, moves);
+            ++kept;
+        }
+        std::printf("%d of %d lines replay\n", kept, argc - 3);
+        return 0;
+    }
     for (int i = 2; i + 1 < argc; i += 2) {
         std::string k = argv[i];
         const char* v = argv[i + 1];
@@ -806,7 +1260,48 @@ int main(int argc, char** argv) {
         else if (k == "--exact-hash") g_exact_hash = std::atoi(v);
         else if (k == "--reorder") g_reorder = std::atoi(v);
         else if (k == "--tag") extra_tag = v;
+        else if (k == "--mu") mu = std::atof(v);
+        else if (k == "--mu-vp") mu_vp = std::atof(v);
+        else if (k == "--jobs") jobs_path = v;
+        else if (k == "--gpu") gpu = std::atoi(v);
+        else if (k == "--games-in") games_in = v;
+        else if (k == "--games-out") games_out = v;
+        else if (k == "--label-width") label_width = std::atoll(v);
+        else if (k == "--per-game") per_game = std::atoll(v);
         else if (k == "--seed") seed = std::strtoul(v, nullptr, 10);
+    }
+    if (mode == "lines") {  // az lines --games-in games.txt --out folder: one line file per game, for the audit
+        std::ifstream in(games_in);
+        std::string text;
+        for (int i = 0; std::getline(in, text); ++i) {
+            std::istringstream words(text);
+            std::vector<int> v;
+            for (int x; words >> x;) v.push_back(x);
+            if (v.size() < 7) continue;
+            std::string path = out_path + "/c" + std::to_string(v[0]) + "_g" + std::to_string(v[1]) + "_vp" +
+                               std::to_string(v[3]) + "_" + std::to_string(i) + ".txt";
+            if (!write_line(path, static_cast<Corp>(v[0]), {v.begin() + 5, v.end()}))
+                std::printf("REPLAY FAILED: game %d\n", i);
+        }
+        return 0;
+    }
+    if (mode == "export") return export_games(games_in, out_path);
+    if (mode == "search") {
+        Net net;
+        if (!net.load(weights.c_str())) return std::printf("cannot load weights '%s'\n", weights.c_str()), 1;
+        if (late_prior >= 0) net.late_prior = static_cast<float>(late_prior);
+        std::unique_ptr<GpuNet> on_gpu;
+#ifdef WITH_GPU
+        if (gpu) on_gpu = std::make_unique<GpuNet>(weights), g_gpu = on_gpu.get();
+#else
+        if (gpu) return std::puts("--gpu needs build/alpha_gpu"), 1;
+#endif
+        int code = run_jobs(jobs_path, net, {&net, lambda, false, mu, mu_vp, false}, label_width, per_game, threads,
+                            games_out, out_path);
+#ifdef WITH_GPU
+        if (gpu) std::printf("  %s\n", on_gpu->report().c_str());
+#endif
+        return code;
     }
     if (mode == "beam") {
         Net net;
@@ -818,15 +1313,19 @@ int main(int argc, char** argv) {
                 return 1;
             }
             if (late_prior >= 0) net.late_prior = static_cast<float>(late_prior);
-            guide = {&net, lambda, rank == "value"};
+            if (rank == "value" && net.timed()) return std::puts("this net has no such value: use --rank time"), 1;
+            guide = {&net, lambda, rank == "value", mu, mu_vp, rank == "time"};
             tag = guide.use_value ? "_value" : "_policy" + std::to_string(static_cast<int>(lambda));
         }
         tag += extra_tag;
         std::atomic<int> todo{0};
         std::mutex lock;
         std::vector<std::thread> workers;
+        const int target = g_target;  // the settings are per thread
+        const auto plan = g_plan, like = g_like;
         for (int t = 0; t < threads; ++t)
             workers.emplace_back([&] {
+                g_target = target, g_plan = plan, g_like = like;
                 for (int c; (c = todo++) < static_cast<int>(Corp::Count);)
                     if ((corp < 0 || c == corp) && (corps.empty() || std::count(corps.begin(), corps.end(), c))) beam(static_cast<Corp>(c), width, guide, tag, lock);
             });
@@ -839,7 +1338,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     Net net;
-    if (mode == "selfplay" && !net.load(weights.c_str())) {
+    if (mode == "selfplay" && (!net.load(weights.c_str()) || net.timed())) {
         std::printf("cannot load weights '%s'\n", weights.c_str());
         return 1;
     }

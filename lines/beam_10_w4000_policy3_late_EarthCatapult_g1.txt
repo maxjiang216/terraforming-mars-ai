@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Nuclear Zone], [Media Group], [Invention Contest], [Technology Demonstration], [Sponsors], [Business Contacts], [Cartel], pass,
+gen 2: buy, buy, pass, [Flooding], [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, pass, [Giant Ice Asteroid], [Nitrophilic Moss], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Big Asteroid], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Large Convoy], [Kelp Farming], plants->greenery, plants->greenery, [Imported GHG], [Algae], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, plants->greenery, [Trees], [Protected Valley], [Insects], pass,
+gen 7: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Towing A Comet], heat->temp, [Bushes], pass,
+gen 8: buy, buy, buy, pass, [Farming], [Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Research], [Olympus Conference], [Robotic Workforce: Mohole Area], [Restricted Area], use[Restricted Area], [Mass Converter], [AI Central], use[AI Central], [Quantum Extractor], [Lagrange Observatory], [Import of Advanced GHG], [Inventors' Guild], [Investment Loan], use[Inventors' Guild], [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 8, VP 87

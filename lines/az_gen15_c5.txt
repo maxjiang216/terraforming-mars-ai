@@ -1,0 +1,17 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, pass, [Deimos Down], pass,
+gen 3: buy, pass, [Convoy From Europa], [Mohole Area], pass,
+gen 4: buy, pass, [Ice Asteroid], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Towing A Comet], plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], pass,
+gen 7: buy, pass, [Kelp Farming], heat->temp, heat->temp, pass,
+gen 8: buy, pass, [Lava Flows], [Artificial Lake], heat->temp, asteroid, plants->greenery, asteroid, [Eos Chasma National Park], plants->greenery, [Technology Demonstration], [Investment Loan], [Bushes], pass,
+gen 9: buy, pass, [Lake Marineris], plants->greenery, asteroid, asteroid, pass,
+gen 10: buy, buy, pass, [Trees], [Insects], plants->greenery, greenery, heat->temp, pass,
+gen 11: buy, pass, [Black Polar Dust], pass,
+gen 12: buy, pass, [Local Heat Trapping], plants->greenery, pass,
+gen 13: buy, pass, [Deep Well Heating], plants->greenery, plants->greenery, plants->greenery, greenery, pass,
+gen 14: buy, buy, pass, [Flooding], [Comet], power-plant, power-plant, pass,
+gen 15: buy, buy, pass, [Underground City], [Algae], plants->greenery, power-plant, power-plant, power-plant, power-plant, plants->greenery, power-plant, power-plant, pass,
+terraformed in generation 15, VP 80

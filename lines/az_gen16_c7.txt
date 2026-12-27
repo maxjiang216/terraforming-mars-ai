@@ -1,0 +1,18 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, pass, [Industrial Center], use[Industrial Center], [Convoy From Europa], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, use[Industrial Center], [Flooding], plants->greenery, [Great Escarpment Consortium], pass,
+gen 3: buy, pass, use[Industrial Center], [Technology Demonstration], [Mineral Deposit], [Mohole Area], pass,
+gen 4: buy, pass, use[Industrial Center], [Black Polar Dust], pass,
+gen 5: buy, pass, use[Industrial Center], [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, pass, use[Industrial Center], heat->temp, asteroid, pass,
+gen 7: pass, use[Industrial Center], aquifer, plants->greenery, heat->temp, [Business Contacts], [Deep Well Heating], [Corporate Stronghold], pass,
+gen 8: buy, pass, use[Industrial Center], aquifer, [Algae], heat->temp, pass,
+gen 9: buy, pass, use[Industrial Center], aquifer, heat->temp, [Cartel], plants->greenery, pass,
+gen 10: buy, buy, pass, use[Industrial Center], [Kelp Farming], heat->temp, [Bushes], plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, pass, [Artificial Photosynthesis (b)], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, plants->greenery, pass,
+gen 12: buy, pass, [Giant Ice Asteroid], [Subterranean Reservoir], [Insects], plants->greenery, plants->greenery, heat->temp, pass,
+gen 13: buy, pass, use[Industrial Center], [Lake Marineris], asteroid, plants->greenery, plants->greenery, plants->greenery, heat->temp, greenery, pass,
+gen 14: buy, pass, use[Industrial Center], [Farming], power-plant, power-plant, power-plant, pass,
+gen 15: buy, pass, use[Industrial Center], [Trees], power-plant, power-plant, power-plant, power-plant, pass,
+gen 16: buy, pass, [Power Plant], use[Industrial Center], power-plant, power-plant, power-plant, power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, power-plant, city, plants->greenery, [Noctis Farming], plants->greenery, [Invention Contest], [Underground City], [Protected Valley], [Lagrange Observatory], [Development Center], use[Development Center], [AI Central], use[AI Central], [Mine], [Building Industries], pass,
+terraformed in generation 16, VP 99

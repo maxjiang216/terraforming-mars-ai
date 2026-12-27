@@ -1,0 +1,10 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Flooding], [Technology Demonstration], [Earth Office], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Investment Loan], [Invention Contest], [Lava Flows], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], [Big Asteroid], [Towing A Comet], heat->temp, [Imported GHG], heat->temp, [Bushes], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Deimos Down], [Mining Area], heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], [Protected Valley], [Algae], plants->greenery, pass,
+gen 7: buy, buy, pass, plants->greenery, [Mangrove], [Insects], heat->temp, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Large Convoy], plants->greenery, [Mohole Area], [Olympus Conference], [Robotic Workforce: Mohole Area], [Restricted Area], use[Restricted Area], [Research], [Mass Converter], [Quantum Extractor], [Miranda Resort], [Inventors' Guild], [Import of Advanced GHG], use[Inventors' Guild], [Lagrange Observatory], [Anti-Gravity Technology], [Media Archives], city, heat->temp, pass,
+terraformed in generation 8, VP 91

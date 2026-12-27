@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Business Contacts], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Inventors' Guild], [Local Heat Trapping], plants->greenery, [Investment Loan], [Flooding], use[Inventors' Guild], [Cartel], pass,
+gen 3: buy, buy, pass, [Big Asteroid], [Imported Hydrogen], use[Inventors' Guild], plants->greenery, [Sponsors], pass,
+gen 4: buy, pass, [Convoy From Europa], [Lava Flows], heat->temp, use[Inventors' Guild], pass,
+gen 5: pass, [Deimos Down], heat->temp, [Artificial Lake], plants->greenery, use[Inventors' Guild], [Moss], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], use[Inventors' Guild], [Algae], heat->temp, pass,
+gen 7: buy, pass, [Towing A Comet], [Kelp Farming], plants->greenery, [Bushes], plants->greenery, use[Inventors' Guild], [Lichen], heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], use[Inventors' Guild], [Insects], plants->greenery, pass,
+gen 9: buy, buy, pass, [Trees], [Farming], greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Soletta], [Nitrophilic Moss], plants->greenery, plants->greenery, [Biomass Combustors], power-plant, plants->greenery, use[Inventors' Guild], [Invention Contest], [Research], [Gene Repair], [Fuel Factory], heat->temp, pass,
+terraformed in generation 10, VP 79

@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mohole Area], [Business Contacts], [Mining Area], [Technology Demonstration], [Deep Well Heating], [Carbonate Processing], pass,
+gen 2: buy, buy, buy, buy, pass, heat->temp, [Flooding], [Investment Loan], [Subterranean Reservoir], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 3: buy, buy, pass, heat->temp, [Convoy From Europa], [Nitrophilic Moss], pass,
+gen 4: pass, heat->temp, [Lava Flows], heat->temp, pass,
+gen 5: pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 6: buy, buy, pass, [Artificial Lake], [Kelp Farming], heat->temp, heat->temp, plants->greenery, plants->greenery, asteroid, pass,
+gen 7: buy, buy, pass, [Trees], plants->greenery, heat->temp, heat->temp, [Mangrove], [Algae], [Bushes], pass,
+gen 8: buy, pass, [Towing A Comet], [Insects], plants->greenery, plants->greenery, plants->greenery, greenery, pass,
+gen 9: buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Invention Contest], [Restricted Area], greenery, use[Restricted Area], [Research], [Caretaker Contract], use[Caretaker Contract], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 9, VP 78

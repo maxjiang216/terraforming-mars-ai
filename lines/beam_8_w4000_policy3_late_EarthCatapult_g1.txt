@@ -1,0 +1,11 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Media Group], [Flooding], [Convoy From Europa], [Technology Demonstration], [Sponsors], [Business Contacts], [Investment Loan], [Comet], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Lava Flows], [Optimal Aerobraking], [Imported GHG], [Nitrophilic Moss], heat->temp, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Invention Contest], [Ice Asteroid], [Media Archives], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 6: buy, buy, buy, buy, pass, [Algae], [Bushes], [Mohole Area], plants->greenery, heat->temp, [Trees], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Moss], [Nitrogen-Rich Asteroid], plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, [Robotic Workforce: Mohole Area], plants->greenery, heat->temp, [Mangrove], plants->greenery, [Farming], pass,
+gen 9: buy, buy, buy, pass, [Bribed Committee], plants->greenery, plants->greenery, plants->greenery, city, heat->temp, [Biomass Combustors], [Large Convoy], [Corporate Stronghold], [Greenhouses], power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 86

@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Development Center], [Nuclear Zone], [Investment Loan], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Deep Well Heating], pass,
+gen 3: buy, pass, [Lava Flows], use[Development Center], [Mining Area], pass,
+gen 4: buy, pass, [Ice Asteroid], use[Development Center], [Mining Rights], plants->greenery, [Flooding], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Development Center], pass,
+gen 6: buy, pass, [Optimal Aerobraking], [Deimos Down], use[Development Center], [Imported GHG], heat->temp, heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 7: buy, buy, pass, [Big Asteroid], [Towing A Comet], heat->temp, [Kelp Farming], [Technology Demonstration], plants->greenery, [Mohole Area], [Bushes], use[Development Center], pass,
+gen 8: buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Business Contacts], [Local Heat Trapping], plants->greenery, [Algae], use[Development Center], pass,
+gen 9: buy, buy, pass, [Mangrove], [Farming], [Insects], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Protected Valley], use[Development Center], plants->greenery, plants->greenery, [Open City], plants->greenery, plants->greenery, [Methane From Titan], [Convoy From Europa], [Invention Contest], [Nitrophilic Moss], [Research], [Caretaker Contract], use[Caretaker Contract], [Rover Construction], heat->temp, pass,
+terraformed in generation 10, VP 85

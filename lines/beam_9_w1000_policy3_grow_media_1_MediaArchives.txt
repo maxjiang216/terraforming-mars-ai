@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Technology Demonstration], [Cartel], unmi-tr, pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Investment Loan], [Lava Flows], [Mining Area], unmi-tr, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], plants->greenery, [Imported Hydrogen], heat->temp, unmi-tr, plants->greenery, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Convoy From Europa], heat->temp, [Business Contacts], [Media Archives], [Comet], unmi-tr, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Imported GHG], [Kelp Farming], heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Mohole Area], [Bushes], unmi-tr, pass,
+gen 7: buy, buy, buy, pass, [Nitrophilic Moss], [Nitrogen-Rich Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, [Trees], pass,
+gen 8: buy, buy, buy, pass, [Algae], [Protected Valley], plants->greenery, [Insects], use[Restricted Area], plants->greenery, [Robotic Workforce: Mohole Area], plants->greenery, unmi-tr, pass,
+gen 9: buy, buy, buy, pass, [Farming], [Towing A Comet], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, unmi-tr, [Local Heat Trapping], [Invention Contest], [Industrial Center], [Tundra Farming], use[Industrial Center], heat->temp, pass,
+terraformed in generation 9, VP 85

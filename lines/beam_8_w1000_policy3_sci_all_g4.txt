@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Technology Demonstration], [Earth Office], [Nuclear Zone], [Investment Loan], pass,
+gen 3: buy, pass, [AI Central], heat->temp, use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], heat->temp, [Optimal Aerobraking], use[AI Central], [Import of Advanced GHG], heat->temp, [Cartel], [Invention Contest], pass,
+gen 5: pass, [Ice Asteroid], [Convoy From Europa], heat->temp, heat->temp, use[AI Central], [Imported GHG], heat->temp, [Asteroid], plants->greenery, [Comet], heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, use[AI Central], heat->temp, [Artificial Lake], [Business Contacts], plants->greenery, [Media Archives], [Kelp Farming], pass,
+gen 7: pass, [Algae], use[AI Central], [Trees], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, heat->temp, [Bushes], pass,
+gen 8: buy, pass, plants->greenery, plants->greenery, [Farming], use[AI Central], [Nitrophilic Moss], greenery, [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Miranda Resort], [Giant Space Mirror], [Methane From Titan], [Satellites], plants->greenery, use[AI Central], [Mohole Area], [Fusion Power], pass,
+gen 10: buy, pass, [Robotic Workforce: Mohole Area], [Beam From A Thorium Asteroid], use[AI Central], [Power Grid], [Restricted Area], use[Restricted Area], [Gene Repair], [Magnetic Field Dome], use[Search For Life], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 10, VP 96

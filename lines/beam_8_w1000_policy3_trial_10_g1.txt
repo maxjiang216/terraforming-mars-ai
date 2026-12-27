@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Earth Office], [Business Network], [Giant Ice Asteroid], use[Business Network], [Energy Tapping], pass,
+gen 2: buy, pass, [Nuclear Zone], use[Business Network], [Sponsors], pass,
+gen 3: buy, buy, pass, [Lava Flows], [Investment Loan], use[Business Network], [Cartel], plants->greenery, pass,
+gen 4: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], heat->temp, [Mining Area], use[Business Network], [Imported GHG], heat->temp, pass,
+gen 5: buy, buy, pass, [Nitrophilic Moss], [Ice Asteroid], use[Business Network], heat->temp, [Business Contacts], pass,
+gen 6: buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, [Algae], heat->temp, pass,
+gen 7: buy, pass, [Big Asteroid], use[Business Network], [Imported Hydrogen], [Kelp Farming], plants->greenery, [Technology Demonstration], [Local Heat Trapping], plants->greenery, [Bushes], heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Lichen], heat->temp, plants->greenery, use[Business Network], plants->greenery, [Trees], pass,
+gen 9: buy, pass, [Insects], use[Business Network], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, [Farming], [Insulation], use[Business Network], plants->greenery, plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], [Research], [Miranda Resort], [Invention Contest], power-plant, [Open City], plants->greenery, city, pass,
+terraformed in generation 10, VP 85

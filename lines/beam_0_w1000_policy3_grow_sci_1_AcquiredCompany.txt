@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Investment Loan], [Nuclear Zone], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Cartel], heat->temp, pass,
+gen 3: pass, [AI Central], use[AI Central], heat->temp, pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Media Group], [Imported Hydrogen], use[AI Central], [Flooding], plants->greenery, heat->temp, [Import of Advanced GHG], [Convoy From Europa], heat->temp, heat->temp, [Invention Contest], [Ice Asteroid], [Business Contacts], [Media Archives], [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Big Asteroid], [Towing A Comet], [Kelp Farming], plants->greenery, [Algae], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Protected Valley], [Trees], plants->greenery, plants->greenery, [Bushes], heat->temp, heat->temp, pass,
+gen 7: pass, use[AI Central], [Heather], [Insects], plants->greenery, greenery, plants->greenery, greenery, plants->greenery, pass,
+gen 8: buy, buy, pass, [Soletta], [Farming], plants->greenery, plants->greenery, use[AI Central], plants->greenery, [Aerobraked Ammonia Asteroid], [Large Convoy], [Miranda Resort], [Restricted Area], use[Restricted Area], plants->greenery, [Robotic Workforce: Protected Valley], [Caretaker Contract], use[Caretaker Contract], use[Search For Life], plants->greenery, heat->temp, pass,
+terraformed in generation 8, VP 92

@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, [Flooding], pass,
+gen 3: buy, buy, buy, pass, [Media Group], [AI Central], use[AI Central], [Import of Advanced GHG], heat->temp, heat->temp, [Imported Hydrogen], [Business Contacts], [Asteroid], [Bribed Committee], plants->greenery, [Ice Asteroid], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Comet], [Kelp Farming], heat->temp, use[AI Central], heat->temp, [Invention Contest], [Moss], [Media Archives], [Algae], plants->greenery, pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Nitrogen-Rich Asteroid], plants->greenery, [Miranda Resort], heat->temp, heat->temp, [Bushes], pass,
+gen 6: buy, buy, pass, [Trees], [Strip Mine], plants->greenery, plants->greenery, heat->temp, heat->temp, use[AI Central], [Farming], [Mangrove], [Insects], plants->greenery, pass,
+gen 7: buy, buy, buy, buy, pass, [Beam From A Thorium Asteroid], plants->greenery, plants->greenery, plants->greenery, [Protected Valley], [Mohole Area], [Robotic Workforce: Mohole Area], use[AI Central], [Solar Wind Power], [Satellites], [Large Convoy], plants->greenery, [Local Heat Trapping], use[Search For Life], [Industrial Center], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 7, VP 92

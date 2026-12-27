@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Nuclear Zone], [Investment Loan], [Natural Preserve], pass,
+gen 2: buy, pass, [Quantum Extractor], pass,
+gen 3: pass, [Mass Converter], [Technology Demonstration], [Mining Area], [Convoy From Europa], pass,
+gen 4: buy, buy, pass, [Flooding], plants->greenery, [Solar Wind Power], [Mining Rights], pass,
+gen 5: pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 6: buy, buy, pass, [Ice Asteroid], plants->greenery, [Kelp Farming], heat->temp, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Deimos Down], heat->temp, heat->temp, [Artificial Lake], [Nitrophilic Moss], pass,
+gen 8: buy, buy, pass, [Lava Flows], [Trees], heat->temp, plants->greenery, [Mohole Area], [Algae], plants->greenery, [Heather], pass,
+gen 9: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, [Mangrove], plants->greenery, plants->greenery, [Robotic Workforce: Mohole Area], plants->greenery, pass,
+gen 11: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Business Contacts], [Protected Valley], [Soletta], power-plant, [Invention Contest], [Giant Space Mirror], [Restricted Area], use[Restricted Area], [Medical Lab], [Lagrange Observatory], [Trans-Neptune Probe], [Local Heat Trapping], heat->temp, pass,
+terraformed in generation 11, VP 86

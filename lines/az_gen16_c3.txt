@@ -1,0 +1,18 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Business Contacts], [Space Mirrors], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], pass,
+gen 3: pass, [Lava Flows], [Investment Loan], pass,
+gen 4: pass, [Convoy From Europa], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, [Nitrophilic Moss], pass,
+gen 6: buy, buy, buy, pass, [Symbiotic Fungus], [Steelworks], [Grass], plants->greenery, pass,
+gen 7: buy, pass, [Mining Expedition], pass,
+gen 8: buy, buy, pass, [Big Asteroid], plants->greenery, heat->temp, [Ice Asteroid], pass,
+gen 9: buy, pass, [Subterranean Reservoir], plants->greenery, pass,
+gen 10: pass, heat->temp, asteroid, asteroid, pass,
+gen 11: pass, asteroid, [Comet], [Protected Valley], [Artificial Lake], pass,
+gen 12: buy, buy, pass, [Algae], [Insects], plants->greenery, greenery, greenery, pass,
+gen 13: buy, buy, pass, [Kelp Farming], plants->greenery, plants->greenery, heat->temp, greenery, greenery, [Mangrove], pass,
+gen 14: buy, pass, plants->greenery, plants->greenery, [Development Center], use[Development Center], greenery, greenery, [Farming], plants->greenery, pass,
+gen 15: pass, use[Development Center], plants->greenery, plants->greenery, greenery, [Large Convoy], [Biomass Combustors], [Local Heat Trapping], pass,
+gen 16: pass, use[Development Center], [Bushes], asteroid, greenery, power-plant, plants->greenery, power-plant, plants->greenery, use[Space Mirrors], plants->greenery, [Hired Raiders], [Invention Contest], [CEO's Favorite Project], pass,
+terraformed in generation 16, VP 86

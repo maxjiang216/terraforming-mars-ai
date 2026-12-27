@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mohole Area], [Business Contacts], [Mining Area], [Technology Demonstration], [Deep Well Heating], [Carbonate Processing], pass,
+gen 2: buy, buy, buy, buy, pass, heat->temp, [Flooding], [Investment Loan], [Subterranean Reservoir], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 3: buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 4: buy, pass, [Lava Flows], heat->temp, heat->temp, use[Extreme-Cold Fungus], pass,
+gen 5: pass, [Giant Ice Asteroid], plants->greenery, [Nitrophilic Moss], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 6: buy, buy, pass, [Artificial Lake], [Convoy From Europa], heat->temp, heat->temp, use[Extreme-Cold Fungus], plants->greenery, [Trees], pass,
+gen 7: pass, heat->temp, aquifer, [Kelp Farming], use[Extreme-Cold Fungus], plants->greenery, [Heather], heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Research], [Bushes], plants->greenery, [Insects], use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, [Algae], plants->greenery, plants->greenery, plants->greenery, use[Extreme-Cold Fungus], [Farming], pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], use[Extreme-Cold Fungus], power-plant, power-plant, power-plant, power-plant, [Invention Contest], [AI Central], use[AI Central], [Local Heat Trapping], plants->greenery, [Lagrange Observatory], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 10, VP 84

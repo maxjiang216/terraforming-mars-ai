@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Water Import From Europa], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Investment Loan], [Technology Demonstration], [Invention Contest], [Sponsors], [Business Contacts], [Cartel], [Flooding], pass,
+gen 3: buy, buy, buy, buy, pass, [Imported Hydrogen], [Optimal Aerobraking], plants->greenery, [Imported GHG], [Asteroid], use[Water Import From Europa], pass,
+gen 4: buy, pass, [Lava Flows], use[Water Import From Europa], plants->greenery, pass,
+gen 5: buy, pass, [Convoy From Europa], [Big Asteroid], use[Water Import From Europa], heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, [Kelp Farming], pass,
+gen 7: buy, pass, [Deimos Down], heat->temp, [Restricted Area], plants->greenery, use[Restricted Area], [Trees], pass,
+gen 8: buy, buy, pass, [Protected Valley], [Nitrogen-Rich Asteroid], plants->greenery, use[Restricted Area], [Algae], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, pass, [Towing A Comet], plants->greenery, [Farming], plants->greenery, plants->greenery, heat->temp, [Mangrove], use[Restricted Area], [Bushes], pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, [Mohole Area], [Import of Advanced GHG], use[Restricted Area], [Tundra Farming], plants->greenery, power-plant, city, power-plant, heat->temp, pass,
+terraformed in generation 10, VP 80

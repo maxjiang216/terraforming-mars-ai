@@ -1,0 +1,18 @@
+corporation: Inventrix
+gen 1: buy, pass, [Giant Ice Asteroid], [Flooding], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, pass, [Algae], [Moss], pass,
+gen 4: buy, pass, [Ice Asteroid], plants->greenery, [Technology Demonstration], pass,
+gen 5: pass, [Convoy From Europa], [Ironworks], [Energy Tapping], plants->greenery, pass,
+gen 6: buy, buy, pass, asteroid, [Building Industries], [Nitrophilic Moss], heat->temp, pass,
+gen 7: buy, pass, [Kelp Farming], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], pass,
+gen 9: buy, pass, [Deep Well Heating], plants->greenery, plants->greenery, heat->temp, plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, asteroid, pass,
+gen 10: buy, buy, pass, [Insects], [Mangrove], [Trees], [Farming], plants->greenery, plants->greenery, pass,
+gen 11: buy, pass, [Deimos Down], aquifer, plants->greenery, [Protected Valley], plants->greenery, plants->greenery, asteroid, pass,
+gen 12: pass, plants->greenery, plants->greenery, plants->greenery, greenery, greenery, plants->greenery, greenery, pass,
+gen 13: buy, buy, pass, [Development Center], plants->greenery, [Fuel Factory], plants->greenery, plants->greenery, [Big Asteroid], [Restricted Area], power-plant, power-plant, [Grass], pass,
+gen 14: buy, pass, [AI Central], use[AI Central], [Quantum Extractor], [Mass Converter], plants->greenery, plants->greenery, plants->greenery, power-plant, use[Restricted Area], use[Development Center], [Mining Rights], [Vesta Shipyard], pass,
+gen 15: buy, buy, buy, pass, use[Ironworks], use[AI Central], [Open City], plants->greenery, plants->greenery, plants->greenery, plants->greenery, power-plant, power-plant, use[Restricted Area], [Carbonate Processing], [Giant Space Mirror], [Invention Contest], sell-card, sell-card, power-plant, pass,
+gen 16: buy, buy, pass, use[Ironworks], use[AI Central], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, power-plant, power-plant, aquifer, use[Restricted Area], use[Development Center], [Underground Detonations], [Optimal Aerobraking], [Imported Hydrogen], [CEO's Favorite Project], [Local Heat Trapping], plants->greenery, [Lagrange Observatory], sell-card, pass,
+terraformed in generation 16, VP 108

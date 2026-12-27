@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: buy, pass, [Earth Office], [Media Group], [Technology Demonstration], [Giant Ice Asteroid], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Arctic Algae], [Flooding], plants->greenery, [Algae], pass,
+gen 3: buy, pass, [Lava Flows], plants->greenery, [Sponsors], pass,
+gen 4: buy, buy, buy, buy, pass, [Imported Hydrogen], [Invention Contest], [Cartel], plants->greenery, pass,
+gen 5: buy, pass, [Kelp Farming], plants->greenery, [Nitrophilic Moss], [Business Contacts], [Media Archives], [Insects], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], plants->greenery, [Convoy From Europa], plants->greenery, plants->greenery, [Black Polar Dust], [Local Heat Trapping], plants->greenery, [Mining Area], pass,
+gen 7: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, heat->temp, plants->greenery, [Heather], pass,
+gen 8: buy, buy, buy, pass, [Deimos Down], plants->greenery, [Trees], [Mohole Area], plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, [Big Asteroid], [Deep Well Heating], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Farming], heat->temp, heat->temp, [Olympus Conference], [Robotic Workforce: Mohole Area], [Miranda Resort], asteroid, plants->greenery, power-plant, plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, [Research], [Imported GHG], [Sabotage], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 10, VP 87

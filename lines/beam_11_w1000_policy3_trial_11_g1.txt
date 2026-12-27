@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Inventors' Guild], [Giant Ice Asteroid], [Earth Office], [Nuclear Zone], use[Inventors' Guild], [Sponsors], pass,
+gen 2: buy, pass, [Black Polar Dust], use[Inventors' Guild], [Cartel], plants->greenery, pass,
+gen 3: buy, buy, pass, [Media Group], [Ice Asteroid], use[Inventors' Guild], [Business Contacts], [Flooding], [Imported GHG], heat->temp, pass,
+gen 4: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Imported Hydrogen], [Investment Loan], [Kelp Farming], plants->greenery, use[Inventors' Guild], [Technology Demonstration], [Import of Advanced GHG], [Algae], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, plants->greenery, [Lava Flows], heat->temp, [Bushes], use[Inventors' Guild], [Mining Area], plants->greenery, pass,
+gen 6: buy, buy, pass, [Big Asteroid], plants->greenery, heat->temp, [Large Convoy], plants->greenery, [Trees], heat->temp, [Heather], use[Inventors' Guild], [Insects], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, plants->greenery, [Towing A Comet], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Farming], [Mohole Area], [Mangrove], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Miranda Resort], use[Inventors' Guild], [Invention Contest], [Local Heat Trapping], asteroid, pass,
+terraformed in generation 8, VP 80

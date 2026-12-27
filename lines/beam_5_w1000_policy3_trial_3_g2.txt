@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Mohole Area], [Nuclear Zone], pass,
+gen 2: buy, pass, [Space Station], [Mining Area], pass,
+gen 3: buy, pass, [Mining Rights], heat->temp, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, pass, [Convoy From Europa], [Lava Flows], [Deep Well Heating], heat->temp, pass,
+gen 6: buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Ice Asteroid], [Algae], [Kelp Farming], heat->temp, pass,
+gen 8: buy, buy, pass, [Trees], plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], [Towing A Comet], [Bushes], plants->greenery, plants->greenery, [Technology Demonstration], [Protected Valley], [Insects], plants->greenery, heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Farming], [Biomass Combustors], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, heat->temp, pass,
+gen 11: buy, buy, buy, buy, pass, [Moss], [Medical Lab], [Mangrove], [Business Contacts], [Methane From Titan], [Restricted Area], use[Restricted Area], [Research], [Heather], [Invention Contest], plants->greenery, plants->greenery, plants->greenery, power-plant, plants->greenery, [Lagrange Observatory], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 11, VP 87

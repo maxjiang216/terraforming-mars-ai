@@ -1,0 +1,13 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, buy, pass, [Deep Well Heating], [Industrial Microbes], [Underground City], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Imported GHG], [Technology Demonstration], [Nuclear Zone], [Investment Loan], [Black Polar Dust], pass,
+gen 3: buy, buy, buy, buy, pass, heat->temp, [Flooding], plants->greenery, [Mohole Area], [Cartel], pass,
+gen 4: buy, buy, buy, buy, pass, heat->temp, pass,
+gen 5: buy, buy, buy, buy, pass, heat->temp, [Mining Area], [Towing A Comet], [Business Contacts], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, heat->temp, greenery, plants->greenery, [Invention Contest], [Protected Valley], pass,
+gen 7: buy, buy, buy, buy, pass, heat->temp, [Lava Flows], [Imported Hydrogen], plants->greenery, [Bushes], pass,
+gen 8: buy, buy, pass, heat->temp, heat->temp, plants->greenery, asteroid, [Breathing Filters], pass,
+gen 9: buy, buy, buy, pass, heat->temp, greenery, plants->greenery, [Ice Asteroid], [Biomass Combustors], [Strip Mine], pass,
+gen 10: buy, buy, buy, pass, heat->temp, [Solar Wind Power], plants->greenery, [Optimal Aerobraking], [Nitrogen-Rich Asteroid], [Open City], heat->temp, pass,
+gen 11: buy, buy, buy, buy, pass, plants->greenery, [Farming], plants->greenery, heat->temp, [Micro-Mills], [Algae], [Sponsors], [Large Convoy], [Ice Cap Melting], [Local Heat Trapping], plants->greenery, [Kelp Farming], [Noctis Farming], plants->greenery, [Hired Raiders], sell-card, sell-card, [Insects], pass,
+terraformed in generation 11, VP 83

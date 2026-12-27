@@ -1,0 +1,12 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Nitrite Reducing Bacteria], [Black Polar Dust], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, pass, [Lava Flows], use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, buy, pass, [Mohole Area], [Mining Area], plants->greenery, heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, buy, buy, pass, [Big Asteroid], heat->temp, use[Nitrite Reducing Bacteria (b)], [Technology Demonstration], pass,
+gen 6: pass, [Deimos Down], [Artificial Lake], [Kelp Farming], use[Nitrite Reducing Bacteria], heat->temp, pass,
+gen 7: buy, buy, pass, [Ice Asteroid], [Trees], plants->greenery, heat->temp, use[Nitrite Reducing Bacteria (b)], [Bushes], plants->greenery, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Farming], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], plants->greenery, [Insects], plants->greenery, greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, buy, buy, buy, pass, [Algae], [Robotic Workforce: Mohole Area], use[Nitrite Reducing Bacteria], plants->greenery, plants->greenery, plants->greenery, [Local Heat Trapping], plants->greenery, greenery, greenery, [Invention Contest], [Business Contacts], [Mars University], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 10, VP 82

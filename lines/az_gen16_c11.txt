@@ -1,0 +1,18 @@
+corporation: Teractor
+gen 1: buy, buy, pass, [Ganymede Colony], [Business Contacts], [Trans-Neptune Probe], [Technology Demonstration], [Nuclear Zone], [Fueled Generators], pass,
+gen 2: buy, pass, [Convoy From Europa], [Import of Advanced GHG], pass,
+gen 3: buy, pass, [Black Polar Dust], pass,
+gen 4: buy, pass, [Micro-Mills], heat->temp, pass,
+gen 5: buy, pass, [Ice Asteroid], pass,
+gen 6: buy, pass, aquifer, [Investment Loan], heat->temp, heat->temp, power-plant, pass,
+gen 7: buy, buy, pass, [Algae], [Energy Tapping], heat->temp, plants->greenery, pass,
+gen 8: buy, pass, [Mohole Area], heat->temp, plants->greenery, pass,
+gen 9: buy, pass, aquifer, heat->temp, heat->temp, [Nitrophilic Moss], pass,
+gen 10: buy, pass, [Kelp Farming], heat->temp, asteroid, heat->temp, plants->greenery, pass,
+gen 11: buy, pass, [Strip Mine], plants->greenery, heat->temp, heat->temp, pass,
+gen 12: buy, pass, [Business Network], use[Business Network], [GHG Producing Bacteria], use[GHG Producing Bacteria], heat->temp, aquifer, [Geothermal Power], [Insects], heat->temp, plants->greenery, pass,
+gen 13: pass, use[Business Network], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, plants->greenery, greenery, use[GHG Producing Bacteria], pass,
+gen 14: pass, use[Business Network], [Local Heat Trapping], use[GHG Producing Bacteria], plants->greenery, plants->greenery, greenery, plants->greenery, city, pass,
+gen 15: buy, pass, [Lava Flows], use[Business Network], [Industrial Microbes], use[GHG Producing Bacteria], plants->greenery, power-plant, city, plants->greenery, power-plant, pass,
+gen 16: buy, pass, use[Business Network], [Mangrove], [Large Convoy], [Farming], [Urbanized Area], [Invention Contest], plants->greenery, plants->greenery, use[GHG Producing Bacteria], plants->greenery, [Lagrange Observatory], [Earth Office], pass,
+terraformed in generation 16, VP 89

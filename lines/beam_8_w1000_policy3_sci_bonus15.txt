@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Earth Office], [Investment Loan], [Solar Wind Power], [Nuclear Zone], pass,
+gen 2: buy, pass, [Convoy From Europa], [Cartel], pass,
+gen 3: buy, buy, buy, pass, heat->temp, [Lightning Harvest], [Flooding], pass,
+gen 4: buy, buy, buy, pass, [Black Polar Dust], heat->temp, heat->temp, [Optimal Aerobraking], [Imported GHG], [Import of Advanced GHG], heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, buy, buy, pass, heat->temp, [Artificial Lake], [Kelp Farming], heat->temp, plants->greenery, [Imported Hydrogen], heat->temp, pass,
+gen 7: buy, pass, [Algae], heat->temp, heat->temp, greenery, [Trees], plants->greenery, [Bushes], plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Nitrophilic Moss], [Insects], [Local Heat Trapping], pass,
+gen 9: buy, buy, buy, pass, [Biomass Combustors], [Farming], [Power Grid], plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Anti-Gravity Technology], plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Soletta], [Robotic Workforce: Mohole Area], [Business Contacts], [Mining Area], plants->greenery, [Lagrange Observatory], [Invention Contest], use[Search For Life], [Media Archives], [Tropical Resort], heat->temp, pass,
+terraformed in generation 10, VP 88

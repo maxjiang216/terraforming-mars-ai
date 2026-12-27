@@ -1,0 +1,12 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Regolith Eaters], use[Regolith Eaters], pass,
+gen 3: buy, buy, pass, [Lava Flows], use[Regolith Eaters], plants->greenery, pass,
+gen 4: pass, [Convoy From Europa], plants->greenery, [Mining Area], use[Regolith Eaters], pass,
+gen 5: pass, [Giant Ice Asteroid], use[Regolith Eaters], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Flooding], [Kelp Farming], plants->greenery, [Technology Demonstration], [Investment Loan], [Algae], use[Regolith Eaters], pass,
+gen 7: buy, buy, pass, [Imported Hydrogen], plants->greenery, plants->greenery, [Business Contacts], [Nitrophilic Moss], [Insects], use[Regolith Eaters], pass,
+gen 8: buy, buy, pass, [Optimal Aerobraking], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, plants->greenery, pass,
+gen 9: buy, pass, [Comet], [Big Asteroid], plants->greenery, plants->greenery, [Deimos Down], plants->greenery, heat->temp, use[Regolith Eaters], pass,
+gen 10: buy, buy, buy, buy, pass, [Trees], [Deep Well Heating], [Noctis City], [Bushes], heat->temp, plants->greenery, use[Regolith Eaters], asteroid, pass,
+terraformed in generation 10, VP 81

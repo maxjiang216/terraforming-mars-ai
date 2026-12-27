@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Mining Rights], [Imported GHG], heat->temp, [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Flooding], [Business Contacts], [Investment Loan], [Ice Asteroid], plants->greenery, [Imported Hydrogen], heat->temp, [Deep Well Heating], pass,
+gen 4: buy, buy, buy, buy, pass, [Lava Flows], plants->greenery, [Mining Area], pass,
+gen 5: pass, [Giant Ice Asteroid], [Kelp Farming], heat->temp, pass,
+gen 6: buy, buy, buy, buy, pass, [Deimos Down], [Mohole Area], heat->temp, plants->greenery, [Bushes], pass,
+gen 7: buy, buy, pass, [Algae], [Towing A Comet], [Trees], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, buy, buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Comet], [Nitrophilic Moss], pass,
+gen 9: buy, buy, buy, buy, pass, [Peroxide Power], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, [Local Heat Trapping], [Farming], plants->greenery, heat->temp, [Open City], pass,
+terraformed in generation 9, VP 79

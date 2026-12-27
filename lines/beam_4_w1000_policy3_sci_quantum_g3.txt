@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: buy, pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Imported GHG], heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Convoy From Europa], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Import of Advanced GHG], [Cartel], heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], [Flooding], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Algae], [Kelp Farming], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, plants->greenery, heat->temp, aquifer, pass,
+gen 7: buy, buy, pass, [Farming], [Trees], [Insects], plants->greenery, heat->temp, [Bushes], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Mohole Area], plants->greenery, [Cloud Seeding], plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Strip Mine], [Heather], [Business Contacts], [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Search For Life], [Invention Contest], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 9, VP 83

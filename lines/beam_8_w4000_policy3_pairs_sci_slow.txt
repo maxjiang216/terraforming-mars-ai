@@ -1,0 +1,10 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Mass Converter], [Lagrange Observatory], [Investment Loan], [Technology Demonstration], [Cartel], [Invention Contest], pass,
+gen 3: pass, [AI Central], use[AI Central], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Media Group], heat->temp, heat->temp, use[AI Central], [Optimal Aerobraking], [Import of Advanced GHG], [Imported GHG], heat->temp, [Asteroid], [Convoy From Europa], [Business Contacts], [Imported Hydrogen], plants->greenery, heat->temp, [Ice Asteroid], pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Media Archives], heat->temp, use[AI Central], plants->greenery, [Big Asteroid], [Comet], heat->temp, heat->temp, [Nitrophilic Moss], [Heather], pass,
+gen 6: buy, buy, buy, pass, [Kelp Farming], [Trees], [Local Heat Trapping], plants->greenery, heat->temp, use[AI Central], [Plantation], [Bushes], plants->greenery, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Towing A Comet], use[AI Central], [Mangrove], [Insects], plants->greenery, plants->greenery, [Algae], pass,
+gen 8: buy, buy, buy, buy, pass, [Sponsors], [Farming], use[AI Central], plants->greenery, plants->greenery, [Protected Valley], plants->greenery, [Mining Area], [Miranda Resort], [Open City], plants->greenery, power-plant, use[Search For Life], heat->temp, pass,
+terraformed in generation 8, VP 91

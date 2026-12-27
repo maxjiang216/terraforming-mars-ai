@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Business Contacts], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Sponsors], [Cartel], plants->greenery, pass,
+gen 3: buy, buy, pass, [Mars University], [Lava Flows], pass,
+gen 4: buy, buy, buy, pass, [Black Polar Dust], [Mining Area], [Imported GHG], heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Algae], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 8: buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, plants->greenery, asteroid, heat->temp, plants->greenery, [Bushes], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, pass, [Trees], plants->greenery, plants->greenery, heat->temp, [Mangrove], [Technology Demonstration], [Heather], [Deep Well Heating], plants->greenery, pass,
+gen 10: buy, buy, pass, [Farming], plants->greenery, [Strip Mine], plants->greenery, pass,
+gen 11: buy, buy, buy, buy, pass, [Lunar Beam], [Media Archives], [Miranda Resort], [Methane From Titan], power-plant, power-plant, power-plant, plants->greenery, city, plants->greenery, power-plant, plants->greenery, heat->temp, pass,
+terraformed in generation 11, VP 86

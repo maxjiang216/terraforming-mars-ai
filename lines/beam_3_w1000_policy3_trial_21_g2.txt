@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Carbonate Processing], [Mohole Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], heat->temp, [Earth Office], [Investment Loan], [Business Contacts], [Flooding], use[Nitrite Reducing Bacteria], [Mining Area], pass,
+gen 3: buy, buy, pass, [Subterranean Reservoir], plants->greenery, [Convoy From Europa], [Acquired Company], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, pass, [Lava Flows], [Cartel], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, plants->greenery, pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Towing A Comet], [Trees], plants->greenery, [Bushes], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Algae], [Farming], plants->greenery, pass,
+gen 9: buy, buy, pass, [Mangrove], [Insects], greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Heather], [Nitrophilic Moss], [Peroxide Power], use[Nitrite Reducing Bacteria], [Invention Contest], power-plant, power-plant, power-plant, power-plant, [Business Network], use[Business Network], [Research], [Local Heat Trapping], [Lagrange Observatory], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 10, VP 82

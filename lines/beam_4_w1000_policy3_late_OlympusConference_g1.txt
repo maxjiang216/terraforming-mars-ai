@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: pass, [Earth Office], [Olympus Conference], [Research], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Investment Loan], [Nuclear Zone], [Invention Contest], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Asteroid], [Imported GHG], [Convoy From Europa], heat->temp, [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Comet], heat->temp, heat->temp, [Bushes], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Big Asteroid], heat->temp, heat->temp, [Imported Hydrogen], heat->temp, [Heather], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Trees], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Ice Asteroid], plants->greenery, [Insects], [Local Heat Trapping], plants->greenery, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Strip Mine], pass,
+gen 8: buy, buy, buy, pass, [Algae], [Farming], [Nitrophilic Moss], pass,
+gen 9: buy, buy, buy, buy, pass, [Soletta], [Flooding], [Business Contacts], [Mohole Area], [Search For Life], use[Search For Life], [Media Archives], [Development Center], use[Development Center], [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Insulation], plants->greenery, plants->greenery, [Rad-Chem Factory], pass,
+terraformed in generation 9, VP 85

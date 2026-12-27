@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Flooding], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Cartel], [Investment Loan], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 3: buy, buy, buy, pass, [Big Asteroid], [Comet], [Business Contacts], [Import of Advanced GHG], unmi-tr, heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Bushes], plants->greenery, [Business Network], heat->temp, unmi-tr, pass,
+gen 6: buy, pass, [Lava Flows], [Towing A Comet], heat->temp, plants->greenery, use[Business Network], [Algae], unmi-tr, pass,
+gen 7: buy, buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], [Trees], use[Business Network], [Insects], unmi-tr, plants->greenery, pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, [Lunar Beam], plants->greenery, heat->temp, [Farming], use[Business Network], [Mohole Area], [Miranda Resort], unmi-tr, pass,
+gen 9: buy, buy, buy, buy, pass, [Strip Mine], plants->greenery, heat->temp, [Robotic Workforce: Mohole Area], plants->greenery, [Local Heat Trapping], unmi-tr, [Invention Contest], [Imported GHG], use[Business Network], [Media Archives], power-plant, city, asteroid, pass,
+terraformed in generation 9, VP 86

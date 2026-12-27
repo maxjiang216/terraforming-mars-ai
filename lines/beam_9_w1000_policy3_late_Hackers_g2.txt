@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lunar Beam], unmi-tr, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Hackers], [Cartel], [Investment Loan], [Flooding], unmi-tr, pass,
+gen 3: buy, buy, buy, pass, [Black Polar Dust], [Imported GHG], heat->temp, pass,
+gen 4: buy, buy, pass, [Media Group], [Lava Flows], heat->temp, plants->greenery, [Business Contacts], [Mining Area], [Technology Demonstration], unmi-tr, pass,
+gen 5: buy, pass, [Big Asteroid], [Convoy From Europa], [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], [Artificial Lake], heat->temp, plants->greenery, [Media Archives], [Trees], pass,
+gen 8: buy, buy, pass, [Kelp Farming], heat->temp, plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 9: buy, buy, buy, pass, [Bushes], [Towing A Comet], plants->greenery, [Insects], plants->greenery, greenery, heat->temp, plants->greenery, unmi-tr, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Olympus Conference], heat->temp, [Miranda Resort], greenery, pass,
+gen 11: buy, buy, buy, pass, [Soletta], [Mohole Area], [Robotic Workforce: Mohole Area], [Research], [Quantum Extractor], [Invention Contest], [Land Claim], [Mass Converter], plants->greenery, [Lagrange Observatory], [Hired Raiders], plants->greenery, plants->greenery, [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 11, VP 88

@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Mining Rights], pass,
+gen 2: buy, pass, [Convoy From Europa], [Nuclear Zone], pass,
+gen 3: buy, buy, buy, pass, [Olympus Conference], [Flooding], plants->greenery, pass,
+gen 4: pass, [Giant Ice Asteroid], pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Mohole Area], [Technology Demonstration], [Investment Loan], [Kelp Farming], pass,
+gen 6: buy, buy, pass, [Algae], plants->greenery, [Nitrophilic Moss], heat->temp, [Deep Well Heating], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Bushes], pass,
+gen 8: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, [Business Contacts], [Artificial Lake], [Heather], plants->greenery, pass,
+gen 9: buy, pass, [Protected Valley], [Trees], [Insects], heat->temp, plants->greenery, [Robotic Workforce: Mohole Area], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, heat->temp, heat->temp, [Asteroid], [Medical Lab], [Farming], pass,
+gen 11: buy, buy, buy, pass, [Soletta], [Gene Repair], [Quantum Extractor], [Research], [Mass Converter], plants->greenery, [Media Archives], [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, [Noctis Farming], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 11, VP 88

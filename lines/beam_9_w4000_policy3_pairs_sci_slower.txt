@@ -1,0 +1,10 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Media Group], [Invention Contest], [Investment Loan], [Technology Demonstration], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, pass, [Quantum Extractor], [Mass Converter], pass,
+gen 3: buy, buy, buy, buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Imported GHG], [Import of Advanced GHG], [Asteroid], heat->temp, [Convoy From Europa], [Mineral Deposit], pass,
+gen 4: buy, buy, buy, buy, pass, [Imported Hydrogen], [AI Central], heat->temp, heat->temp, use[AI Central], [Media Archives], heat->temp, plants->greenery, [Miranda Resort], pass,
+gen 5: buy, pass, [Anti-Gravity Technology], [Big Asteroid], [Flooding], heat->temp, heat->temp, [Nitrophilic Moss], use[AI Central], [Comet], [Business Contacts], [Bushes], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], [Kelp Farming], heat->temp, heat->temp, use[AI Central], plants->greenery, [Algae], plants->greenery, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], [Towing A Comet], [Trees], plants->greenery, plants->greenery, [Farming], use[AI Central], [Insects], pass,
+gen 8: buy, buy, pass, [Black Polar Dust], plants->greenery, plants->greenery, plants->greenery, [Strip Mine], [Mohole Area], use[AI Central], [Robotic Workforce: Mohole Area], [Restricted Area], plants->greenery, [Local Heat Trapping], [Grass], plants->greenery, use[Restricted Area], use[Search For Life], [Mangrove], heat->temp, pass,
+terraformed in generation 8, VP 86

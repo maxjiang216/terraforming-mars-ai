@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], [Convoy From Europa], heat->temp, [Invention Contest], [Imported GHG], [Comet], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, heat->temp, [Sponsors], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Nuclear Zone], use[AI Central], heat->temp, [Cartel], [Local Heat Trapping], plants->greenery, [Imported Hydrogen], [Heather], [Business Contacts], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Giant Ice Asteroid], [Ice Asteroid], plants->greenery, heat->temp, heat->temp, heat->temp, [Towing A Comet], [Trees], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Kelp Farming], use[AI Central], heat->temp, [Farming], plants->greenery, plants->greenery, [Algae], pass,
+gen 7: buy, pass, [Protected Valley], [Insects], use[AI Central], plants->greenery, [Strip Mine], plants->greenery, [Miranda Resort], pass,
+gen 8: buy, buy, pass, [Bushes], [Mohole Area], plants->greenery, plants->greenery, use[AI Central], plants->greenery, [Robotic Workforce: Mohole Area], [Restricted Area], [Methane From Titan], use[Restricted Area], [Large Convoy], [Mining Area], [Open City], power-plant, use[Search For Life], power-plant, plants->greenery, heat->temp, pass,
+terraformed in generation 8, VP 96

@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Nuclear Zone], pass,
+gen 2: buy, pass, [Convoy From Europa], [Flooding], plants->greenery, pass,
+gen 3: buy, buy, pass, [Nitrite Reducing Bacteria], [Black Polar Dust], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Investment Loan], [Kelp Farming], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, buy, buy, pass, [Mohole Area], [Nitrophilic Moss], plants->greenery, [Technology Demonstration], use[Nitrite Reducing Bacteria (b)], [Robotic Workforce: Mohole Area], pass,
+gen 7: buy, buy, pass, [Algae], plants->greenery, [Nitrogen-Rich Asteroid], use[Nitrite Reducing Bacteria], [Moss], pass,
+gen 8: buy, pass, plants->greenery, heat->temp, heat->temp, [Towing A Comet], [Heather], [Insects], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, buy, pass, plants->greenery, plants->greenery, [Deimos Down], [Trees], heat->temp, use[Nitrite Reducing Bacteria (b)], plants->greenery, heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Deep Well Heating], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mangrove], [Farming], heat->temp, [Business Contacts], [Bushes], [Invention Contest], [Media Archives], use[Nitrite Reducing Bacteria (b)], asteroid, pass,
+terraformed in generation 10, VP 78

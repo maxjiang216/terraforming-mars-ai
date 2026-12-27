@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Extreme-Cold Fungus], [Giant Ice Asteroid], use[Extreme-Cold Fungus], pass,
+gen 2: buy, buy, pass, [Flooding], [Nuclear Zone], use[Extreme-Cold Fungus], plants->greenery, [Nitrophilic Moss], pass,
+gen 3: buy, buy, pass, [Black Polar Dust], use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, plants->greenery, [Ice Asteroid], use[Extreme-Cold Fungus], pass,
+gen 5: buy, pass, [Kelp Farming], [Algae], heat->temp, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 6: buy, pass, use[Extreme-Cold Fungus], plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 7: buy, buy, pass, plants->greenery, plants->greenery, [Insects], heat->temp, [Technology Demonstration], [Lava Flows], use[Extreme-Cold Fungus], pass,
+gen 8: buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Artificial Lake], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, asteroid, [Trees], plants->greenery, plants->greenery, [Bushes], plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], use[Extreme-Cold Fungus], pass,
+gen 10: buy, pass, heat->temp, plants->greenery, heat->temp, plants->greenery, asteroid, [Business Contacts], [Farming], [Inventors' Guild], use[Inventors' Guild], [Invention Contest], [Investment Loan], use[Extreme-Cold Fungus], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 78

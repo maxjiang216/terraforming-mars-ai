@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Investment Loan], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Quantum Extractor], plants->greenery, pass,
+gen 3: buy, buy, pass, [Mass Converter], [Technology Demonstration], [Optimal Aerobraking], [Imported GHG], pass,
+gen 4: buy, buy, pass, [Imported Hydrogen], [Convoy From Europa], heat->temp, heat->temp, plants->greenery, [Flooding], pass,
+gen 5: buy, pass, [Ice Asteroid], plants->greenery, heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, buy, pass, [Giant Ice Asteroid], [Algae], heat->temp, plants->greenery, heat->temp, pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, plants->greenery, pass,
+gen 8: buy, pass, [Lava Flows], [Trees], [Insects], plants->greenery, plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Invention Contest], [Black Polar Dust], heat->temp, [Mangrove], [Farming], plants->greenery, [Business Contacts], [Media Archives], plants->greenery, use[Search For Life], plants->greenery, [Large Convoy], plants->greenery, [Magnetic Field Dome], [Local Heat Trapping], heat->temp, pass,
+terraformed in generation 9, VP 86

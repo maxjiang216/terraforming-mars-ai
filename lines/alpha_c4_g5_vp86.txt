@@ -1,0 +1,7 @@
+corporation: Inventrix
+gen 1: buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Business Contacts], [Olympus Conference], [Optimal Aerobraking], [Invention Contest], [Technology Demonstration], [Asteroid], [Investment Loan], [Research], [Quantum Extractor], [Imported GHG], [Mass Converter], [Lagrange Observatory], [Import of Advanced GHG], [Convoy From Europa], heat->temp, heat->temp, [Imported Hydrogen], pass,
+gen 2: buy, buy, buy, buy, pass, [Anti-Gravity Technology], [Mineral Deposit], [Flooding], plants->greenery, [AI Central], [Nuclear Zone], use[AI Central], [Media Archives], [Cartel], heat->temp, pass,
+gen 3: buy, pass, [Giant Ice Asteroid], use[AI Central], [Ice Asteroid], plants->greenery, [Towing A Comet], [Restricted Area], plants->greenery, [Steelworks], heat->temp, use[Steelworks], heat->temp, heat->temp, pass,
+gen 4: buy, pass, [Big Asteroid], use[AI Central], [Deimos Down], [Research Outpost], [Mangrove], [Plantation], use[Steelworks], heat->temp, heat->temp, use[Restricted Area], [Ore Processor], use[Ore Processor], pass,
+gen 5: buy, buy, buy, buy, pass, use[Steelworks], [Mining Expedition], [Ironworks], use[Ironworks], [Large Convoy], [Local Heat Trapping], [Imported Nitrogen], use[AI Central], plants->greenery, [Hired Raiders], [Interstellar Colony Ship], [Development Center], use[Development Center], [Magnetic Field Dome], use[Restricted Area], [Trans-Neptune Probe], [Inventors' Guild], use[Inventors' Guild], plants->greenery, [Mars University], [Noctis City], pass,
+terraformed in generation 5, VP 86

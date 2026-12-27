@@ -1,0 +1,11 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Convoy From Europa], [Investment Loan], [Giant Ice Asteroid], [Nuclear Zone], heat->temp, plants->greenery, pass,
+gen 2: buy, buy, buy, pass, [Earth Office], [Business Network], use[Business Network], [Asteroid], [Business Contacts], [Imported GHG], [Cartel], heat->temp, pass,
+gen 3: buy, pass, [Big Asteroid], use[Business Network], [Imported Hydrogen], heat->temp, pass,
+gen 4: buy, pass, use[Business Network], [Ice Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, [Bushes], heat->temp, pass,
+gen 5: buy, pass, use[Restricted Area], [Deimos Down], use[Business Network], heat->temp, plants->greenery, [Artificial Lake], [Import of Advanced GHG], [Moss], pass,
+gen 6: buy, pass, use[Restricted Area], [Trees], [Kelp Farming], plants->greenery, [Algae], heat->temp, pass,
+gen 7: buy, pass, use[Restricted Area], use[Business Network], [Heather], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, buy, buy, pass, use[Restricted Area], use[Business Network], [Invention Contest], [Insulation], [Nitrophilic Moss], [Farming], [Sponsors], plants->greenery, [Miranda Resort], plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, use[Restricted Area], use[Business Network], [Local Heat Trapping], [Grass], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Lagrange Observatory], [Tundra Farming], [Research], [Mineral Deposit], power-plant, [Noctis City], pass,
+terraformed in generation 9, VP 89

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mars solo replays</title>
+<meta name="claude:search" content="Step-by-step replay viewer for solo Terraforming Mars games found by a computer search. Pick a corporation, with or without project cards, then step through every move on a hex map, or read the generation-by-generation overview with the cards in hand, money, resources, production and the text of each card played. A game replay or move-by-move analysis board on a dark red ground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#38130d;--deep:#260b07;--line:#7a3a2a;--ink:#fff1e8;--soft:#e5b8a4;--hot:#ffd23f;--sea:#3d9be0;--leaf:#58ad4b;--city:#c9ccd3;--own:#b06bd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Exo 2",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:32px}h2{font-size:20px}
+p{margin:0}
+.wrap{max-width:1760px;margin:auto;padding:20px 16px 40px;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}header p{color:var(--soft);font-size:14px;flex:1 1 420px}
+select,button,input{font:inherit;color:inherit}
+select,button{min-height:44px;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:0 14px;cursor:pointer}
+select{width:100%}button:hover{border-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center}
+main{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(190px,.45fr);gap:18px;align-items:start}
+.state{display:grid;gap:12px;align-content:start}
+.stores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stores div{background:var(--deep);border-radius:5px;padding:5px 8px;line-height:1.25}.stores span{display:block;font-size:13px;color:var(--soft)}
+.stores div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center;padding:8px 10px}.stores .ic{grid-row:span 2;width:32px;height:32px}
+.stores b{font-size:22px;line-height:1.15;white-space:nowrap}.stores b em{font-style:normal;font-weight:400;font-size:17px;color:var(--soft)}
+.stores small{font-size:13px;color:var(--hot);white-space:nowrap;min-height:17px}
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px;display:inline-block}
+.track div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center}.track .ic{grid-row:span 2;width:30px;height:30px}.track em{font-style:normal;font-weight:400;font-size:16px;color:var(--soft)}.track .done{color:#8fdc7f}
+.tags .ic{width:28px;height:28px;grid-row:span 2}.hand .ic,.play li .ic{width:18px;height:18px;margin-right:3px}
+.board{display:grid;gap:12px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:600 13px Barlow,system-ui,sans-serif;text-anchor:middle}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{flex:1 1 auto}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot);margin:0}
+.now{background:var(--deep);padding:14px 16px;border-radius:8px;display:grid;gap:6px;min-height:150px;align-content:start}
+.now .meta{display:flex;align-items:center;gap:5px;margin-bottom:5px}.now .meta .ic{width:24px;height:24px}.now .meta b{color:var(--ink);font-size:18px;margin-right:8px}.now .meta span{margin-left:6px}
+.now .chg{color:var(--hot);font-weight:600}.now .txt{color:var(--soft)}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.track div{border-top:2px solid var(--line);padding-top:6px}.track .big{font-size:23px;display:block}
+.track span,td,th{font-size:14px}
+.hand{display:grid;gap:8px}.hand p{color:var(--soft);font-size:14px}
+.hand ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hand li{background:#f6e3d4;color:#260b07;border-radius:5px;padding:4px 9px;font-size:15px}
+.hand li.new{outline:3px solid var(--hot)}.hand li.any{background:none;color:var(--soft);border:1px dashed var(--line)}
+.play{display:grid;gap:8px}.play[hidden]{display:none}.play ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.play li{border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:15px;line-height:1.3}
+.play li small{display:block;font-size:13px;color:var(--soft)}
+.play li.ready{border-color:var(--hot)}.play li.ready small{color:var(--hot)}.play li.used{background:var(--deep)}
+.play .res{float:right;background:var(--sea);color:#04121d;font-weight:600;border-radius:99px;padding:0 9px;margin-left:6px}
+.play .res.microbe{background:var(--leaf)}.play .res.animal{background:#f0a35e}
+.tags{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tags div{background:var(--deep);border-radius:5px;padding:6px 9px;font-size:13px;color:var(--soft);line-height:1.25;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center}.tags .zero .ic{opacity:.35}.tags b{display:block;font-size:20px;color:var(--ink)}.tags .up b{color:var(--hot)}.tags .zero b{color:var(--line)}
+.play .res.none{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.late{color:var(--hot)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:400;color:var(--soft);text-align:right}th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:4px 2px;border-top:1px solid var(--line);font-size:16px}
+td b{color:var(--hot)}
+.moves{max-height:460px;overflow-y:auto;background:var(--deep);border-radius:8px;padding:4px 12px 12px;position:relative}
+.moves h2{font-size:16px;padding:12px 0 4px;color:var(--soft)}
+.moves button{min-height:32px;padding:2px 9px;margin:0 5px 6px 0;font-size:14px;background:none}
+.moves button[aria-current=true]{background:var(--hot);border-color:var(--hot);color:#260b07}
+#gens{display:grid;gap:2px}
+#gens button{display:grid;grid-template-columns:120px 210px minmax(0,1fr);gap:18px;align-items:center;text-align:left;padding:12px 14px;border:0;border-radius:0;height:auto}
+#gens button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--hot)}
+#gens .big{font-size:20px;display:block}#gens small{font-size:14px;color:var(--soft);display:block}
+#gens .bars{display:grid;gap:5px}#gens .bars i{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;gap:8px;align-items:center;font-style:normal;font-size:13px}
+#gens .bars u{display:block;height:9px;background:#5a2418;position:relative;text-decoration:none}
+#gens .bars u::before,#gens .bars u::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--now)}
+#gens .bars u::before{background:var(--hot)}#gens .bars u::after{width:var(--was);background:var(--c)}
+#gens .cards{font-size:15px;line-height:1.45}
+/* One screen: the three columns share the height left under the header. */
+@media(min-width:900px){
+.wrap{gap:12px;padding-top:12px}main{height:calc(100vh - 128px);min-height:560px;align-items:stretch}
+.board{align-content:start}.board,.state,.moves{min-height:0}.board svg{max-height:calc(100vh - 330px)}
+.state{overflow-y:auto}.moves{height:100%;max-height:none}
+.now{min-height:128px;padding:10px 14px}.now .txt{font-size:14px;line-height:1.35}
+}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr)}.stores{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){#gens button{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.track span{font-size:13px}.track .big{font-size:18px}}
+</style></head><body><div class="wrap">
+<header><h1>Solo games, move by move</h1>
+<p>Without cards, no corporation finishes by generation 14, the solo deadline. The best cardless games found take 15 to 19 generations, so they count as losses. With cards and ideal draws, the best takes 6.</p></header>
+<div class="pick"><select id="game" aria-label="Game"></select><p id="verdict"></p></div>
+<main>
+<section class="board">
+<svg id="map" viewBox="0 0 560 500" role="img" aria-label="Map of Mars with placed tiles"></svg>
+<input type="range" id="slider" min="0" value="0" aria-label="Step">
+<div class="nav"><button id="pg">Previous generation</button><button id="ps">Back</button><button id="ns">Next</button><button id="ng">Next generation</button></div>
+<p style="color:var(--soft);font-size:14px">Left and right arrow keys also step. Map letters are printed bonuses: S steel, T titanium, P plant, C card. Blue outline is an ocean area, V a volcano, N Noctis City. Neutral setup tiles are striped.</p>
+</section>
+<section class="state">
+<div class="now" aria-live="polite"><h2 id="move"></h2><p class="chg" id="chg"></p><p class="txt" id="txt"></p></div>
+<div class="track" id="track"></div>
+<div class="stores" id="res" role="group" aria-label="Resources: in stock and production"></div>
+<div class="play" id="playbox"><h2>Tags</h2><div class="tags" id="tags"></div><h2>Cards with actions or resources</h2><ul id="play"></ul></div>
+<div class="hand"><h2 id="handn"></h2><ul id="hand"></ul><p id="handnote"></p></div>
+</section>
+<div class="moves" id="moves" tabindex="0" aria-label="All moves"></div>
+</main>
+<section style="display:grid;gap:10px"><h2>Generation by generation</h2><p style="color:var(--soft)">Yellow is what that generation added. Select a row to see its end on the map.</p><div id="gens"></div></section></div>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i), {lines,cards,map,coord}=DATA;
+const RES=['M€','Steel','Titanium','Plants','Energy','Heat'];
+const STD={
+'power-plant':['Standard project: power plant','Pay 11 M€ (ThorGate 8) for +1 energy production.'],
+asteroid:['Standard project: asteroid','Pay 14 M€ to raise temperature 1 step.'],
+aquifer:['Standard project: aquifer','Pay 18 M€ to place an ocean.'],
+greenery:['Standard project: greenery','Pay 23 M€ to place a greenery and raise oxygen 1 step.'],
+city:['Standard project: city','Pay 25 M€ to place a city, +1 M€ production.'],
+'plants->greenery':['Convert plants to greenery','Spend 8 plants (Ecoline 7) to place a greenery and raise oxygen 1 step.'],
+'heat->temp':['Convert heat to temperature','Spend 8 heat to raise temperature 1 step.'],
+'unmi-tr':['Corporation action: raise TR','Pay 3 M€ for +1 TR, if TR already rose this generation.'],
+'sell-card':['Sell a card','Discard a card drawn from a map bonus for 1 M€.'],
+start:['Start of the game','Corporation resources and the two neutral cities with their greeneries.'],
+buy:['Buy a card','Pay 3 M€ to keep one of the offered cards.']};
+const short={'power-plant':'Power plant',asteroid:'Asteroid (project)',aquifer:'Aquifer',greenery:'Greenery (project)',city:'City (project)','plants->greenery':'Plants to greenery','heat->temp':'Heat to temperature','unmi-tr':'Raise TR','sell-card':'Sell card',start:'Start',buy:'Buy card'};
+const COLOR={ocean:'var(--sea)',greenery:'var(--leaf)',city:'var(--city)',special:'var(--own)',neutral_city:'url(#nc)',neutral_greenery:'url(#ng2)'};
+const NAME={ocean:'ocean',greenery:'greenery',city:'city',special:'special tile'};
+let L,at=0;
+
+// A pass is the end of research if the generation did not advance.
+const isProduction=i=>L.steps[i][0]==='pass'&&L.steps[i][1]>L.steps[i-1][1];
+const genOf=i=>isProduction(i)?L.steps[i][1]-1:L.steps[i][1];
+function info(i){
+  const m=L.steps[i][0];
+  if(m==='pass')return isProduction(i)?['End of generation '+genOf(i),'Production: leftover energy becomes heat, then gain TR + M€ production and all other production.','End generation']:['Done buying cards','','Done buying'];
+  if(STD[m])return[...STD[m],short[m]];
+  const use=m.startsWith('use['),n=m.slice(use?4:1,-1).replace(/ \(b\)$/,'').split(': ')[0],c=cards[n];
+  return[(use?'Use ':'Play ')+n,c.text,(use?'Use ':'')+n,c];
+}
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cardOf=m=>m[0]==='['?m.slice(1,-1).replace(/ \(b\)$/,'').split(': ')[0]:null;
+// The search leaves drawn cards unnamed until played. Here each play uses the
+// card held longest, the same deck order as in the certificates.
+function hands(steps){
+  const hand=[],out=[];
+  steps.forEach((s,i)=>{
+    const name=cardOf(s[0]);
+    if(name)hand.shift().name=name;
+    else if(s[0]==='sell-card')hand.pop();
+    while(hand.length<s[8])hand.push({name:null,from:i});
+    if(hand.length!==s[8])throw Error('hand mismatch at step '+i);
+    out.push([...hand]);
+  });
+  return out;
+}
+// Icons, drawn on a 24 x 24 grid: [disc colour, shape].
+const ICON={
+'M€':['#f2c230','<text x="12" y="16.500" style="font:700 11px Barlow,sans-serif;fill:#4a3200">M€</text>'],
+Steel:['#8a5a34','<path d="M5 15l3-5h8l3 5z" fill="#f0d3b4"/><path d="M8 10l2-3h4l2 3z" fill="#cfa67c"/>'],
+Titanium:['#3a3d45','<path d="M12 4l2.300 5 5.500.600-4.100 3.700 1.200 5.400L12 16l-4.900 2.700 1.200-5.400L4.200 9.600 9.700 9z" fill="#f4c542"/>'],
+Plant:['#2f8a3a','<path d="M5 19C4 10 9 5 19 5c0 10-5 14-12 12.500M5 19c2-5 5-8 9-9.500" fill="#d9f7c4" stroke="#1d5a26" stroke-width="1.300"/>'],
+Energy:['#7b3fb5','<path d="M13.500 3L6 13.500h5L10 21l8-11h-5.200z" fill="#ffe45c"/>'],
+Heat:['#d8421f','<path d="M12 3c1 4 5.500 5.500 5.500 11A5.500 5.500 0 0 1 12 20a5.500 5.500 0 0 1-5.500-6c0-2.500 1.500-3.500 2-5.500 1.500 1 2 2 2 3.500C12 10 12.500 6.500 12 3z" fill="#ffd08a"/>'],
+Science:['#f4f4f4','<g fill="none" stroke="#2a4b8d" stroke-width="1.400"><ellipse cx="12" cy="12" rx="8" ry="3.200"/><ellipse cx="12" cy="12" rx="8" ry="3.200" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8" ry="3.200" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.700" fill="#2a4b8d"/>'],
+Building:['#8a5a34','<path d="M4 12l8-7 8 7h-2.500v6.500h-11V12z" fill="#fbe6cf"/><path d="M10.500 14h3v4.500h-3z" fill="#8a5a34"/>'],
+Space:['#1b1b22','<path d="M12 3.500c3 2 4 5.500 4 9l2.500 3v2.500l-4-1.500h-5l-4 1.500v-2.500l2.500-3c0-3.500 1-7 4-9z" fill="#f4c542"/><circle cx="12" cy="10" r="1.700" fill="#1b1b22"/>'],
+Microbe:['#8cc63f','<g stroke="#24420c" stroke-width="1.300" fill="#e9ffd0"><ellipse cx="12" cy="12" rx="5.500" ry="4"/><path d="M7 9L4.500 6.500M12 8V4.500M17 9l2.500-2.500M7 15l-2.500 2.500M12 16v3.500M17 15l2.500 2.500"/></g>'],
+Animal:['#4f8a2e','<g fill="#eaffd8"><ellipse cx="12" cy="15" rx="4.200" ry="3.500"/><circle cx="6.500" cy="11" r="1.900"/><circle cx="10" cy="7.500" r="1.900"/><circle cx="14" cy="7.500" r="1.900"/><circle cx="17.500" cy="11" r="1.900"/></g>'],
+City:['#aeb4bf','<path d="M4.500 19v-8H9V5h5v5h5.500v9z" fill="#2c3340"/><path d="M10.500 7h2v2h-2zM10.500 11h2v2h-2zM6 13h1.500v2H6zM16 12.500h2v2h-2z" fill="#ffe08a"/>'],
+Earth:['#2467b3','<path d="M6 7c3-3 6-2.500 6-.500S9.500 9 10 11s-2 2.500-3.500 1S4 9 6 7zM14 11c3-1 5.500 0 5 2.500S16 19 14.500 18 12 12 14 11z" fill="#7fd07a"/>'],
+Jovian:['#e0a15c','<path d="M3.500 9h17M2.500 13h19M4.500 17h15" stroke="#8d4f1d" stroke-width="2"/><ellipse cx="15.500" cy="14.500" rx="2.400" ry="1.500" fill="#c0392b"/>'],
+Event:['#d9b13b','<path d="M7 5l9 7-9 7z" fill="#3a2a05"/>'],
+Temperature:['#b3261e','<path d="M10 5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0z" fill="#fff"/><circle cx="12" cy="16" r="2.300" fill="#e2622f"/><path d="M11.200 8h1.600v7h-1.600z" fill="#e2622f"/>'],
+Oxygen:['#dfeefa','<text x="12" y="16" style="font:700 10.500px Barlow,sans-serif;fill:#1c4a75">O₂</text>'],
+Oceans:['#2f86cc','<path d="M12 4c3.500 4.500 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0C6.500 11 8.500 8.500 12 4z" fill="#dff2ff"/>'],
+TR:['#c85a2e','<text x="12" y="16.500" style="font:700 11px Barlow,sans-serif;fill:#fff">TR</text>'],
+Generation:['#5b6b7a','<path d="M12 6v6l4 2.500" fill="none" stroke="#fff" stroke-width="2.200"/>']};
+ICON.Plants=ICON.Plant;ICON.Power=ICON.Energy;
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="${n}"><circle cx="12" cy="12" r="11.500" fill="${ICON[n][0]}"/>${ICON[n][1]}</svg>`;
+const tagIcons=c=>c.tags.split(/[ ,]+/).filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1).toLowerCase()).filter(t=>ICON[t]).map(icon).join('')+(c.type==='event'?icon('Event'):'');
+const TAGS=['Science','Building','Space','Plant','Microbe','Animal','City','Earth','Jovian','Power'];
+// Tags and card resources are stored only where they change: find the latest.
+const latest=(i,k)=>{while(i>0&&!L.steps[i][k])i--;return L.steps[i][k]||(k===10?[]:{})};
+function drawPlay(){
+  $('playbox').hidden=L.cardless;if(L.cardless)return;
+  const tags=latest(at,10),old=latest(Math.max(at-1,0),10),has=latest(at,11),had=latest(Math.max(at-1,0),11);
+  $('tags').innerHTML=TAGS.map((t,k)=>`<div class="${tags[k]>(old[k]||0)?'up':tags[k]?'':'zero'}">${icon(t)}<b>${tags[k]||0}</b><span>${t}</span></div>`).join('');
+  const used=new Set(),down=new Set();
+  for(let i=1;i<=at;i++){
+    const m=L.steps[i][0],n=cardOf(m);
+    if(n)down.add(n);
+    if(m.startsWith('use[')&&L.steps[i][1]===L.steps[at][1])used.add(useOf(m));
+  }
+  $('play').innerHTML=L.kept.filter(([n])=>down.has(n)).map(([n,holds])=>{
+    const c=cards[n],r=has[n]||0,d=r-(had[n]||0),kind=/ANIMAL/i.test(c.tags)?'animal':/MICROBE/i.test(c.tags)?'microbe':'science';
+    const state=!c.action?'':used.has(n)?'used':n==='Search For Life'&&r?'used':'ready';
+    const note=!c.action?'Effect':used.has(n)?'Action used this generation':state==='used'?'Done, one find is enough':'Action ready';
+    return`<li class="${state}" title="${esc(c.text)}">${holds?`<span class="res ${kind}${r?'':' none'}">${r} ${kind}${d>0?' (+'+d+')':''}</span>`:''}${tagIcons(c)}${esc(n)}<small>${note}</small></li>`}).join('')||'<li>None played yet</li>';
+}
+// Every card of the game that has an action or ever holds resources, in the order
+// played. Shown from the moment it is played, and then it stays.
+const useOf=m=>m.slice(4,-1).replace(/ \(b\)$/,'');
+function keep(steps){
+  const holds=new Set(steps.flatMap(s=>Object.keys(s[11]||{}))),out=[];
+  steps.forEach(s=>{const n=cardOf(s[0]);if(n&&cards[n].type==='active'&&(cards[n].action||holds.has(n)))out.push([n,holds.has(n)])});
+  return out;
+}
+const sign=n=>n>0?'+'+n:''+n, celsius=s=>-30+2*s[4];
+function changes(i){
+  if(!i)return'';
+  const a=L.steps[i-1],b=L.steps[i],out=[];
+  RES.forEach((r,k)=>{const d=b[2][k]-a[2][k];if(d)out.push(sign(d)+' '+(k?r.toLowerCase():r))});
+  RES.forEach((r,k)=>{const d=b[3][k]-a[3][k];if(d)out.push(sign(d)+' '+(k?r.toLowerCase():r)+' production')});
+  if(b[4]-a[4])out.push(sign(2*(b[4]-a[4]))+' °C');
+  if(b[5]-a[5])out.push(sign(b[5]-a[5])+'% oxygen');
+  if(b[7]-a[7])out.push(sign(b[7]-a[7])+' TR');
+  if(b[8]-a[8])out.push(sign(b[8]-a[8])+' cards in hand');
+  b[9].forEach(([k,s])=>{const p=[...map[s]].filter(c=>'stpc'.includes(c)).join('').toUpperCase();out.push('placed '+NAME[k]+(p?' on '+p:''))});
+  return out.join(', ')||'No change';
+}
+const R=32,hex=(x,y,r)=>[0,1,2,3,4,5].map(k=>{const t=Math.PI/3*k+Math.PI/6;return(x+r*Math.cos(t)).toFixed(1)+','+(y+r*Math.sin(t)).toFixed(1)}).join(' ');
+const pos=coord.map(([q,r])=>[280+R*Math.sqrt(3)*(q+r/2),250+R*1.5*r]);
+function draw(){
+  const s=L.steps[at],tiles={};
+  L.steps.slice(0,at+1).forEach(t=>t[9].forEach(([k,i])=>tiles[i]=k));
+  const fresh=new Set(at?s[9].map(t=>t[1]):[]);
+  const pat=(id,c)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#4a3a36"/><rect width="4" height="8" fill="${c}"/></pattern>`;
+  $('map').innerHTML='<defs>'+pat('nc','#9a9da5')+pat('ng2','#47803f')+'</defs>'+pos.map(([x,y],i)=>{
+    const c=map[i],k=tiles[i],sea=c.includes('w');
+    const mark=k?({ocean:'',greenery:'',city:'City',special:'Card',neutral_city:'City',neutral_greenery:''})[k]:(c.includes('v')?'V ':'')+(c.includes('n')?'N ':'')+[...c].filter(z=>'stpc'.includes(z)).join('').toUpperCase();
+    const dark=k==='city'||k==='neutral_city';
+    return`<polygon points="${hex(x,y,30)}" fill="${k?COLOR[k]:sea?'#1d3650':'#6a2a1c'}" stroke="${fresh.has(i)?'var(--hot)':sea?'var(--sea)':'#8f4936'}" stroke-width="${fresh.has(i)?5:1.5}"/><text x="${x}" y="${y+5}"${dark?' style="fill:#1a0b08"':''}>${mark}</text>`}).join('');
+  const [title,text,,card]=info(at);
+  $('move').textContent=title;$('txt').innerHTML=(card?`<span class="meta" title="Printed cost, tags, card type">${icon('M€')}<b>${card.cost}</b>${tagIcons(card)}<span>${card.type}</span></span>`:'')+esc(text);$('chg').textContent=changes(at);
+  const held=L.hands[at];
+  $('handn').textContent=held.length?`Hand after this step: ${held.length} card${held.length>1?'s':''}`:'Hand after this step: empty';
+  $('hand').innerHTML=held.map(c=>`<li class="${c.name?'':'any'}${at&&c.from===at?' new':''}">${c.name?tagIcons(cards[c.name])+esc(c.name)+' <b>'+cards[c.name].cost+'</b>':'Any card (never played)'}</li>`).join('');
+  $('handnote').textContent=held.length?'Number is the printed cost. Yellow outline: just bought or drawn.':'';
+  const g=genOf(at);
+  $('track').innerHTML=[['Generation',g,'',0,g>14],['Temperature',celsius(s),'/ 8 °C',s[4]>=19],['Oxygen',s[5],'/ 14%',s[5]>=14],['Oceans',s[6],'/ 9',s[6]>=9],['TR',s[7],'']].map(([n,v,goal,done,late])=>`<div>${icon(n)}<span>${n==='TR'?'Terraform rating':n}</span><span class="big${late?' late':done?' done':''}">${v} <em>${goal}</em></span></div>`).join('');
+  const p=L.steps[Math.max(at-1,0)];
+  $('res').innerHTML=RES.map((r,k)=>{
+    const d=s[2][k]-p[2][k],e=s[3][k]-p[3][k],made=(s[3][k]<0?'':'+')+s[3][k];
+    return`<div title="${r}: ${s[2][k]} in stock, ${made} production">${icon(r)}<b>${s[2][k]} <em>/ ${made}</em></b><small>${d||e?(d?sign(d):'0')+(e?' / '+sign(e):''):''}</small></div>`}).join('');
+  drawPlay();
+  $('slider').value=at;
+  $('ps').disabled=$('pg').disabled=!at;$('ns').disabled=$('ng').disabled=at===L.steps.length-1;
+  document.querySelectorAll('.moves button').forEach(b=>b.setAttribute('aria-current',+b.dataset.from<=at&&at<=+b.dataset.i));
+  document.querySelectorAll('#gens button').forEach(b=>b.setAttribute('aria-current',+b.dataset.g===g));
+  const cur=document.querySelector('.moves [aria-current=true]'),box=$('moves');
+  if(cur)box.scrollTop=cur.offsetTop-box.clientHeight/2;
+}
+// Consecutive buys share one entry: [first step, last step].
+const group=is=>is.reduce((out,i)=>{const l=out[out.length-1];if(l&&L.steps[i][0]==='buy'&&L.steps[l[1]][0]==='buy')l[1]=i;else out.push([i,i]);return out},[]);
+const go=i=>{at=Math.max(0,Math.min(L.steps.length-1,i));draw()};
+function load(k){
+  L=lines[k];L.hands??=hands(L.steps);L.kept??=keep(L.steps);
+  $('verdict').textContent=(L.gen>14?`Finishes in generation ${L.gen}: too late, a loss in a real solo game. `:`Finishes in generation ${L.gen}: a win${L.cardless?'':` with ${L.vp} VP`}. `)+
+    (L.audit==='ok'?'Passed the second, independent rules check.':L.audit==='failed'?'FAILED the independent rules check: '+L.note:'Not independently checked: it uses cards the checker does not know yet.');
+  $('slider').max=L.steps.length-1;
+  const by={};L.steps.forEach((s,i)=>(by[genOf(i)]??=[]).push(i));
+  $('moves').innerHTML=Object.entries(by).map(([g,is])=>`<h2>Generation ${g}${g>14?' (past the deadline)':''}</h2>`+group(is).map(([a,b])=>`<button data-from="${a}" data-i="${b}">${a<b?'Buy '+(b-a+1)+' cards':info(b)[2]}</button>`).join('')).join('');
+  let was=L.steps[0];
+  $('gens').innerHTML=Object.entries(by).map(([g,is])=>{
+    const end=is[is.length-1],s=L.steps[end],b=was;was=s;
+    const bar=(n,k,max,c,t)=>`<i>${n}<u style="--was:${100*b[k]/max}%;--now:${100*s[k]/max}%;--c:${c}"></u>${t}</i>`;
+    const names=is.map(i=>cardOf(L.steps[i][0])).filter(Boolean).map(esc);
+    return`<button data-g="${g}" data-i="${end}"><span><span class="big">Generation ${g}</span><small>TR ${s[7]}, ${names.length} card${names.length===1?'':'s'}</small></span><span class="bars">${bar('Heat',4,19,'#e2622f',celsius(s)+' °C')}${bar('Oxygen',5,14,'var(--leaf)',s[5]+'%')}${bar('Oceans',6,9,'var(--sea)',s[6]+'/9')}</span><span class="cards">${names.join(', ')||'No cards played'}</span></button>`}).join('');
+  go(0);
+}
+const opts=c=>lines.map((l,i)=>l.cardless===c?`<option value="${i}">${l.corp}, generation ${l.gen}${!c?', '+l.vp+' VP':''}${!c&&l.audit==='ok'?', checked':''}</option>`:'').join('');
+$('game').innerHTML=`<optgroup label="With cards, ideal draws">${opts(false)}</optgroup><optgroup label="Without cards">${opts(true)}</optgroup>`;
+$('game').onchange=e=>load(+e.target.value);
+$('slider').oninput=e=>go(+e.target.value);
+$('ps').onclick=()=>go(at-1);$('ns').onclick=()=>go(at+1);
+$('pg').onclick=()=>{let i=at-1;while(i>0&&!isProduction(i))i--;go(i)};
+$('ng').onclick=()=>{let i=at+1;while(i<L.steps.length-1&&!isProduction(i))i++;go(i)};
+$('gens').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('moves').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+$('game').value=0;load(0); // data.js puts the best game first
+}</script></body></html>

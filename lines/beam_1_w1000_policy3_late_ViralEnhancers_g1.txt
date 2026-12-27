@@ -1,0 +1,12 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, pass, [Viral Enhancers], [Nuclear Zone], [Flooding], plants->greenery, pass,
+gen 2: buy, pass, [Lava Flows], pass,
+gen 3: buy, buy, pass, [Mining Area], plants->greenery, pass,
+gen 4: pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, pass, plants->greenery, [Convoy From Europa], [Imported Hydrogen], plants->greenery, pass,
+gen 6: buy, buy, buy, buy, pass, [Algae], [Local Heat Trapping], plants->greenery, [Nitrophilic Moss], [Insects], pass,
+gen 7: buy, buy, pass, [Ice Asteroid], plants->greenery, [Kelp Farming], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Black Polar Dust], [Biomass Combustors], pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, plants->greenery, [Deep Well Heating], asteroid, heat->temp, pass,
+gen 10: buy, pass, asteroid, plants->greenery, asteroid, asteroid, [Technology Demonstration], heat->temp, [Earth Office], [Business Contacts], [Investment Loan], [Research], sell-card, [Media Archives], plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 74

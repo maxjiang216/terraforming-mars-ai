@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Lava Flows], [Mining Area], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, buy, pass, [Nuclear Zone], use[Nitrite Reducing Bacteria (b)], pass,
+gen 3: pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria (b)], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Flooding], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, buy, buy, buy, pass, [Algae], [Convoy From Europa], [Investment Loan], plants->greenery, [Moss], use[Nitrite Reducing Bacteria], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Kelp Farming], plants->greenery, plants->greenery, [Technology Demonstration], [Grass], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: pass, plants->greenery, plants->greenery, [Towing A Comet], plants->greenery, aquifer, [Insects], use[Nitrite Reducing Bacteria (b)], [Business Contacts], pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, asteroid, [Trees], use[Nitrite Reducing Bacteria], [Deep Well Heating], pass,
+gen 10: pass, plants->greenery, plants->greenery, asteroid, asteroid, asteroid, plants->greenery, asteroid, asteroid, pass,
+terraformed in generation 10, VP 76

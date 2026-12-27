@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Olympus Conference], [Technology Demonstration], [Nuclear Zone], [Mohole Area], [Invention Contest], [Robotic Workforce: Mohole Area], [Mining Area], pass,
+gen 2: buy, pass, [Convoy From Europa], [Flooding], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Earth Office], [Lava Flows], [Investment Loan], heat->temp, [Business Contacts], [Sponsors], [Cartel], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, [Bushes], heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Algae], plants->greenery, heat->temp, asteroid, pass,
+gen 7: buy, buy, pass, [Trees], [Towing A Comet], plants->greenery, aquifer, plants->greenery, [Insects], heat->temp, pass,
+gen 8: pass, [Research], [Quantum Extractor], [Mass Converter], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Import of Advanced GHG], pass,
+gen 9: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Strip Mine], [Restricted Area], use[Restricted Area], [Lagrange Observatory], [Local Heat Trapping], plants->greenery, [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 82

@@ -1,0 +1,13 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Quantum Extractor], [Investment Loan], [Mass Converter], pass,
+gen 3: buy, buy, buy, pass, [Optimal Aerobraking], [Asteroid], [Technology Demonstration], [Import of Advanced GHG], heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], heat->temp, [Convoy From Europa], heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Flooding], pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, heat->temp, plants->greenery, [Algae], pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Bushes], plants->greenery, [Trees], heat->temp, heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Farming], plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], plants->greenery, [Insects], pass,
+gen 10: buy, buy, buy, buy, pass, [Beam From A Thorium Asteroid], [Methane From Titan], [Soletta], [Satellites], pass,
+gen 11: buy, buy, buy, buy, pass, [Invention Contest], [Black Polar Dust], [Greenhouses], [Cloud Seeding], plants->greenery, [Business Contacts], [Media Archives], use[Search For Life], power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Noctis City], pass,
+terraformed in generation 11, VP 92

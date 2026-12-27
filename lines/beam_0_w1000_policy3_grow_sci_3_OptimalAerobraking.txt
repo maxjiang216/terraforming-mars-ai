@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], use[Search For Life], [Convoy From Europa], heat->temp, [Invention Contest], [Imported Hydrogen], [Business Contacts], [Nuclear Zone], plants->greenery, [Imported GHG], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [AI Central], heat->temp, use[AI Central], heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Asteroid], [Comet], [Flooding], use[AI Central], [Heather], [Bribed Committee], [Miranda Resort], heat->temp, heat->temp, pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Ice Asteroid], [Kelp Farming], plants->greenery, [Algae], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], [Trees], use[AI Central], [Bushes], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mangrove], [Insects], pass,
+gen 7: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, [Protected Valley], plants->greenery, [Media Archives], greenery, use[AI Central], [Strip Mine], [Restricted Area], use[Restricted Area], [Inventors' Guild], [Local Heat Trapping], plants->greenery, use[Inventors' Guild], [Noctis Farming], heat->temp, pass,
+terraformed in generation 7, VP 90

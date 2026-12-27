@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Mars University], [Investment Loan], [Lava Flows], pass,
+gen 3: buy, buy, pass, [Convoy From Europa], [Mining Area], [Imported Hydrogen], [Invention Contest], [Algae], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Media Archives], [Kelp Farming], pass,
+gen 5: buy, buy, buy, pass, [Mohole Area], plants->greenery, [Comet], [Moss], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], [Grass], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 7: buy, buy, buy, pass, plants->greenery, plants->greenery, [Big Asteroid], [Deimos Down], heat->temp, [Bushes], pass,
+gen 8: buy, buy, buy, pass, [Trees], [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mangrove], [Research], [Mass Converter], pass,
+gen 9: buy, buy, pass, [Quantum Extractor], [Lunar Beam], [Miranda Resort], plants->greenery, plants->greenery, [Farming], heat->temp, [Inventors' Guild], use[Inventors' Guild], [Restricted Area], use[Restricted Area], plants->greenery, [Imported GHG], [Magnetic Field Dome], asteroid, pass,
+terraformed in generation 9, VP 83

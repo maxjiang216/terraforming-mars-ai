@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Lava Flows], [Mining Area], pass,
+gen 2: buy, buy, pass, [Restricted Area], use[Restricted Area], pass,
+gen 3: buy, pass, [Optimal Aerobraking], [Ice Asteroid], plants->greenery, [Technology Demonstration], [Flooding], [Investment Loan], use[Restricted Area], [Nitrophilic Moss], heat->temp, pass,
+gen 4: buy, pass, [Towing A Comet], plants->greenery, use[Restricted Area], pass,
+gen 5: pass, [Giant Ice Asteroid], heat->temp, use[Restricted Area], plants->greenery, [Moss], pass,
+gen 6: buy, pass, [Convoy From Europa], [Kelp Farming], use[Restricted Area], [Algae], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], use[Restricted Area], plants->greenery, plants->greenery, [Black Polar Dust], heat->temp, pass,
+gen 8: buy, pass, [Bushes], [Insects], plants->greenery, plants->greenery, [Deimos Down], use[Restricted Area], [Deep Well Heating], heat->temp, pass,
+gen 9: buy, buy, pass, [Trees], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], heat->temp, [Mangrove], [Biomass Combustors], [Strip Mine], pass,
+gen 10: buy, buy, buy, buy, pass, [Farming], [Grass], [Tundra Farming], use[Restricted Area], [Import of Advanced GHG], [Invention Contest], heat->temp, plants->greenery, plants->greenery, [Business Contacts], [Imported GHG], plants->greenery, [Noctis Farming], heat->temp, pass,
+terraformed in generation 10, VP 80

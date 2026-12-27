@@ -1,0 +1,11 @@
+corporation: Helion
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Acquired Company], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Sponsors], [Investment Loan], [Business Contacts], [Optimal Aerobraking], [Technology Demonstration], [Flooding], [Imported GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Big Asteroid], [Convoy From Europa], [Black Polar Dust], plants->greenery, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Nitrophilic Moss], heat->temp, pass,
+gen 5: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Kelp Farming], [Algae], [Restricted Area], plants->greenery, heat->temp, plants->greenery, use[Restricted Area], [Trees], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Bushes], plants->greenery, greenery, use[Restricted Area], [Insects], pass,
+gen 8: buy, buy, buy, pass, [Lava Flows], plants->greenery, plants->greenery, [Aerobraked Ammonia Asteroid], [Farming], use[Restricted Area], plants->greenery, [Mining Area], plants->greenery, pass,
+gen 9: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mohole Area], [Robotic Workforce: Mohole Area], [Mangrove], use[Restricted Area], [Large Convoy], [Business Network], [Miranda Resort], use[Business Network], plants->greenery, [Research], [Hired Raiders], [Media Archives], asteroid, pass,
+terraformed in generation 9, VP 85

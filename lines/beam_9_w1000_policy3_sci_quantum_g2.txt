@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Earth Office], [Nuclear Zone], unmi-tr, pass,
+gen 2: buy, pass, [Quantum Extractor], pass,
+gen 3: buy, buy, pass, [Mass Converter], [Technology Demonstration], [Investment Loan], [Cartel], pass,
+gen 4: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Import of Advanced GHG], [Imported GHG], [Imported Hydrogen], heat->temp, heat->temp, plants->greenery, unmi-tr, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Big Asteroid], heat->temp, heat->temp, [Towing A Comet], heat->temp, plants->greenery, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 8: buy, buy, pass, [Algae], [Trees], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, unmi-tr, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Tundra Farming], [Farming], plants->greenery, [Insects], plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Bushes], [Carbonate Processing], [Mohole Area], [Large Convoy], [Local Heat Trapping], [Business Contacts], [Media Archives], unmi-tr, [Invention Contest], use[Search For Life], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Space Station], pass,
+terraformed in generation 10, VP 91

@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: buy, pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Import of Advanced GHG], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], heat->temp, [Investment Loan], [Asteroid], [Convoy From Europa], [Imported GHG], heat->temp, [Nuclear Zone], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Archives], heat->temp, heat->temp, [Sponsors], [Cartel], pass,
+gen 4: buy, pass, [Ice Asteroid], [Algae], heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], heat->temp, [Heather], heat->temp, plants->greenery, pass,
+gen 6: buy, pass, [Artificial Lake], heat->temp, heat->temp, aquifer, [Kelp Farming], plants->greenery, [Business Contacts], pass,
+gen 7: buy, pass, [Farming], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Bushes], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Trees], pass,
+gen 9: buy, buy, buy, buy, pass, [Robotic Workforce: Mohole Area], plants->greenery, [Open City], plants->greenery, plants->greenery, [Carbonate Processing], [Miranda Resort], greenery, plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 9, VP 85

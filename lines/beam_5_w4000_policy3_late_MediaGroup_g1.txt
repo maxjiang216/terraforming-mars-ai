@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Investment Loan], [Nuclear Zone], [Technology Demonstration], [Sponsors], [Business Contacts], [Mining Rights], [Cartel], pass,
+gen 2: buy, buy, pass, [Comet], [Flooding], pass,
+gen 3: buy, buy, buy, buy, pass, [Lava Flows], [Mineral Deposit], plants->greenery, [Mohole Area], [Imported Hydrogen], plants->greenery, pass,
+gen 4: buy, buy, buy, buy, pass, [Big Asteroid], [Imported GHG], heat->temp, [Convoy From Europa], [Heather], pass,
+gen 5: buy, pass, [Deimos Down], heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, [Kelp Farming], [Bushes], plants->greenery, pass,
+gen 7: buy, buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, [Mining Area], [Protected Valley], pass,
+gen 8: buy, buy, buy, pass, [Nitrophilic Moss], [Algae], [Insects], plants->greenery, greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Soletta], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Olympus Conference], [Invention Contest], [Local Heat Trapping], [Research], [Media Archives], [Noctis Farming], plants->greenery, [Restricted Area], use[Restricted Area], [Lagrange Observatory], [Hired Raiders], [Mars University], heat->temp, pass,
+terraformed in generation 9, VP 82

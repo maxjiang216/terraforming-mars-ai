@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Earth Office], [Media Group], [Business Contacts], [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Investment Loan], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Sponsors], [Invention Contest], [Convoy From Europa], [Protected Valley], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Flooding], plants->greenery, [Import of Advanced GHG], [Comet], heat->temp, pass,
+gen 4: buy, buy, pass, [Large Convoy], plants->greenery, [Lava Flows], [Imported GHG], [Imported Hydrogen], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Big Asteroid], [Towing A Comet], heat->temp, heat->temp, [Restricted Area], use[Restricted Area], [Bushes], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], [Kelp Farming], heat->temp, use[Restricted Area], plants->greenery, [Nitrophilic Moss], pass,
+gen 7: buy, buy, pass, [Trees], [Mangrove], use[Restricted Area], [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Farming], [Media Archives], [Miranda Resort], greenery, plants->greenery, plants->greenery, plants->greenery, greenery, use[Restricted Area], [Research], [Biomass Combustors], [Industrial Center], use[Industrial Center], [Noctis City], plants->greenery, power-plant, heat->temp, pass,
+terraformed in generation 8, VP 88

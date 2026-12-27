@@ -5,5 +5,9 @@ __pycache__/
 # Training data and nets, except the net the search uses
 data/*
 !data/w40.bin
+# Snapshots of the alpha run; the live files are in data/alpha
+!data/alpha_net.bin
+!data/alpha_pool.txt
+!data/alpha_seed.txt
 # Rulebook (copyrighted, large)
 TMRULESFINAL.pdf

@@ -1,0 +1,17 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nuclear Zone], pass,
+gen 2: buy, pass, [Lava Flows], plants->greenery, pass,
+gen 3: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], pass,
+gen 4: pass, asteroid, asteroid, pass,
+gen 5: buy, pass, [Black Polar Dust], plants->greenery, pass,
+gen 6: pass, plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], pass,
+gen 8: buy, buy, pass, [Flooding], [Convoy From Europa], [Deimos Down], plants->greenery, heat->temp, heat->temp, pass,
+gen 9: buy, buy, pass, [Kelp Farming], [Artificial Lake], plants->greenery, [Towing A Comet], [Local Heat Trapping], plants->greenery, asteroid, pass,
+gen 10: buy, pass, [Algae], plants->greenery, pass,
+gen 11: buy, pass, plants->greenery, plants->greenery, heat->temp, heat->temp, asteroid, [Mangrove], pass,
+gen 12: buy, buy, pass, [Nitrophilic Moss], [Insects], pass,
+gen 13: buy, pass, [Bushes], pass,
+gen 14: buy, pass, [Farming], pass,
+gen 15: buy, pass, [Mine], power-plant, power-plant, plants->greenery, plants->greenery, plants->greenery, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, plants->greenery, power-plant, plants->greenery, plants->greenery, plants->greenery, power-plant, plants->greenery, power-plant, power-plant, power-plant, pass,
+terraformed in generation 15, VP 81

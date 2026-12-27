@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mohole Area], [Business Contacts], [Mining Area], [Technology Demonstration], [Deep Well Heating], [Carbonate Processing], pass,
+gen 2: buy, buy, buy, buy, pass, heat->temp, [Flooding], [Investment Loan], [Subterranean Reservoir], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 3: buy, buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], heat->temp, [Import of Advanced GHG], pass,
+gen 4: buy, pass, [Convoy From Europa], [Nitrophilic Moss], heat->temp, heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, pass, [Lava Flows], heat->temp, heat->temp, use[Nitrite Reducing Bacteria (b)], [Bushes], pass,
+gen 6: buy, buy, pass, heat->temp, [Artificial Lake], plants->greenery, heat->temp, [Trees], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Giant Ice Asteroid], [Algae], use[Nitrite Reducing Bacteria], heat->temp, plants->greenery, heat->temp, aquifer, pass,
+gen 8: buy, pass, [Kelp Farming], plants->greenery, [Farming], plants->greenery, [Insects], use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, greenery, [Local Heat Trapping], use[Nitrite Reducing Bacteria (b)], [Towing A Comet], [Greenhouses], plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 75

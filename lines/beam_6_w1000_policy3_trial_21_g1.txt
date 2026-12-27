@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, pass, [Nitrite Reducing Bacteria], [Technology Demonstration], [Giant Ice Asteroid], [Flooding], pass,
+gen 2: buy, buy, buy, pass, [Nuclear Zone], plants->greenery, use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, pass, [Lava Flows], [Mining Area], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Algae], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 5: buy, pass, [Convoy From Europa], [Kelp Farming], use[Nitrite Reducing Bacteria], pass,
+gen 6: buy, buy, pass, [Mohole Area], [Nitrophilic Moss], plants->greenery, pass,
+gen 7: buy, pass, [Black Polar Dust], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, heat->temp, pass,
+gen 8: buy, pass, plants->greenery, [Towing A Comet], plants->greenery, heat->temp, [Bushes], [Insects], pass,
+gen 9: buy, buy, pass, [Deimos Down], [Business Contacts], [Deep Well Heating], heat->temp, plants->greenery, plants->greenery, [Trees], pass,
+gen 10: buy, buy, pass, heat->temp, heat->temp, [Mangrove], plants->greenery, [Farming], plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], asteroid, [Invention Contest], [Investment Loan], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 77

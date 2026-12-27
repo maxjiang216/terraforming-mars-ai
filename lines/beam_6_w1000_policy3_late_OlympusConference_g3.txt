@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, buy, buy, pass, [Lava Flows], [Earth Office], [Investment Loan], [Mining Area], pass,
+gen 3: buy, buy, buy, pass, [Olympus Conference], [Sponsors], [Convoy From Europa], [Cartel], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Kelp Farming], [Nitrophilic Moss], [Invention Contest], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Heather], [Business Contacts], pass,
+gen 7: buy, pass, [Black Polar Dust], [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, [Insects], [Technology Demonstration], pass,
+gen 8: buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, [Trees], [Mohole Area], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 9: pass, [Research], [Quantum Extractor], [Mass Converter], [Big Asteroid], plants->greenery, plants->greenery, heat->temp, [Bushes], plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, heat->temp, heat->temp, [Lunar Beam], [Mangrove], [Farming], [Miranda Resort], [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Solar Wind Power], [Lagrange Observatory], [Mars University], [Media Archives], asteroid, pass,
+terraformed in generation 10, VP 84

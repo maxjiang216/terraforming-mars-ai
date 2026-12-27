@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Convoy From Europa], [Flooding], sell-card, plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Optimal Aerobraking], [Extreme-Cold Fungus], [Technology Demonstration], [Investment Loan], [Black Polar Dust], use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, [Ice Asteroid], heat->temp, use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Extreme-Cold Fungus], pass,
+gen 6: buy, buy, pass, [Kelp Farming], heat->temp, [Algae], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 7: buy, buy, pass, [Towing A Comet], [Mohole Area], plants->greenery, use[Extreme-Cold Fungus], plants->greenery, [Nitrophilic Moss], [Insects], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, heat->temp, [Robotic Workforce: Mohole Area], use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, [Deimos Down], [Trees], plants->greenery, plants->greenery, use[Extreme-Cold Fungus], heat->temp, heat->temp, pass,
+gen 10: buy, buy, pass, [Farming], plants->greenery, plants->greenery, [Mangrove], [Business Contacts], heat->temp, plants->greenery, [Bushes], [Restricted Area], use[Extreme-Cold Fungus], use[Restricted Area], [Research], plants->greenery, [Solar Power], [Invention Contest], [Imported GHG], heat->temp, pass,
+terraformed in generation 10, VP 77

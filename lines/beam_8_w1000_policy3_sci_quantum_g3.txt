@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], pass,
+gen 3: pass, [Nuclear Zone], heat->temp, [Investment Loan], [Optimal Aerobraking], [Flooding], [Technology Demonstration], pass,
+gen 4: pass, [Ice Asteroid], heat->temp, heat->temp, [Imported GHG], heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Big Asteroid], [Convoy From Europa], heat->temp, heat->temp, heat->temp, [Mineral Deposit], [Artificial Lake], [Heather], pass,
+gen 7: buy, buy, pass, [Algae], [Kelp Farming], plants->greenery, heat->temp, [Nitrophilic Moss], pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Trees], plants->greenery, pass,
+gen 9: buy, buy, pass, [Farming], plants->greenery, [Strip Mine], [Insects], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, [Bushes], [Cartel], plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, [Miranda Resort], plants->greenery, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, plants->greenery, use[Search For Life], city, city, heat->temp, pass,
+terraformed in generation 11, VP 89

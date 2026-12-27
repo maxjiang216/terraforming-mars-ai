@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Deep Well Heating], [Business Contacts], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Arctic Algae], [Technology Demonstration], [Investment Loan], [Media Group], [Flooding], [Invention Contest], [Cartel], plants->greenery, pass,
+gen 3: buy, pass, [Lava Flows], [Convoy From Europa], plants->greenery, [Subterranean Reservoir], heat->temp, pass,
+gen 4: buy, buy, pass, [Towing A Comet], [Imported Hydrogen], plants->greenery, plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], [Trees], plants->greenery, heat->temp, plants->greenery, [Bushes], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Research], [Heather], [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Imported GHG], heat->temp, [Algae], greenery, [Restricted Area], use[Restricted Area], [Open City], plants->greenery, asteroid, pass,
+terraformed in generation 8, VP 79

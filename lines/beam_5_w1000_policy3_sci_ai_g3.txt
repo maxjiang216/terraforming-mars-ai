@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, pass, [Solar Wind Power], pass,
+gen 3: buy, pass, [AI Central], use[AI Central], [Mass Converter], pass,
+gen 4: pass, [Quantum Extractor], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Comet], heat->temp, heat->temp, pass,
+gen 6: pass, [Giant Ice Asteroid], use[AI Central], heat->temp, heat->temp, [Artificial Lake], [Algae], plants->greenery, plants->greenery, pass,
+gen 7: buy, pass, [Lava Flows], heat->temp, use[AI Central], [Kelp Farming], heat->temp, plants->greenery, [Bushes], pass,
+gen 8: buy, pass, [Ice Asteroid], [Trees], [Towing A Comet], use[AI Central], plants->greenery, plants->greenery, [Lichen], [Insects], pass,
+gen 9: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[AI Central], [Mohole Area], [Farming], pass,
+gen 10: buy, buy, pass, [Strip Mine], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Local Heat Trapping], [Business Contacts], [Carbonate Processing], [Open City], use[Search For Life], plants->greenery, heat->temp, pass,
+terraformed in generation 10, VP 84

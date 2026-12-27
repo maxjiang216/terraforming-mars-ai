@@ -1,0 +1,10 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Media Group], [Optimal Aerobraking], pass,
+gen 3: buy, buy, buy, buy, pass, [Earth Office], heat->temp, [Technology Demonstration], [Investment Loan], [Ice Asteroid], [Imported GHG], [Convoy From Europa], [Nuclear Zone], heat->temp, [Algae], plants->greenery, heat->temp, pass,
+gen 4: buy, buy, buy, buy, pass, [Flooding], heat->temp, [Imported Hydrogen], [Media Archives], heat->temp, [Cartel], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Giant Ice Asteroid], [Import of Advanced GHG], heat->temp, heat->temp, [Trees], pass,
+gen 6: buy, pass, [Big Asteroid], heat->temp, heat->temp, [Kelp Farming], [Invention Contest], [Business Contacts], plants->greenery, plants->greenery, [Towing A Comet], heat->temp, [Bushes], pass,
+gen 7: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Mangrove], [Insects], plants->greenery, plants->greenery, [Ironworks], use[Ironworks], pass,
+gen 8: buy, buy, buy, pass, use[Ironworks], [Farming], [Restricted Area], plants->greenery, plants->greenery, plants->greenery, [Grass], plants->greenery, [Nitrophilic Moss], use[Restricted Area], [Development Center], use[Development Center], [Lagrange Observatory], [Mining Area], [Local Heat Trapping], use[Search For Life], heat->temp, pass,
+terraformed in generation 8, VP 81

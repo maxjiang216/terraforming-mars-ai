@@ -1,0 +1,16 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Nuclear Zone], [Lava Flows], pass,
+gen 2: buy, pass, [Convoy From Europa], [Power Plant], pass,
+gen 3: buy, buy, pass, [Deep Well Heating], [Flooding], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Mining Area], [Space Elevator], pass,
+gen 5: buy, pass, [Comet], heat->temp, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, power-plant, [Moss], [Carbonate Processing], pass,
+gen 7: buy, pass, [Giant Ice Asteroid], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Algae], heat->temp, pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, [Media Group], [Business Contacts], [Insects], [Technology Demonstration], [Bushes], heat->temp, pass,
+gen 11: buy, pass, plants->greenery, plants->greenery, [Trees], plants->greenery, [Big Asteroid], [Farming], [Mangrove], greenery, plants->greenery, heat->temp, pass,
+gen 12: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Development Center], [Artificial Lake], greenery, greenery, power-plant, pass,
+gen 13: buy, pass, plants->greenery, [Subterranean Reservoir], plants->greenery, plants->greenery, power-plant, power-plant, pass,
+gen 14: buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, use[Development Center], [Cartel], [Black Polar Dust], greenery, [Mohole Area], [Investment Loan], greenery, greenery, [Deimos Down], use[Space Elevator], [Invention Contest], power-plant, [Imported GHG], pass,
+terraformed in generation 14, VP 92

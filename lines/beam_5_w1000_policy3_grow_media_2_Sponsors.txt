@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Mining Rights], [Business Contacts], [Imported GHG], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Cartel], [Investment Loan], [Convoy From Europa], [Flooding], pass,
+gen 3: buy, buy, buy, buy, pass, [Comet], plants->greenery, [Imported Hydrogen], heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], [Kelp Farming], [Mohole Area], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Algae], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, pass, [Towing A Comet], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Lava Flows], [Bushes], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Insects], asteroid, pass,
+gen 8: buy, buy, buy, buy, pass, [Trees], [Miranda Resort], [Protected Valley], [Farming], plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, buy, buy, pass, [Soletta], [Mangrove], plants->greenery, plants->greenery, [Olympus Conference], [Robotic Workforce: Mohole Area], [Restricted Area], use[Restricted Area], [Invention Contest], [Import of Advanced GHG], [Research], [Media Archives], [Mass Converter], [Business Network], use[Business Network], [Medical Lab], plants->greenery, plants->greenery, [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 9, VP 84

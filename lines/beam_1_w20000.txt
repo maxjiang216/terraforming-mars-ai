@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Earth Office], [Media Group], [Business Contacts], [Flooding], [Invention Contest], [Technology Demonstration], [Investment Loan], [Convoy From Europa], plants->greenery, [Business Network], use[Business Network], [Cartel], pass,
+gen 2: buy, buy, pass, [Lava Flows], [Hired Raiders], use[Business Network], [Mining Area], plants->greenery, pass,
+gen 3: buy, pass, [Imported Hydrogen], plants->greenery, use[Business Network], [Subterranean Reservoir], plants->greenery, pass,
+gen 4: buy, pass, [Ice Asteroid], use[Business Network], [Kelp Farming], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Business Network], [Imported GHG], plants->greenery, [Local Heat Trapping], [Restricted Area], plants->greenery, use[Restricted Area], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, use[Restricted Area], [Moss], use[Business Network], [Insects], pass,
+gen 7: buy, pass, [Big Asteroid], use[Restricted Area], [Deimos Down], plants->greenery, plants->greenery, use[Business Network], [Bushes], plants->greenery, pass,
+gen 8: buy, pass, [Trees], asteroid, asteroid, plants->greenery, use[Restricted Area], [Mohole Area], plants->greenery, use[Business Network], [Algae], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, heat->temp, [Farming], asteroid, [Mineral Deposit], use[Business Network], [Import of Advanced GHG], use[Restricted Area], [Research], [Fueled Generators], [Corporate Stronghold], plants->greenery, plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 9, VP 84

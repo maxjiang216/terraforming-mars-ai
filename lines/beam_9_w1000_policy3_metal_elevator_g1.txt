@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Space Elevator], [Earth Office], [Hired Raiders], use[Space Elevator], pass,
+gen 2: buy, buy, buy, pass, [Nuclear Zone], use[Space Elevator], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Flooding], [Technology Demonstration], [Investment Loan], [Imported Hydrogen], plants->greenery, [Lava Flows], pass,
+gen 4: buy, buy, buy, buy, pass, [Comet], [Mineral Deposit], [Mining Area], [Business Contacts], use[Space Elevator], [Media Archives], [Convoy From Europa], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Nitrophilic Moss], use[Space Elevator], pass,
+gen 6: buy, pass, [Ice Asteroid], [Mohole Area], plants->greenery, [Kelp Farming], pass,
+gen 7: buy, buy, pass, [Moss], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, unmi-tr, pass,
+gen 8: buy, buy, buy, buy, pass, [Algae], [Big Asteroid], plants->greenery, [Bushes], plants->greenery, [Insects], heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, use[Space Elevator], [Protected Valley], [Trees], [Miranda Resort], plants->greenery, unmi-tr, pass,
+gen 10: buy, buy, buy, pass, heat->temp, [Farming], plants->greenery, plants->greenery, plants->greenery, asteroid, [Olympus Conference], [Robotic Workforce: Mohole Area], greenery, use[Space Elevator], unmi-tr, [Research], [Land Claim], [Invention Contest], [Solar Wind Power], [Imported GHG], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 10, VP 85

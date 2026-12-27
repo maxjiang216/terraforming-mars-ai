@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Technology Demonstration], [Cartel], unmi-tr, pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Investment Loan], [Lava Flows], [Mining Area], unmi-tr, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], plants->greenery, [Imported Hydrogen], heat->temp, plants->greenery, unmi-tr, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Towing A Comet], heat->temp, unmi-tr, pass,
+gen 5: buy, pass, [Convoy From Europa], [Giant Ice Asteroid], [Imported GHG], heat->temp, [Business Contacts], [Media Archives], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Mohole Area], [Restricted Area], use[Restricted Area], plants->greenery, [Trees], pass,
+gen 7: buy, buy, buy, pass, [Bushes], [Nitrogen-Rich Asteroid], use[Restricted Area], plants->greenery, [Moss], [Insects], pass,
+gen 8: buy, buy, pass, [Algae], plants->greenery, plants->greenery, plants->greenery, greenery, greenery, use[Restricted Area], [Nitrophilic Moss], [Local Heat Trapping], unmi-tr, pass,
+gen 9: buy, buy, pass, [Farming], [Robotic Workforce: Mohole Area], heat->temp, plants->greenery, plants->greenery, use[Restricted Area], plants->greenery, [Research], [Import of Advanced GHG], [Invention Contest], power-plant, unmi-tr, [Business Network], use[Business Network], [Noctis City], plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 88

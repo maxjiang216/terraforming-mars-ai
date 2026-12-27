@@ -1,0 +1,13 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Restricted Area], use[Restricted Area], [Nuclear Zone], [Mining Area], pass,
+gen 2: pass, [Lava Flows], use[Restricted Area], pass,
+gen 3: pass, [Giant Ice Asteroid], plants->greenery, [Flooding], use[Restricted Area], pass,
+gen 4: buy, pass, [Ice Asteroid], use[Restricted Area], [Investment Loan], [Algae], plants->greenery, pass,
+gen 5: buy, pass, [Convoy From Europa], [Kelp Farming], pass,
+gen 6: buy, buy, buy, pass, [Imported Hydrogen], use[Restricted Area], plants->greenery, plants->greenery, [Moss], [Nitrophilic Moss], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Restricted Area], [Heather], pass,
+gen 8: pass, [Towing A Comet], [Grass], [Insects], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, [Black Polar Dust], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, plants->greenery, use[Restricted Area], [Trees], [Mohole Area], pass,
+gen 10: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, [Beam From A Thorium Asteroid], [Deep Well Heating], use[Restricted Area], [Bushes], pass,
+gen 11: buy, pass, asteroid, heat->temp, [Mangrove], [Farming], asteroid, use[Restricted Area], plants->greenery, plants->greenery, [Technology Demonstration], [Earth Office], [Business Contacts], [Invention Contest], sell-card, [Imported GHG], plants->greenery, plants->greenery, plants->greenery, heat->temp, pass,
+terraformed in generation 11, VP 83

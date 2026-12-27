@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Lagrange Observatory], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Investment Loan], [Nuclear Zone], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Convoy From Europa], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Sponsors], heat->temp, heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Big Asteroid], heat->temp, heat->temp, [Asteroid], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Algae], heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, buy, buy, buy, pass, [Artificial Lake], [Kelp Farming], heat->temp, [Trees], heat->temp, plants->greenery, [Local Heat Trapping], pass,
+gen 7: buy, buy, pass, [Bushes], [Ice Asteroid], [Farming], plants->greenery, [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Methane From Titan], plants->greenery, plants->greenery, [Corporate Stronghold], pass,
+gen 9: buy, buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], [Beam From A Thorium Asteroid], pass,
+gen 10: buy, buy, buy, buy, pass, [Invention Contest], [Giant Space Mirror], [Satellites], [Nitrophilic Moss], [Cloud Seeding], [Business Contacts], [Media Archives], use[Search For Life], power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Noctis City], pass,
+terraformed in generation 10, VP 91

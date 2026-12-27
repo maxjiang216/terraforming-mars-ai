@@ -1,0 +1,10 @@
+corporation: Inventrix
+gen 1: pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], heat->temp, pass,
+gen 4: pass, [Anti-Gravity Technology], [Media Group], [Invention Contest], use[AI Central], heat->temp, [Import of Advanced GHG], [Imported Hydrogen], [Nuclear Zone], heat->temp, [Business Contacts], [Heather], heat->temp, [Cartel], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[AI Central], plants->greenery, heat->temp, [Trees], pass,
+gen 6: pass, [Bushes], use[AI Central], [Nitrogen-Rich Asteroid], [Algae], heat->temp, heat->temp, plants->greenery, pass,
+gen 7: pass, asteroid, use[AI Central], [Ice Asteroid], [Towing A Comet], plants->greenery, [Kelp Farming], plants->greenery, [Insects], plants->greenery, heat->temp, heat->temp, pass,
+gen 8: buy, pass, [Farming], plants->greenery, use[AI Central], [Strip Mine], plants->greenery, [Large Convoy], [Local Heat Trapping], [Mangrove], plants->greenery, plants->greenery, [Miranda Resort], use[Search For Life], heat->temp, pass,
+terraformed in generation 8, VP 89

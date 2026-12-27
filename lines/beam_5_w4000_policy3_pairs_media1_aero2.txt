@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Flooding], [Technology Demonstration], [Investment Loan], [Asteroid], [Convoy From Europa], [Business Contacts], heat->temp, [Sponsors], [Cartel], pass,
+gen 3: buy, buy, pass, [Comet], plants->greenery, [Imported Hydrogen], heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Mohole Area], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Lava Flows], [Imported GHG], heat->temp, heat->temp, [Bushes], plants->greenery, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Towing A Comet], plants->greenery, heat->temp, [Trees], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Heather], plants->greenery, greenery, plants->greenery, heat->temp, heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Protected Valley], [Mangrove], [Insects], plants->greenery, greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Algae], heat->temp, [Farming], [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, [Invention Contest], [Restricted Area], [Miranda Resort], use[Restricted Area], [Research], [Mass Converter], [Media Archives], [Inventors' Guild], use[Inventors' Guild], [Import of Advanced GHG], [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 86

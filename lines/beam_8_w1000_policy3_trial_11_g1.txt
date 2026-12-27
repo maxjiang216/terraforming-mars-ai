@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Inventors' Guild], [Lava Flows], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Mining Area], pass,
+gen 3: pass, [Convoy From Europa], plants->greenery, [Black Polar Dust], pass,
+gen 4: buy, buy, buy, pass, heat->temp, [Nitrophilic Moss], pass,
+gen 5: pass, [Optimal Aerobraking], [Ice Asteroid], heat->temp, use[Inventors' Guild], [Technology Demonstration], pass,
+gen 6: pass, [Big Asteroid], plants->greenery, heat->temp, [Asteroid], heat->temp, use[Inventors' Guild], [Imported GHG], pass,
+gen 7: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Investment Loan], [Restricted Area], plants->greenery, use[Inventors' Guild], [Algae], use[Restricted Area], pass,
+gen 8: buy, pass, [Kelp Farming], [Trees], plants->greenery, use[Restricted Area], [Local Heat Trapping], plants->greenery, use[Inventors' Guild], pass,
+gen 9: pass, [Nitrogen-Rich Asteroid], plants->greenery, use[Restricted Area], [Insects], use[Inventors' Guild], [Biomass Combustors], heat->temp, pass,
+gen 10: buy, pass, [Towing A Comet], greenery, use[Restricted Area], [Mangrove], plants->greenery, plants->greenery, [Bushes], plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, buy, pass, [Farming], [Mohole Area], [Caretaker Contract], use[Caretaker Contract], plants->greenery, use[Restricted Area], [Peroxide Power], use[Inventors' Guild], [Business Contacts], [Carbonate Processing], plants->greenery, [Magnetic Field Dome], plants->greenery, heat->temp, pass,
+terraformed in generation 11, VP 79

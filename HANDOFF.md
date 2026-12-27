@@ -15,37 +15,46 @@ The user wants cards tried as complements to good things, not forced alone; stee
 retraining the net (2026-12-26): new files, keep `data/w40.bin`.
 
 ## State
-Nothing running for this part. Another chat works on the cardless solver at the same time (`need.hpp`, `exact*`, `lean/`, their tests)
-and shares this folder and branch (`main`); do not edit or commit its files. Our part is committed: `src/`, `tests/`, `tools/`, `train/`, `Makefile`, notes.
-Not in git: `cards.html` (source of `src/cards_data.cpp`), `data/w40.bin`, `lines/`, most of `certificates/`, `viewer/`, `run_*.sh`. Leave the two paper PDFs out.
+**Running: `alpha-gpu`** (log `runs/alpha-gpu-3.log`, started 2026-12-26 about 18:20), rounds 16 to 30, 4 to 5 minutes each, all 20 threads at low
+priority plus the GPU. To be told when it ends: `runs wait alpha-gpu-3` in the background. If it stopped, this resumes it after the last finished round:
+`ALPHA_GPU=1 ALPHA_BIN=build/alpha_gpu_run run-exp alpha-gpu nice -n 10 .venv/bin/python train/alpha.py --labels 40`
 
-- The beam is 6 to 7.5 times faster than this morning, same games. `build/az` and `build/az_full` are the current build.
-- Time-aware ranking (user's idea) `--target 6 --exact-hash 1 --lambda 3`: width 4000, nothing forced, mean gen 7.92 against 8.83
-  (10 corporations faster, 0 slower). With the best opening forced: 7.67 against 7.50, no gain. With only Media Group and Aerobraking forced
-  in gen 1: 7.75, Teractor gen 6.
-- Earth Catapult forced in gen 2, 3 or 4 on top of that: no gain. Interest rate on money (`--growth`) and limiting the net (`--floor`): worse.
-- `grow-media-2`: Earth Office and Sponsors added to Media Group and Aerobraking: Teractor gen 6, seven others gen 7; not audited.
+Another chat works on the cardless solver at the same time (`need.hpp`, `exact*`, `layout_search.cpp`, `run_ecoline14.sh`, `lean/`, their tests) and shares
+this folder and branch (`main`); do not edit or commit its files, or stop its jobs (`curve*`, `exact`). Its jobs can take most of the CPU and memory: each
+step of our loop waits for 4.5 to 6 GB free. No remote: commits exist only on this machine.
+In git since this handoff: snapshots of the run after round 15 (`data/alpha_net.bin`, `alpha_pool.txt`, `alpha_seed.txt`), `data/w40.bin`, `cards.html`,
+our saved games, `viewer/`. The live files are in `data/alpha` (ignored). Left out: the PDFs, `IMG_5821.webp`, the cardless games.
 
-## Next: train a new net on fast games (approved)
-Why: `w40.bin` has only seen gen 9 or slower. It gives Earth Catapult a probability of about 0.0001, and one generation moves its value by only 0.03 of
-a 0 to 1 scale, which may be why ranking by value did badly. Hand-tuning the ranking looks close to its limit.
+## The training run
+Beam search and training in turn (Gumbeldore recipe; no MCTS, in spite of the names). `train/alpha.py` is the loop, `train/alpha_net.py` the net,
+`src/az.cpp` the search (modes `import`, `search`, `export`, `lines`), `src/gpu_net.cpp` the net on the GPU. Numbers and dates: end of `NOTES.md`.
+- Each round: 960 beams of width 300 with varied openings, aims, weights and bonus cards; the best 150 games per corporation train the policy (each also in
+  another legal order). Finishing time (48 classes) and VP learn from positions sampled in the beams, labelled by a width 20 beam from there.
+- Ranking: old heuristic + 3 x log-probability - `mu` x predicted finishing time (mean of the best quarter). `mu` 100 is best so far.
+- Aim (user's idea): one generation below the corporation's best, since round 13.
+- Speed: about 180 s search per round. The GPU takes the net (fused fp16 batches); what is left on the CPU is game rules and beam bookkeeping.
 
-Plan, not started:
-1. **Data.** Seed: 1,305 different saved games of gen 6 to 8 replay on the current engine (12, 318, 975); 63 older ones do not, skip those.
-   They share a few forced openings, so generate more: `imitate` in `src/az.cpp` runs an unguided beam with random weights; give it the net,
-   `--target` (5 to 8) and random forced openings. A width 300 game takes roughly 0.6 s on one core. Keep the best games per corporation, not all.
-   Store the finishing generation and VP separately, not `outcome()`. More data from the same game: other legal orders of its plays (AlphaTensor swaps actions).
-2. **Net** (`train/train.py`, `Net` in `src/az.cpp`): same input and policy, but two value heads: a distribution over the finishing generation, and VP.
-   Late cards (190-207) then get trained, so `late_prior` turns itself off. New weights file and format; `w40.bin` must still load.
-3. **Search**: rank by the predicted finishing generation, optimistically (AlphaTensor averages the top quarter of its predicted outcomes), alone and mixed with
-   `heuristic()`. Policy as now, lambda 3 first.
-4. **Loop**: beam with the new net, keep the best games, train, repeat (the Gumbeldore recipe, arXiv 2403.15180).
-5. **Judge** at width 4000 on all 12 corporations. To beat: 7.92 with nothing forced, 7.50 with the best opening. Hold out whole games, not positions. Audit all games.
-   Differences of about 0.2 gen in the mean may be noise.
+Mean gen at width 4000, nothing forced, `mu` 100 (old net 7.92, with its best opening 7.50): round 5 **6.00**, round 10 **5.33**, round 15 **5.17**.
+Differences of about 0.2 may be noise.
+
+## Next
+1. When the run ends: is the mean still falling or flat, and do the pool's games still differ (openings, cards)? Audit the best games
+   (`build/alpha lines --games-in FILE --out DIR`, then `build/trace X | python3 tools/check_line.py`), copy them to `lines/alpha_*.txt`, `make viewer`, update the
+   artifact (slug `6c7bed62-187c-4c07-9ae1-8d7edc256da7`, only `data.js` changes). The artifact still has the round 11 games.
+2. If still improving: more rounds (`--iterations 60`). If flat: wider net (GPU time is mostly transfer, so it should cost little; `kHidden` in `src/az.cpp`,
+   `HIDDEN` in `train/alpha_net.py`), more variety in the beam, or a full-width run when the user is away.
+3. The time classes start at gen 4: a gen 3 game would count the same as the best gen 4. Extend `kFirstTime` if one turns up.
+4. Long-term cards are still undervalued at times: Anti-Gravity Technology forced as first play of gen 2 gave Interplanetary gen 4 in 2 of 6 tries, 0 of 6
+   without (small sample). Worth trying as an extra opening in `make_jobs`.
+5. `build/polish` on the best games may gain VP.
 
 Also read: AlphaDev has separate value heads for its two goals and reports a large gain (`alphadev.py` in google-deepmind/alphadev is readable pseudocode).
 
 ## Later
+0. **Is gen 3 possible? On hold until the training searches are done (user, 2026-12-26).** Plan: an optimistic model for an exact solver
+   (OR-Tools, not installed; ask first): each card yes/no per generation, order within a generation ignored, tiles always fit, exact limits on
+   buying, drawing, prices, tags and actions. Infeasible rules gen 3 out; feasible gives a card set to aim the beam at. Check: every saved
+   game must be feasible in it. Start with Interplanetary and Teractor. Main weakness: upfront costs before rebates are ignored.
 1. **Full-width run, only when the user is leaving or taking a break**: `run-exp full train/full.sh`, then `runs wait full`. A restart skips
    finished parts. The script does not use `--target` yet: add it as extra variants. Run time and memory at width 30000 not measured.
 2. After any run: audit, `make viewer`, update the artifact (both files). Say "updated", not "published": it is private.
@@ -63,14 +72,14 @@ starts with its 3 microbes (it had 0). Older saved games with Nitrite, Mohole Ar
 Industrial Center, Research Outpost or Tharsis cities off Mars may not replay: those were engine bugs, now fixed.
 Not done: Robotic Workforce copying Mining Guild's own steel production; animals for greeneries placed after the end.
 
-## Best results with cards (generation), all audited
-| Gen | Corporations |
+## Best results with cards (generation), all audited, after round 15
+| Gen | Corporations (VP) |
 |---|---|
-| 6 | Teractor (90 VP, `lines/beam_11_w4000_policy3_pairs_sci_media_aero.txt`; also `..._aero1_early.txt`, 90 VP) |
-| 7 | CrediCor, Interplanetary, Helion, Inventrix, PhoboLog, Saturn, Tharsis, Ecoline |
-| 8 | UNMI, ThorGate, Mining Guild |
+| 4 | Interplanetary (86), Teractor (81), CrediCor (71) |
+| 5 | Inventrix (86), Tharsis (86), ThorGate (86), Helion (83), Saturn (79) |
+| 6 | Mining Guild (92), UNMI (90), Ecoline (87), PhoboLog (87) |
 
-All from width 4000 or less. Files: shown per game in the viewer data. Certificate: `certificates/teractor_gen6_science.txt` (older, 88 VP).
+Files: `lines/alpha_c<corporation>_g<gen>_vp<vp>.txt`. No bound is known with cards. What follows is from the old net.
 
 Openings at width 4000 against the base search (`python3 train/sci.py runs/pairs`):
 - **Media Group gen 1, Earth Catapult gen 2, Optimal Aerobraking gen 3**: 12 of 12 faster, mean -1.33 gen. Best general opening.

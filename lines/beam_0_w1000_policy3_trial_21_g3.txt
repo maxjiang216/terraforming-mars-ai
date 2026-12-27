@@ -1,0 +1,12 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], pass,
+gen 4: pass, [Ice Asteroid], [Mohole Area], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Convoy From Europa], [Kelp Farming], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 6: buy, buy, buy, pass, [Black Polar Dust], heat->temp, [Algae], plants->greenery, [Technology Demonstration], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Heather], plants->greenery, heat->temp, pass,
+gen 8: pass, [Protected Valley], [Bushes], [Insects], plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, asteroid, heat->temp, [Farming], use[Nitrite Reducing Bacteria], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, [Trees], use[Nitrite Reducing Bacteria], plants->greenery, plants->greenery, aquifer, plants->greenery, [Invention Contest], heat->temp, [Restricted Area], use[Restricted Area], [Business Contacts], [Imported GHG], [Mangrove], heat->temp, pass,
+terraformed in generation 10, VP 80

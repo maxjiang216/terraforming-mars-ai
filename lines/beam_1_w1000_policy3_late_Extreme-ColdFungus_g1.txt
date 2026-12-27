@@ -1,0 +1,12 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, pass, [Extreme-Cold Fungus], [Nuclear Zone], use[Extreme-Cold Fungus], pass,
+gen 2: pass, [Lava Flows], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, plants->greenery, [Flooding], use[Extreme-Cold Fungus], [Mining Area], pass,
+gen 4: buy, pass, [Ice Asteroid], plants->greenery, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 6: buy, pass, [Convoy From Europa], [Kelp Farming], plants->greenery, [Algae], use[Extreme-Cold Fungus], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Technology Demonstration], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 8: buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, [Artificial Lake], [Nitrophilic Moss], use[Extreme-Cold Fungus], pass,
+gen 9: pass, asteroid, asteroid, asteroid, [Trees], plants->greenery, plants->greenery, [Insects], use[Extreme-Cold Fungus], pass,
+gen 10: buy, pass, asteroid, asteroid, plants->greenery, plants->greenery, plants->greenery, use[Extreme-Cold Fungus], asteroid, plants->greenery, asteroid, [Trans-Neptune Probe], pass,
+terraformed in generation 10, VP 78

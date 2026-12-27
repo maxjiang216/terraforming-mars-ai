@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Mohole Area], [Mining Area], [Technology Demonstration], [Flooding], [Deep Well Heating], pass,
+gen 2: buy, buy, pass, [Convoy From Europa], [Earth Office], [Business Contacts], [Investment Loan], plants->greenery, [Lava Flows], [Carbonate Processing], pass,
+gen 3: buy, buy, pass, [Acquired Company], heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, pass,
+gen 6: buy, buy, pass, heat->temp, [Lake Marineris], [Kelp Farming], [Restricted Area], plants->greenery, use[Restricted Area], [Trees], [Import of Advanced GHG], pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], use[Restricted Area], plants->greenery, heat->temp, [Bushes], pass,
+gen 8: buy, buy, pass, [Farming], [Mangrove], use[Restricted Area], plants->greenery, [Insects], plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, [Biomass Combustors], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Research], [Mining Expedition], power-plant, [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 82

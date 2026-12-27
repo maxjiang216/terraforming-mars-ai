@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Advanced Alloys], [Earth Office], [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Deep Well Heating], [Investment Loan], [Cartel], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Flooding], pass,
+gen 5: buy, buy, pass, [Black Polar Dust], [Convoy From Europa], [Mohole Area], plants->greenery, [Algae], pass,
+gen 6: buy, buy, pass, [Kelp Farming], plants->greenery, [Business Contacts], [Nitrophilic Moss], heat->temp, [Technology Demonstration], heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Heather], plants->greenery, pass,
+gen 8: buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, plants->greenery, [Bushes], [Insects], heat->temp, pass,
+gen 9: buy, buy, pass, [Lava Flows], [Trees], plants->greenery, plants->greenery, power-plant, [Strip Mine], heat->temp, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Olympus Conference], [Robotic Workforce: Mohole Area], [Research], [Mass Converter], [Restricted Area], [Mining Area], [Invention Contest], [Media Archives], use[Restricted Area], [Medical Lab], [Business Network], use[Business Network], [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 10, VP 83

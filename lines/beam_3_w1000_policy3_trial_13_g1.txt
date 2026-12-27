@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Restricted Area], [Protected Valley], [Flooding], use[Restricted Area], [Mohole Area], plants->greenery, pass,
+gen 2: buy, pass, [Nuclear Zone], use[Restricted Area], [Mining Area], pass,
+gen 3: buy, pass, [Lava Flows], use[Restricted Area], heat->temp, [Technology Demonstration], [Earth Office], [Investment Loan], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 4: buy, pass, [Convoy From Europa], [Imported Hydrogen], use[Restricted Area], [Nitrophilic Moss], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Restricted Area], [Heather], plants->greenery, pass,
+gen 6: buy, buy, pass, [Media Group], [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], [Bushes], use[Restricted Area], plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, pass, [Towing A Comet], use[Restricted Area], [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Trees], pass,
+gen 9: buy, buy, buy, buy, pass, [Algae], use[Restricted Area], plants->greenery, plants->greenery, [Big Asteroid], plants->greenery, heat->temp, [Farming], [Imported Nitrogen], plants->greenery, [Invention Contest], [Hired Raiders], asteroid, pass,
+terraformed in generation 9, VP 76

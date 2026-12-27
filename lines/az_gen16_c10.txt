@@ -1,0 +1,18 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Nuclear Zone], asteroid, [Technology Demonstration], [Flooding], pass,
+gen 2: pass, [Lava Flows], pass,
+gen 3: buy, buy, buy, buy, pass, [Imported Hydrogen], plants->greenery, [Investment Loan], [Mining Area], [Hired Raiders], pass,
+gen 4: buy, buy, pass, [Deimos Down], [Mining Rights], pass,
+gen 5: buy, buy, buy, pass, [Comet], [Tropical Resort], [Local Heat Trapping], plants->greenery, pass,
+gen 6: pass, asteroid, asteroid, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], plants->greenery, asteroid, pass,
+gen 8: buy, pass, [Fueled Generators], asteroid, asteroid, pass,
+gen 9: buy, pass, [Convoy From Europa], [Kelp Farming], asteroid, asteroid, pass,
+gen 10: buy, pass, plants->greenery, [Energy Tapping], asteroid, aquifer, [Trees], [Heather], pass,
+gen 11: buy, pass, [Strip Mine], plants->greenery, greenery, pass,
+gen 12: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, greenery, plants->greenery, greenery, greenery, pass,
+gen 13: pass, plants->greenery, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, power-plant, pass,
+gen 14: buy, pass, [Insects], power-plant, power-plant, power-plant, plants->greenery, power-plant, pass,
+gen 15: buy, pass, [Mohole Area], power-plant, power-plant, power-plant, plants->greenery, power-plant, plants->greenery, city, pass,
+gen 16: buy, pass, [Great Escarpment Consortium], power-plant, plants->greenery, greenery, aquifer, plants->greenery, [Invention Contest], [Business Contacts], [Imported GHG], [Lagrange Observatory], [Large Convoy], sell-card, [Noctis Farming], plants->greenery, sell-card, pass,
+terraformed in generation 16, VP 88

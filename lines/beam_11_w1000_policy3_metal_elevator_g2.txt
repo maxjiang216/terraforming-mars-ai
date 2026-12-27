@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Giant Ice Asteroid], [Flooding], [Nuclear Zone], [Investment Loan], plants->greenery, pass,
+gen 2: buy, buy, buy, buy, pass, [Space Elevator], [Earth Office], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Black Polar Dust], [Media Group], [Business Contacts], [Import of Advanced GHG], [Technology Demonstration], [Moss], pass,
+gen 4: buy, pass, [Lava Flows], [Mining Area], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Optimal Aerobraking], [Ice Asteroid], [Convoy From Europa], [Invention Contest], [Media Archives], [Algae], plants->greenery, heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Imported GHG], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Bushes], [Towing A Comet], plants->greenery, plants->greenery, [Insects], heat->temp, heat->temp, pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Trees], heat->temp, asteroid, asteroid, asteroid, [Mangrove], [Miranda Resort], pass,
+gen 9: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Large Convoy], plants->greenery, [Mohole Area], [Olympus Conference], [Robotic Workforce: Mohole Area], [Research], [Bribed Committee], [Land Claim], [Hired Raiders], use[Space Elevator], heat->temp, pass,
+terraformed in generation 9, VP 83

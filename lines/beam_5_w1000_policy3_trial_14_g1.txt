@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Space Elevator], [Earth Office], [Sponsors], pass,
+gen 2: buy, buy, pass, [Nuclear Zone], use[Space Elevator], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Black Polar Dust], use[Space Elevator], [Media Group], [Technology Demonstration], [Investment Loan], [Convoy From Europa], [Flooding], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Lava Flows], use[Space Elevator], [Mining Area], [Business Contacts], [Imported Hydrogen], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], use[Space Elevator], [Mineral Deposit], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, [Mohole Area], plants->greenery, [Algae], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Comet], heat->temp, [Nitrophilic Moss], use[Space Elevator], [Protected Valley], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, heat->temp, [Insects], plants->greenery, pass,
+gen 9: buy, buy, pass, plants->greenery, heat->temp, [Trees], [Deimos Down], asteroid, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, heat->temp, [Mangrove], plants->greenery, plants->greenery, plants->greenery, [Business Network], use[Business Network], use[Space Elevator], [Invention Contest], [Miranda Resort], power-plant, power-plant, asteroid, pass,
+terraformed in generation 10, VP 80

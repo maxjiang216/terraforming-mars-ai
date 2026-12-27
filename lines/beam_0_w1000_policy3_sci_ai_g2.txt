@@ -1,0 +1,12 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Deimos Down], [Heat Trappers], pass,
+gen 2: buy, buy, pass, [AI Central], [Earth Office], use[AI Central], [Investment Loan], [Nuclear Zone], use[Search For Life], pass,
+gen 3: pass, use[AI Central], [Quantum Extractor], [Mass Converter], pass,
+gen 4: pass, use[AI Central], [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Imported Hydrogen], plants->greenery, [Business Contacts], heat->temp, [Imported GHG], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Nitrophilic Moss], heat->temp, heat->temp, use[AI Central], pass,
+gen 6: pass, [Big Asteroid], [Ice Asteroid], heat->temp, heat->temp, use[AI Central], [Kelp Farming], heat->temp, [Sponsors], pass,
+gen 7: buy, pass, [Artificial Lake], [Algae], [Trees], use[AI Central], plants->greenery, plants->greenery, [Bushes], plants->greenery, heat->temp, [Heather], pass,
+gen 8: pass, use[AI Central], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Insects], greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Media Archives], [Methane From Titan], [Cartel], [Farming], pass,
+gen 10: buy, buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], use[AI Central], [Soletta], [Olympus Conference], [Carbonate Processing], [Invention Contest], [Local Heat Trapping], [Lagrange Observatory], plants->greenery, plants->greenery, [Trans-Neptune Probe], [Miranda Resort], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 10, VP 90

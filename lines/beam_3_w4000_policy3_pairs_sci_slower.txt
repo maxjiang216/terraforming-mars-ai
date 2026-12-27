@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Research Outpost], [Invention Contest], [Mass Converter], [Deep Well Heating], pass,
+gen 2: buy, pass, [Quantum Extractor], [Technology Demonstration], [Investment Loan], [Nuclear Zone], [Mining Area], pass,
+gen 3: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], heat->temp, [Optimal Aerobraking], [Imported GHG], [Convoy From Europa], [Business Contacts], [Import of Advanced GHG], [Solar Wind Power], heat->temp, [Satellites], pass,
+gen 4: buy, pass, [AI Central], use[AI Central], [Local Heat Trapping], [Imported Hydrogen], plants->greenery, plants->greenery, use[Search For Life], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Anti-Gravity Technology], [Big Asteroid], [Ice Asteroid], heat->temp, use[AI Central], [Bushes], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 6: pass, use[AI Central], [Giant Ice Asteroid], [Flooding], heat->temp, [Trees], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 7: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], plants->greenery, [Algae], plants->greenery, plants->greenery, use[AI Central], [Insects], [Cartel], pass,
+gen 8: buy, pass, [Mohole Area], [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Farming], greenery, [Restricted Area], plants->greenery, use[Restricted Area], [Trans-Neptune Probe], [Mangrove], heat->temp, pass,
+terraformed in generation 8, VP 91

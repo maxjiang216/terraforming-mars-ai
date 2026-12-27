@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Investment Loan], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Local Heat Trapping], plants->greenery, [Mining Rights], pass,
+gen 3: buy, pass, [Ice Asteroid], heat->temp, pass,
+gen 4: buy, pass, [Convoy From Europa], plants->greenery, heat->temp, [Lava Flows], [Deep Well Heating], pass,
+gen 5: buy, buy, pass, [Towing A Comet], [Imported GHG], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, plants->greenery, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], [Kelp Farming], [Business Contacts], [Corporate Stronghold], plants->greenery, [Algae], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Protected Valley], plants->greenery, [Farming], plants->greenery, [Grass], plants->greenery, [Bushes], pass,
+gen 10: buy, buy, buy, buy, pass, [Mangrove], plants->greenery, plants->greenery, plants->greenery, [Soletta], [Caretaker Contract], use[Caretaker Contract], [Restricted Area], use[Restricted Area], power-plant, [Noctis City], heat->temp, pass,
+terraformed in generation 10, VP 84

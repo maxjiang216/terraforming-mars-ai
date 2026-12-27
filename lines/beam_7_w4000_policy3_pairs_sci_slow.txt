@@ -1,0 +1,10 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], pass,
+gen 2: buy, buy, pass, [Quantum Extractor], [Mass Converter], [Lagrange Observatory], [Investment Loan], [Cartel], pass,
+gen 3: buy, pass, [AI Central], use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Media Group], [Technology Demonstration], [Nuclear Zone], heat->temp, use[AI Central], [Optimal Aerobraking], [Imported GHG], [Invention Contest], [Convoy From Europa], heat->temp, [Business Contacts], [Import of Advanced GHG], [Imported Hydrogen], heat->temp, plants->greenery, [Ice Asteroid], pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], use[AI Central], [Flooding], [Media Archives], [Towing A Comet], [Corporate Stronghold], heat->temp, plants->greenery, heat->temp, heat->temp, plants->greenery, [Kelp Farming], pass,
+gen 6: buy, buy, pass, [Lava Flows], [Big Asteroid], heat->temp, heat->temp, plants->greenery, use[AI Central], [Algae], [Trees], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Bushes], [Farming], [Protected Valley], [Insects], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Strip Mine], plants->greenery, plants->greenery, plants->greenery, [Miranda Resort], [Methane From Titan], [Satellites], use[AI Central], [Local Heat Trapping], plants->greenery, [Restricted Area], use[Restricted Area], [Business Network], use[Business Network], [Trans-Neptune Probe], [Magnetic Field Dome], use[Search For Life], heat->temp, pass,
+terraformed in generation 8, VP 91

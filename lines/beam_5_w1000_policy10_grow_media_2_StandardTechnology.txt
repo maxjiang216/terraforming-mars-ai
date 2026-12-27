@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], sell-card, [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Investment Loan], [Mining Rights], [Convoy From Europa], [Business Contacts], [Cartel], pass,
+gen 3: buy, buy, pass, [Ice Asteroid], [Flooding], plants->greenery, heat->temp, [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, buy, pass, [Comet], [Deep Well Heating], [Local Heat Trapping], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Algae], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Kelp Farming], plants->greenery, heat->temp, [Imported Hydrogen], [Heather], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Lava Flows], heat->temp, [Artificial Lake], [Bushes], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Insects], [Towing A Comet], plants->greenery, plants->greenery, [Deimos Down], heat->temp, [Mohole Area], pass,
+gen 9: buy, buy, buy, buy, pass, [Trees], [Farming], plants->greenery, plants->greenery, plants->greenery, [Greenhouses], plants->greenery, heat->temp, [Large Convoy], plants->greenery, [Olympus Conference], [Invention Contest], sell-card, [Research], [CEO's Favorite Project], [Imported GHG], heat->temp, [Trans-Neptune Probe], pass,
+terraformed in generation 9, VP 81

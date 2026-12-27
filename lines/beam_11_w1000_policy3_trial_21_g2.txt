@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Investment Loan], [Lava Flows], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], heat->temp, [Earth Office], [Import of Advanced GHG], [Invention Contest], [Imported Hydrogen], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Comet], [Imported GHG], [Asteroid], heat->temp, heat->temp, heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, buy, pass, [Deimos Down], heat->temp, [Restricted Area], use[Restricted Area], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Bushes], plants->greenery, [Nitrogen-Rich Asteroid], use[Restricted Area], [Bribed Committee], heat->temp, pass,
+gen 7: buy, buy, pass, [Trees], [Mangrove], [Farming], use[Restricted Area], plants->greenery, [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Nitrophilic Moss], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Towing A Comet], [Protected Valley], [Local Heat Trapping], plants->greenery, [Large Convoy], [Mining Area], plants->greenery, [Breathing Filters], pass,
+terraformed in generation 8, VP 80

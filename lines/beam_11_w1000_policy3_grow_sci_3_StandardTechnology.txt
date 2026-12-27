@@ -1,0 +1,8 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Media Group], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Ice Asteroid], [Convoy From Europa], [Miranda Resort], pass,
+gen 3: buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, heat->temp, plants->greenery, [Imported Hydrogen], [Import of Advanced GHG], [Imported GHG], [Towing A Comet], heat->temp, plants->greenery, [Asteroid], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Bribed Committee], [Invention Contest], [Giant Ice Asteroid], [Algae], use[AI Central], [Flooding], [Media Archives], [Kelp Farming], heat->temp, [Bushes], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], [Lava Flows], heat->temp, heat->temp, heat->temp, use[AI Central], plants->greenery, [Trees], plants->greenery, [Insects], pass,
+gen 6: buy, buy, buy, pass, [Farming], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, [Protected Valley], use[AI Central], [Mining Area], [Local Heat Trapping], plants->greenery, [Imported Nitrogen], plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 6, VP 87

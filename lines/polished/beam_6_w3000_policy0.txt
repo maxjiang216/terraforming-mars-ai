@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Technology Demonstration], [Flooding], [Earth Office], [Investment Loan], [Business Contacts], [Giant Ice Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, [Nuclear Zone], pass,
+gen 2: buy, pass, use[Restricted Area], [Lava Flows], [Sponsors], pass,
+gen 3: buy, pass, use[Restricted Area], [Mining Area], [Black Polar Dust], plants->greenery, pass,
+gen 4: buy, pass, use[Restricted Area], [Convoy From Europa], [Cartel], [Algae], heat->temp, pass,
+gen 5: buy, pass, use[Restricted Area], [Ice Asteroid], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, pass, use[Restricted Area], [Mohole Area], [Imported Hydrogen], heat->temp, [Heather], plants->greenery, [Acquired Company], pass,
+gen 7: buy, pass, use[Restricted Area], [Nitrogen-Rich Asteroid], heat->temp, [Bushes], plants->greenery, plants->greenery, pass,
+gen 8: buy, pass, use[Restricted Area], [Deimos Down], heat->temp, plants->greenery, plants->greenery, [Protected Valley], [Insects], pass,
+gen 9: buy, buy, buy, pass, use[Restricted Area], [Big Asteroid], [Farming], plants->greenery, plants->greenery, [Trees], [Miranda Resort], heat->temp, pass,
+gen 10: buy, buy, pass, use[Restricted Area], [Soletta], [Invention Contest], [Biomass Combustors], [Research], [Nitrophilic Moss], plants->greenery, plants->greenery, [Noctis City], heat->temp, plants->greenery, pass,
+terraformed in generation 10, VP 83

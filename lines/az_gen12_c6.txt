@@ -1,0 +1,14 @@
+corporation: PhoboLog
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Convoy From Europa], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, pass, [Flooding], [Miranda Resort], pass,
+gen 4: buy, buy, buy, buy, pass, [Ice Asteroid], [Space Mirrors], [Business Network], plants->greenery, pass,
+gen 5: buy, pass, [Kelp Farming], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Algae], use[Business Network], plants->greenery, [Business Contacts], [Investment Loan], [Moss], [Earth Office], heat->temp, pass,
+gen 7: buy, buy, buy, buy, pass, [Nitrogen-Rich Asteroid], use[Business Network], plants->greenery, [Sponsors], [Invention Contest], pass,
+gen 8: pass, [Medical Lab], [Cartel], [Comet], plants->greenery, plants->greenery, use[Business Network], [Technology Demonstration], [Mine], pass,
+gen 9: buy, buy, pass, [Regolith Eaters], aquifer, [Insects], plants->greenery, [Optimal Aerobraking], [Imported GHG], [Energy Tapping], plants->greenery, use[Business Network], heat->temp, [CEO's Favorite Project], pass,
+gen 10: buy, buy, pass, [Noctis City], [Deep Well Heating], plants->greenery, plants->greenery, aquifer, use[Business Network], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 11: buy, pass, [Trees], plants->greenery, plants->greenery, asteroid, asteroid, use[Business Network], [Deimos Down], use[Regolith Eaters], heat->temp, pass,
+gen 12: pass, use[Business Network], [Ice Cap Melting], plants->greenery, plants->greenery, plants->greenery, greenery, greenery, greenery, use[Regolith Eaters], pass,
+terraformed in generation 12, VP 84

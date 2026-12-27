@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], [Investment Loan], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, buy, buy, pass, [Mohole Area], [Flooding], [Nitrophilic Moss], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Robotic Workforce: Mohole Area], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 6: buy, buy, pass, [Black Polar Dust], [Kelp Farming], use[Nitrite Reducing Bacteria], pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: buy, buy, pass, [Deimos Down], [Artificial Lake], use[Nitrite Reducing Bacteria (b)], plants->greenery, plants->greenery, aquifer, [Bushes], plants->greenery, [Insects], pass,
+gen 9: buy, buy, pass, plants->greenery, plants->greenery, heat->temp, heat->temp, [Trees], [Technology Demonstration], plants->greenery, [Deep Well Heating], [Grass], use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, heat->temp, plants->greenery, heat->temp, use[Nitrite Reducing Bacteria], [Mangrove], [Business Contacts], [Farming], [Restricted Area], use[Restricted Area], [Greenhouses], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 81

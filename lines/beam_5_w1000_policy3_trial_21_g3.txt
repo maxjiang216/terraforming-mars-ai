@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Investment Loan], [Mohole Area], [Mining Area], pass,
+gen 2: buy, pass, [Mining Rights], pass,
+gen 3: buy, buy, pass, [Nitrite Reducing Bacteria], [Comet], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, pass, [Flooding], plants->greenery, [Deep Well Heating], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 7: buy, pass, [Lava Flows], heat->temp, [Lake Marineris], [Corporate Stronghold], [Kelp Farming], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Trees], [Nitrophilic Moss], [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 9: buy, buy, pass, [Algae], plants->greenery, plants->greenery, [Technology Demonstration], [Bushes], [Business Contacts], [Mangrove], [Insects], pass,
+gen 10: buy, buy, pass, [Farming], [Soletta], plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Protected Valley], [Research], [Biomass Combustors], use[Nitrite Reducing Bacteria], power-plant, power-plant, [Invention Contest], power-plant, [Restricted Area], use[Restricted Area], [Business Network], use[Business Network], [Lagrange Observatory], [Noctis City], heat->temp, pass,
+terraformed in generation 11, VP 87

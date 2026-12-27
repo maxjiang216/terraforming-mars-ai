@@ -1,0 +1,11 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Nuclear Zone], [Flooding], [Business Contacts], [Investment Loan], [Lava Flows], pass,
+gen 2: buy, buy, pass, [Earth Catapult], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 3: buy, pass, [Convoy From Europa], [Comet], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Giant Ice Asteroid], [Mining Area], [Optimal Aerobraking], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Imported Hydrogen], [Kelp Farming], plants->greenery, plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], heat->temp, [Bushes], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, plants->greenery, [Big Asteroid], [Large Convoy], plants->greenery, [Mohole Area], heat->temp, [Trees], plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, pass, plants->greenery, [Deimos Down], plants->greenery, plants->greenery, [Protected Valley], heat->temp, [Olympus Conference], [Invention Contest], [Robotic Workforce: Mohole Area], [Research], [Bribed Committee], [Media Archives], [Restricted Area], [Mass Converter], use[Restricted Area], [Miranda Resort], pass,
+gen 9: buy, buy, buy, pass, [Farming], plants->greenery, [Quantum Extractor], [Methane From Titan], [Mangrove], use[Restricted Area], [Development Center], plants->greenery, use[Development Center], [Solar Wind Power], [Lagrange Observatory], [Inventors' Guild], [Satellites], use[Inventors' Guild], plants->greenery, [Immigrant City], heat->temp, pass,
+terraformed in generation 9, VP 92

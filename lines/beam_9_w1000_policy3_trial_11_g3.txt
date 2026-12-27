@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lava Flows], unmi-tr, pass,
+gen 2: buy, buy, buy, pass, [Sponsors], [Cartel], [Mining Area], pass,
+gen 3: buy, buy, pass, [Inventors' Guild], [Convoy From Europa], [Investment Loan], use[Inventors' Guild], [Flooding], plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], unmi-tr, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Imported Hydrogen], use[Inventors' Guild], plants->greenery, unmi-tr, pass,
+gen 7: buy, pass, [Black Polar Dust], [Mohole Area], plants->greenery, [Algae], [Local Heat Trapping], plants->greenery, use[Inventors' Guild], [Moss], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Inventors' Guild], [Insects], pass,
+gen 9: buy, buy, pass, [Deimos Down], [Deep Well Heating], plants->greenery, plants->greenery, use[Inventors' Guild], [Trees], heat->temp, unmi-tr, pass,
+gen 10: buy, pass, [Big Asteroid], use[Inventors' Guild], heat->temp, [Mangrove], [Farming], plants->greenery, plants->greenery, plants->greenery, unmi-tr, pass,
+gen 11: buy, buy, pass, [Bushes], [Methane From Titan], plants->greenery, unmi-tr, plants->greenery, heat->temp, power-plant, power-plant, use[Inventors' Guild], [Technology Demonstration], [Corporate Stronghold], [Business Contacts], [Heather], [Invention Contest], [Hired Raiders], plants->greenery, heat->temp, pass,
+terraformed in generation 11, VP 87

@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Earth Office], [Media Group], [Business Contacts], [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Investment Loan], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Catapult], [Sponsors], [Invention Contest], [Convoy From Europa], [Protected Valley], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Flooding], [Subterranean Reservoir], plants->greenery, [Lava Flows], pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Algae], plants->greenery, pass,
+gen 5: buy, buy, pass, [Big Asteroid], [Ice Asteroid], [Kelp Farming], [Development Center], use[Development Center], [Mining Area], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[Development Center], [Large Convoy], [Bushes], plants->greenery, plants->greenery, [Insects], pass,
+gen 7: buy, buy, buy, pass, [Optimal Aerobraking], [Deimos Down], plants->greenery, plants->greenery, heat->temp, [Imported GHG], [Aerobraked Ammonia Asteroid], heat->temp, use[Development Center], [Trees], pass,
+gen 8: buy, buy, buy, buy, pass, [Towing A Comet], plants->greenery, use[Development Center], plants->greenery, plants->greenery, heat->temp, [Nitrophilic Moss], [Imported Hydrogen], [Farming], plants->greenery, [Restricted Area], use[Restricted Area], [Research], [Import of Advanced GHG], [Industrial Center], [Mangrove], heat->temp, pass,
+terraformed in generation 8, VP 81

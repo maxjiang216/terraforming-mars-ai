@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Regolith Eaters], [Black Polar Dust], use[Regolith Eaters], pass,
+gen 2: buy, buy, pass, plants->greenery, [Earth Office], [Nuclear Zone], use[Regolith Eaters], pass,
+gen 3: buy, buy, pass, [Flooding], plants->greenery, [Cartel], use[Regolith Eaters], pass,
+gen 4: buy, buy, pass, [Media Group], [Lava Flows], heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Technology Demonstration], [Investment Loan], [Convoy From Europa], plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Imported Hydrogen], plants->greenery, [Business Contacts], [Local Heat Trapping], [Kelp Farming], plants->greenery, use[Regolith Eaters], pass,
+gen 7: buy, pass, plants->greenery, [Giant Ice Asteroid], heat->temp, [Insects], use[Regolith Eaters], pass,
+gen 8: buy, pass, [Big Asteroid], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, use[Regolith Eaters], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, asteroid, plants->greenery, use[Regolith Eaters], plants->greenery, [Research], [Imported GHG], [Deep Well Heating], heat->temp, pass,
+terraformed in generation 9, VP 71

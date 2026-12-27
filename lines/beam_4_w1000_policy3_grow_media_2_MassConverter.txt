@@ -1,0 +1,10 @@
+corporation: Inventrix
+gen 1: buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Convoy From Europa], [Technology Demonstration], [Imported Hydrogen], plants->greenery, [Business Network], heat->temp, use[Business Network], [Business Contacts], [Sponsors], [Invention Contest], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Algae], use[Business Network], [Investment Loan], [Nitrophilic Moss], pass,
+gen 3: buy, pass, [Ice Asteroid], plants->greenery, use[Business Network], [Import of Advanced GHG], heat->temp, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Business Network], plants->greenery, [Kelp Farming], pass,
+gen 5: buy, pass, [Towing A Comet], [Lava Flows], plants->greenery, plants->greenery, [Bushes], heat->temp, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, heat->temp, [Grass], use[Business Network], [Insects], pass,
+gen 7: buy, buy, pass, [Deimos Down], heat->temp, [Mohole Area], [Imported GHG], heat->temp, plants->greenery, plants->greenery, plants->greenery, use[Business Network], [Trees], pass,
+gen 8: buy, buy, buy, pass, [Farming], [Robotic Workforce: Mohole Area], heat->temp, plants->greenery, plants->greenery, plants->greenery, [Large Convoy], [Media Archives], [Miranda Resort], use[Business Network], [Restricted Area], use[Restricted Area], plants->greenery, [Local Heat Trapping], plants->greenery, asteroid, pass,
+terraformed in generation 8, VP 80

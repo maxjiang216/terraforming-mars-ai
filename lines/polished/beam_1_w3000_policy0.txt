@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, pass, [Technology Demonstration], [Flooding], [Convoy From Europa], [Earth Office], [Investment Loan], [Business Contacts], [Nuclear Zone], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, pass, [Black Polar Dust], plants->greenery, [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Imported Hydrogen], plants->greenery, [Moss], pass,
+gen 4: buy, pass, [Lava Flows], [Mining Area], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, pass,
+gen 6: buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, [Insects], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, plants->greenery, pass,
+gen 8: buy, pass, [Deimos Down], heat->temp, plants->greenery, plants->greenery, asteroid, asteroid, pass,
+gen 9: buy, buy, pass, [Noctis Farming], [Research], [Imported GHG], heat->temp, [Mangrove], [Trees], plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, pass,
+terraformed in generation 9, VP 76

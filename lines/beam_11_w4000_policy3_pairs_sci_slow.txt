@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, [Invention Contest], [Imported Hydrogen], [Business Contacts], [Import of Advanced GHG], plants->greenery, [Giant Ice Asteroid], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Bribed Committee], [Flooding], [AI Central], [Media Archives], heat->temp, heat->temp, use[AI Central], [Heather], plants->greenery, [Miranda Resort], pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Ice Asteroid], [Asteroid], [Comet], [Mineral Deposit], [Bushes], heat->temp, heat->temp, use[AI Central], heat->temp, [Corporate Stronghold], plants->greenery, [Trees], pass,
+gen 5: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], heat->temp, plants->greenery, [Kelp Farming], [Strip Mine], heat->temp, pass,
+gen 6: buy, buy, pass, [Algae], [Insects], plants->greenery, use[AI Central], plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], [Medical Lab], [Farming], heat->temp, pass,
+gen 7: buy, buy, buy, pass, use[AI Central], [Beam From A Thorium Asteroid], plants->greenery, plants->greenery, plants->greenery, [Soletta], [Mining Area], [Satellites], [Large Convoy], plants->greenery, [Greenhouses], plants->greenery, [Restricted Area], use[Restricted Area], [Trans-Neptune Probe], [Local Heat Trapping], use[Search For Life], plants->greenery, power-plant, heat->temp, pass,
+terraformed in generation 7, VP 91

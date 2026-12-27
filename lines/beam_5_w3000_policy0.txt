@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mining Rights], [Technology Demonstration], [Flooding], pass,
+gen 2: buy, pass, [Imported Hydrogen], plants->greenery, [Deep Well Heating], pass,
+gen 3: buy, buy, buy, buy, pass, [Carbonate Processing], [Earth Office], [Media Group], [Invention Contest], [Business Contacts], [Investment Loan], [Business Network], use[Business Network], [Convoy From Europa], [Cartel], pass,
+gen 4: buy, buy, pass, [Imported GHG], [Lava Flows], heat->temp, use[Business Network], pass,
+gen 5: buy, pass, [Ice Asteroid], use[Business Network], plants->greenery, [Mineral Deposit], [Mohole Area], pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, plants->greenery, use[Business Network], [Bushes], pass,
+gen 7: pass, aquifer, [Kelp Farming], plants->greenery, heat->temp, [Import of Advanced GHG], use[Business Network], pass,
+gen 8: pass, [Deimos Down], use[Business Network], heat->temp, [Protected Valley], [Restricted Area], plants->greenery, use[Restricted Area], [Trees], pass,
+gen 9: buy, pass, [Nitrogen-Rich Asteroid], use[Restricted Area], heat->temp, [Mangrove], use[Business Network], [Insects], plants->greenery, pass,
+gen 10: buy, buy, pass, [Mining Expedition], [Farming], use[Business Network], [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], greenery, [Eos Chasma National Park], plants->greenery, heat->temp, pass,
+terraformed in generation 10, VP 76

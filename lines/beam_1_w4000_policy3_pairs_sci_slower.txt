@@ -1,0 +1,10 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Investment Loan], pass,
+gen 2: buy, buy, pass, [Quantum Extractor], [Mass Converter], pass,
+gen 3: buy, pass, [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], plants->greenery, [Media Group], [Invention Contest], [Imported GHG], [Cartel], heat->temp, [Business Contacts], [Hired Raiders], [Mineral Deposit], pass,
+gen 4: buy, buy, buy, pass, [AI Central], [Import of Advanced GHG], [Asteroid], use[AI Central], [Convoy From Europa], [Flooding], plants->greenery, [Imported Hydrogen], plants->greenery, heat->temp, heat->temp, heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Anti-Gravity Technology], [Nuclear Zone], [Media Archives], [Big Asteroid], use[AI Central], [Ice Asteroid], [Miranda Resort], heat->temp, heat->temp, pass,
+gen 6: pass, use[AI Central], [Giant Ice Asteroid], plants->greenery, [Kelp Farming], plants->greenery, heat->temp, heat->temp, [Bushes], [Algae], plants->greenery, pass,
+gen 7: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], [Trees], plants->greenery, plants->greenery, use[AI Central], [Heather], [Insects], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Soletta], [Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], use[AI Central], plants->greenery, [Biomass Combustors], [Local Heat Trapping], [Restricted Area], use[Restricted Area], plants->greenery, use[Search For Life], [Mars University], [Caretaker Contract], use[Caretaker Contract], heat->temp, pass,
+terraformed in generation 8, VP 93

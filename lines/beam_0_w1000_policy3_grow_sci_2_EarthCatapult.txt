@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Convoy From Europa], [Import of Advanced GHG], heat->temp, use[Search For Life], [Invention Contest], [Imported GHG], [Business Contacts], [Imported Hydrogen], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], use[AI Central], [Sabotage], [Media Archives], heat->temp, heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Comet], [Asteroid], use[AI Central], [Ice Asteroid], [Algae], plants->greenery, [Miranda Resort], heat->temp, heat->temp, pass,
+gen 5: pass, use[AI Central], [Towing A Comet], [Giant Ice Asteroid], [Kelp Farming], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Protected Valley], [Trees], plants->greenery, use[AI Central], [Bushes], [Insects], pass,
+gen 7: buy, pass, plants->greenery, plants->greenery, plants->greenery, [Farming], plants->greenery, use[AI Central], [Strip Mine], greenery, heat->temp, greenery, [Restricted Area], use[Restricted Area], [Business Network], use[Business Network], heat->temp, [Trans-Neptune Probe], [Magnetic Field Dome], pass,
+terraformed in generation 7, VP 88

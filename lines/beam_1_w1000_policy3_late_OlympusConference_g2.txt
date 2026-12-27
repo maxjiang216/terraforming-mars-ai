@@ -1,0 +1,13 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lava Flows], plants->greenery, pass,
+gen 2: buy, buy, pass, [Olympus Conference], [Mining Area], pass,
+gen 3: buy, pass, [Convoy From Europa], plants->greenery, [Technology Demonstration], [Sponsors], [Investment Loan], [Cartel], pass,
+gen 4: buy, pass, [Ice Asteroid], plants->greenery, asteroid, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Flooding], plants->greenery, [Kelp Farming], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Black Polar Dust], pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, [Mohole Area], plants->greenery, [Business Contacts], [Nitrophilic Moss], [Insects], heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], [Research], [Deep Well Heating], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Bushes], [Invention Contest], pass,
+gen 10: buy, pass, [Robotic Workforce: Mohole Area], [Quantum Extractor], [Mass Converter], heat->temp, heat->temp, [Trees], plants->greenery, pass,
+gen 11: buy, buy, buy, pass, heat->temp, [Soletta], [Mangrove], [Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Anti-Gravity Technology], [Media Archives], [Corporate Stronghold], [Lagrange Observatory], [Trans-Neptune Probe], [Imported GHG], heat->temp, pass,
+terraformed in generation 11, VP 92

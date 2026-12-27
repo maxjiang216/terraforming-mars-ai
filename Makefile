@@ -42,6 +42,19 @@ build/bound: src/bound.cpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp
 build/az: src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp src/cardgame.hpp src/game.hpp | build
 	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -o $@ src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
 
+# The same program under another name, so that rebuilding az does not disturb a training run.
+build/alpha: src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp src/cardgame.hpp src/game.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
+
+# The search with the net on the GPU (libtorch from the project's virtual environment).
+TORCH := $(CURDIR)/.venv/lib/python3.13/site-packages
+build/gpu_net.o: src/gpu_net.cpp src/gpu_net.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -isystem $(TORCH)/torch/include -isystem $(TORCH)/torch/include/torch/csrc/api/include -c -o $@ $<
+build/alpha_gpu: src/az.cpp build/gpu_net.o src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp src/cardgame.hpp src/game.hpp src/gpu_net.hpp
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -DWITH_GPU -o $@ src/az.cpp build/gpu_net.o src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp \
+	  -L$(TORCH)/torch/lib -Wl,--no-as-needed -ltorch -ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -Wl,--as-needed -ldl \
+	  -Wl,-rpath,$(TORCH)/torch/lib -Wl,-rpath,$(TORCH)/nvidia/cu13/lib -Wl,--allow-shlib-undefined
+
 build/trace: tools/trace.cpp $(CARD_DEPS) | build
 	$(CXX) $(CXXFLAGS) -o $@ tools/trace.cpp $(CARD_SRC)
 

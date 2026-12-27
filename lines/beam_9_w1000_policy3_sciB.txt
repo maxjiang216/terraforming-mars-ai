@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Quantum Extractor], pass,
+gen 2: buy, pass, [Mass Converter], pass,
+gen 3: buy, buy, buy, buy, pass, [Technology Demonstration], [Earth Office], [Investment Loan], [Nuclear Zone], [Cartel], pass,
+gen 4: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], heat->temp, heat->temp, [Imported GHG], unmi-tr, [Import of Advanced GHG], heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Big Asteroid], heat->temp, heat->temp, unmi-tr, plants->greenery, [Business Contacts], [Imported Hydrogen], heat->temp, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], [Artificial Lake], heat->temp, heat->temp, plants->greenery, [Media Archives], [Kelp Farming], plants->greenery, unmi-tr, pass,
+gen 8: buy, buy, buy, pass, [Algae], [Trees], plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 9: buy, buy, buy, pass, [Farming], [Bushes], plants->greenery, plants->greenery, [Insects], pass,
+gen 10: buy, buy, buy, buy, pass, [Strip Mine], [Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Plantation], plants->greenery, unmi-tr, use[Search For Life], [Invention Contest], [Tundra Farming], heat->temp, pass,
+terraformed in generation 10, VP 87

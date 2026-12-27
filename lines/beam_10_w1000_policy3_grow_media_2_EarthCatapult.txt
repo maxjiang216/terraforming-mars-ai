@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Convoy From Europa], [Business Contacts], [Flooding], [Technology Demonstration], [Import of Advanced GHG], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Investment Loan], [Ice Asteroid], plants->greenery, [Cartel], pass,
+gen 3: buy, buy, pass, [Big Asteroid], heat->temp, [Towing A Comet], heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Restricted Area], plants->greenery, use[Restricted Area], [Imported Hydrogen], [Imported GHG], [Algae], plants->greenery, heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Lava Flows], [Asteroid], heat->temp, use[Restricted Area], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, [Nitrophilic Moss], use[Restricted Area], [Insects], heat->temp, pass,
+gen 7: buy, buy, pass, [Bushes], plants->greenery, [Protected Valley], use[Restricted Area], [Farming], plants->greenery, plants->greenery, [Heather], pass,
+gen 8: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], use[Restricted Area], [Local Heat Trapping], plants->greenery, [Invention Contest], power-plant, [Large Convoy], [Media Archives], [Open City], power-plant, heat->temp, pass,
+terraformed in generation 8, VP 80

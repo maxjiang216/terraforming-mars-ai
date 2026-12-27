@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Convoy From Europa], [Business Contacts], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [AI Central], use[AI Central], heat->temp, [Imported GHG], heat->temp, plants->greenery, [Flooding], [Asteroid], [Media Archives], [Ice Asteroid], heat->temp, [Miranda Resort], pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Towing A Comet], [Algae], use[AI Central], heat->temp, heat->temp, plants->greenery, [Heather], [Invention Contest], [Bribed Committee], [Nitrophilic Moss], pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, [Acquired Company], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Protected Valley], [Kelp Farming], [Trees], plants->greenery, plants->greenery, use[AI Central], [Plantation], [Insects], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, pass, [Farming], plants->greenery, plants->greenery, [Mohole Area], plants->greenery, use[AI Central], heat->temp, [Robotic Workforce: Mohole Area], [Large Convoy], plants->greenery, [Methane From Titan], [Restricted Area], [Local Heat Trapping], plants->greenery, use[Restricted Area], [Business Network], use[Business Network], [Development Center], use[Development Center], use[Search For Life], [Trans-Neptune Probe], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 7, VP 94

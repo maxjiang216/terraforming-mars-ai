@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, pass, [Inventors' Guild], [Deep Well Heating], [Investment Loan], [Nuclear Zone], use[Inventors' Guild], [Mohole Area], pass,
+gen 2: buy, pass, [Mining Area], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], use[Inventors' Guild], plants->greenery, heat->temp, pass,
+gen 4: buy, pass, [Lava Flows], [Flooding], heat->temp, pass,
+gen 5: pass, [Deimos Down], use[Inventors' Guild], [Artificial Lake], plants->greenery, heat->temp, pass,
+gen 6: buy, buy, pass, [Big Asteroid], [Convoy From Europa], [Kelp Farming], heat->temp, pass,
+gen 7: buy, pass, [Ice Asteroid], [Algae], [Local Heat Trapping], use[Inventors' Guild], [Technology Demonstration], plants->greenery, [Trees], plants->greenery, [Heather], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, use[Inventors' Guild], [Business Contacts], [Bushes], plants->greenery, pass,
+gen 9: buy, pass, [Farming], [Insects], use[Inventors' Guild], plants->greenery, plants->greenery, [Insulation], pass,
+gen 10: buy, buy, pass, [Nitrophilic Moss], plants->greenery, plants->greenery, plants->greenery, [Tundra Farming], greenery, greenery, plants->greenery, use[Inventors' Guild], [Lagrange Observatory], [Invention Contest], [Noctis City], pass,
+terraformed in generation 10, VP 85

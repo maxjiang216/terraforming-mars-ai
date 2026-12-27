@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Release of Inert Gases], [Earth Office], [Nuclear Zone], unmi-tr, [Sponsors], pass,
+gen 2: buy, buy, pass, [Cartel], [Flooding], unmi-tr, pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Investment Loan], [Lava Flows], unmi-tr, [Technology Demonstration], [Business Contacts], [Mining Area], pass,
+gen 4: pass, [Giant Ice Asteroid], plants->greenery, [Invention Contest], [Imported Hydrogen], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], unmi-tr, pass,
+gen 6: buy, buy, buy, pass, [Optimal Aerobraking], [Towing A Comet], [Convoy From Europa], plants->greenery, [Imported GHG], [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], plants->greenery, [Miranda Resort], pass,
+gen 8: buy, buy, buy, pass, [Deimos Down], [Comet], [Trees], heat->temp, plants->greenery, plants->greenery, heat->temp, unmi-tr, pass,
+gen 9: buy, buy, pass, [Bushes], [Protected Valley], [Insects], plants->greenery, greenery, plants->greenery, asteroid, plants->greenery, asteroid, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, [Lichen], plants->greenery, [Large Convoy], [Bribed Committee], power-plant, power-plant, unmi-tr, plants->greenery, plants->greenery, heat->temp, [Noctis City], pass,
+terraformed in generation 10, VP 93

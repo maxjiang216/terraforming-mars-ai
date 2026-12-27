@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: buy, pass, [Giant Ice Asteroid], [Flooding], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, buy, pass, [Viral Enhancers], pass,
+gen 3: pass, [Black Polar Dust], [Kelp Farming], pass,
+gen 4: buy, buy, pass, [Algae], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, plants->greenery, heat->temp, [Grass], plants->greenery, [Insects], pass,
+gen 6: buy, buy, buy, pass, plants->greenery, plants->greenery, [Mohole Area], pass,
+gen 7: pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, plants->greenery, [Technology Demonstration], heat->temp, pass,
+gen 8: pass, [Deimos Down], plants->greenery, [Artificial Lake], plants->greenery, heat->temp, plants->greenery, pass,
+gen 9: buy, pass, [Lava Flows], [Ice Asteroid], plants->greenery, plants->greenery, [Trees], plants->greenery, heat->temp, [Deep Well Heating], pass,
+gen 10: buy, buy, buy, pass, heat->temp, [Farming], [Robotic Workforce: Mohole Area], [Business Contacts], [Invention Contest], [Media Archives], [Heather], plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 80

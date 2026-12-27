@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Lagrange Observatory], [Nuclear Zone], [Olympus Conference], [Mass Converter], [Technology Demonstration], [Investment Loan], [Quantum Extractor], pass,
+gen 2: buy, buy, buy, buy, pass, [Cartel], [Optimal Aerobraking], [Imported GHG], [Import of Advanced GHG], heat->temp, [Business Contacts], [Imported Hydrogen], pass,
+gen 3: buy, pass, [Ice Asteroid], [Nitrophilic Moss], heat->temp, heat->temp, plants->greenery, pass,
+gen 4: buy, pass, [Convoy From Europa], [Towing A Comet], heat->temp, heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Media Archives], aquifer, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Kelp Farming], [Algae], [Bushes], plants->greenery, heat->temp, plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, plants->greenery, greenery, plants->greenery, pass,
+gen 8: buy, buy, pass, [Trees], [Protected Valley], [Insects], pass,
+gen 9: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Invention Contest], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, [Restricted Area], use[Restricted Area], [Anti-Gravity Technology], [Tundra Farming], use[Search For Life], power-plant, heat->temp, pass,
+terraformed in generation 9, VP 88

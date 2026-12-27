@@ -1,0 +1,14 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, pass, [Media Group], [Hired Raiders], [Deep Well Heating], [Technology Demonstration], [Earth Office], [Investment Loan], [Business Contacts], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Imported Hydrogen], [Sponsors], pass,
+gen 3: buy, buy, buy, pass, [Black Polar Dust], plants->greenery, pass,
+gen 4: buy, buy, buy, buy, pass, [Flooding], [Nitrophilic Moss], [Optimal Aerobraking], pass,
+gen 5: buy, buy, buy, buy, pass, heat->temp, [Invention Contest], [Solar Wind Power], [Imported GHG], heat->temp, [Underground City], pass,
+gen 6: buy, buy, buy, buy, pass, heat->temp, pass,
+gen 7: buy, pass, heat->temp, [Mohole Area], plants->greenery, [Aerobraked Ammonia Asteroid], [Grass], pass,
+gen 8: buy, pass, [Deimos Down], [Bushes], heat->temp, heat->temp, pass,
+gen 9: buy, pass, heat->temp, heat->temp, plants->greenery, plants->greenery, [Protected Valley], plants->greenery, greenery, [Breathing Filters], pass,
+gen 10: buy, buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Towing A Comet], heat->temp, heat->temp, pass,
+gen 11: buy, pass, heat->temp, power-plant, greenery, plants->greenery, heat->temp, plants->greenery, [Open City], pass,
+gen 12: buy, buy, buy, pass, greenery, [Mining Area], plants->greenery, [Farming], plants->greenery, [Ice Cap Melting], [Large Convoy], [Algae], pass,
+terraformed in generation 12, VP 81

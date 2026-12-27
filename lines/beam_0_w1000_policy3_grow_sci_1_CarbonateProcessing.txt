@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Investment Loan], [Nuclear Zone], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], heat->temp, heat->temp, pass,
+gen 4: pass, [Media Group], [Anti-Gravity Technology], [Invention Contest], heat->temp, [Asteroid], use[AI Central], heat->temp, [Convoy From Europa], [Media Archives], [Sponsors], [Cartel], [Business Contacts], [Imported Hydrogen], plants->greenery, heat->temp, [Heather], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Comet], [Ice Asteroid], heat->temp, heat->temp, heat->temp, [Bushes], plants->greenery, [Trees], pass,
+gen 6: buy, pass, [Large Convoy], [Nitrogen-Rich Asteroid], plants->greenery, [Kelp Farming], plants->greenery, use[AI Central], [Algae], plants->greenery, heat->temp, [Nitrophilic Moss], pass,
+gen 7: pass, use[AI Central], [Farming], [Protected Valley], plants->greenery, [Insects], plants->greenery, pass,
+gen 8: buy, buy, pass, [Soletta], [Carbonate Processing], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Miranda Resort], greenery, greenery, [Restricted Area], use[Restricted Area], [Solar Wind Power], [Industrial Center], use[Industrial Center], plants->greenery, use[Search For Life], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 8, VP 94

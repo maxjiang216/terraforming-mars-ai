@@ -1,0 +1,9 @@
+corporation: Helion
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Investment Loan], pass,
+gen 2: buy, pass, [Quantum Extractor], [Mass Converter], [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Media Group], [Invention Contest], [Import of Advanced GHG], [Convoy From Europa], [Business Contacts], [Imported GHG], [Ice Asteroid], pass,
+gen 3: buy, buy, buy, pass, [AI Central], [Nuclear Zone], use[AI Central], plants->greenery, [Flooding], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Asteroid], [Big Asteroid], [Giant Ice Asteroid], use[AI Central], [Imported Hydrogen], [Comet], [Restricted Area], use[Restricted Area], [Nitrophilic Moss], plants->greenery, [Heather], pass,
+gen 5: buy, buy, pass, [Kelp Farming], [Nitrogen-Rich Asteroid], use[AI Central], [Algae], use[Restricted Area], plants->greenery, [Cartel], pass,
+gen 6: buy, pass, [Deimos Down], [Lava Flows], heat->temp, use[AI Central], [Bushes], [Trees], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, [Special Design], [Insects], pass,
+gen 7: buy, buy, pass, [Strip Mine], use[AI Central], [Towing A Comet], [Media Archives], heat->temp, heat->temp, [Farming], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], plants->greenery, [Protected Valley], use[Search For Life], [Business Network], use[Business Network], [Industrial Center], [Bribed Committee], asteroid, pass,
+terraformed in generation 7, VP 83

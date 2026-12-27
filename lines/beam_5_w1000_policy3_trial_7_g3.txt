@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Earth Office], [Nuclear Zone], asteroid, pass,
+gen 2: buy, buy, buy, pass, [Sponsors], [Mining Rights], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Media Group], [Flooding], [Technology Demonstration], [Business Contacts], [Investment Loan], [Ice Asteroid], plants->greenery, [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, buy, pass, [Imported Hydrogen], [Mohole Area], plants->greenery, pass,
+gen 5: pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 6: buy, pass, [Lava Flows], [Convoy From Europa], [Kelp Farming], plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, pass, [Towing A Comet], [Algae], plants->greenery, [Insects], [Deep Well Heating], heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], heat->temp, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, pass, [Deimos Down], heat->temp, [Farming], plants->greenery, plants->greenery, [Mangrove], [Trees], pass,
+gen 10: buy, buy, buy, buy, pass, [Soletta], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mining Area], [Heather], [Invention Contest], [Restricted Area], use[Restricted Area], [Noctis City], asteroid, pass,
+terraformed in generation 10, VP 82

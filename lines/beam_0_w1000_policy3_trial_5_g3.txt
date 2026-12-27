@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Convoy From Europa], [Technology Demonstration], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Flooding], pass,
+gen 3: buy, buy, buy, buy, pass, [Standard Technology], [Moss], [Mining Area], pass,
+gen 4: buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Towing A Comet], plants->greenery, [Algae], pass,
+gen 6: buy, pass, [Comet], [Mohole Area], plants->greenery, plants->greenery, [Nitrophilic Moss], heat->temp, [Insects], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Business Contacts], [Grass], plants->greenery, pass,
+gen 8: buy, buy, pass, [Big Asteroid], plants->greenery, [Deimos Down], plants->greenery, [Protected Valley], [Trees], pass,
+gen 9: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, heat->temp, [Farming], [Invention Contest], asteroid, [Lagrange Observatory], [Bushes], asteroid, pass,
+terraformed in generation 9, VP 77

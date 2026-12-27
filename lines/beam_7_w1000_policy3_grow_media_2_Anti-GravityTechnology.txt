@@ -1,0 +1,10 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Flooding], [Business Contacts], [Imported GHG], heat->temp, [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Lava Flows], plants->greenery, [Investment Loan], [Mining Area], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Big Asteroid], [Ice Asteroid], [Cartel], heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], heat->temp, [Bushes], plants->greenery, pass,
+gen 5: buy, pass, [Towing A Comet], [Deimos Down], [Heather], plants->greenery, heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Kelp Farming], [Nitrogen-Rich Asteroid], [Algae], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Farming], [Mangrove], [Trees], [Insects], heat->temp, plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrophilic Moss], plants->greenery, plants->greenery, plants->greenery, [Large Convoy], plants->greenery, [Grass], [Local Heat Trapping], plants->greenery, city, city, pass,
+terraformed in generation 8, VP 85

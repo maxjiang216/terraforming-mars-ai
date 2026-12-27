@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: buy, buy, pass, [Earth Office], [Giant Ice Asteroid], [Investment Loan], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, pass, [Nitrite Reducing Bacteria], [Imported Hydrogen], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Kelp Farming], use[Nitrite Reducing Bacteria (b)], [Imported GHG], heat->temp, pass,
+gen 5: buy, buy, buy, buy, pass, [Algae], plants->greenery, [Nitrophilic Moss], use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, pass, [Ice Asteroid], [Moss], plants->greenery, [Insects], use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, pass, [Deimos Down], plants->greenery, [Artificial Lake], use[Nitrite Reducing Bacteria], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, asteroid, asteroid, [Business Contacts], [Sponsors], use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, pass, [Farming], [Trees], [Cartel], plants->greenery, plants->greenery, asteroid, plants->greenery, use[Nitrite Reducing Bacteria (b)], asteroid, pass,
+gen 10: buy, buy, buy, pass, [Bushes], heat->temp, [Mangrove], [Protected Valley], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 82

@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, pass, [Nuclear Zone], [Earth Office], [Business Contacts], [Mining Rights], [Investment Loan], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Sponsors], pass,
+gen 2: buy, buy, buy, pass, [Import of Advanced GHG], [Business Network], use[Business Network], [Cartel], pass,
+gen 3: pass, [Convoy From Europa], [Imported Hydrogen], plants->greenery, use[Business Network], [Deep Well Heating], heat->temp, heat->temp, pass,
+gen 4: buy, buy, pass, [Comet], heat->temp, use[Business Network], [Flooding], pass,
+gen 5: buy, pass, [Deimos Down], heat->temp, [Artificial Lake], plants->greenery, use[Business Network], [Bushes], pass,
+gen 6: buy, buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, [Mining Area], [Trees], use[Business Network], pass,
+gen 7: buy, pass, [Kelp Farming], plants->greenery, [Algae], heat->temp, greenery, [Commercial District], plants->greenery, use[Business Network], [Insects], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Business Network], [Farming], [Nitrophilic Moss], plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, [Lunar Beam], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, use[Business Network], [Research], [Local Heat Trapping], plants->greenery, power-plant, [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 81

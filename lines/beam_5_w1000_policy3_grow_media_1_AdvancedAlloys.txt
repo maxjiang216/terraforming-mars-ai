@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Business Contacts], [Imported GHG], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Mining Rights], [Investment Loan], [Convoy From Europa], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Flooding], [Imported Hydrogen], plants->greenery, [Lava Flows], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Mohole Area], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 6: buy, pass, [Towing A Comet], [Deimos Down], heat->temp, heat->temp, [Heather], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Bushes], [Nitrogen-Rich Asteroid], plants->greenery, [Insects], heat->temp, pass,
+gen 8: buy, buy, buy, buy, pass, [Protected Valley], [Trees], plants->greenery, plants->greenery, [Local Heat Trapping], [Mangrove], greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Algae], [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, [Invention Contest], [Advanced Alloys], [Large Convoy], [Mining Area], [Research], [Media Archives], [Mass Converter], plants->greenery, [Restricted Area], use[Restricted Area], [Import of Advanced GHG], [Business Network], use[Business Network], [Immigrant City], heat->temp, pass,
+terraformed in generation 9, VP 86

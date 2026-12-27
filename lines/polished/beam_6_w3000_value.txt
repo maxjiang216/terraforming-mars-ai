@@ -1,0 +1,18 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Ice Asteroid], [Towing A Comet], plants->greenery, [Media Group], pass,
+gen 2: buy, buy, buy, pass, [Industrial Microbes], pass,
+gen 3: buy, buy, buy, buy, pass, [Fueled Generators], [Magnetic Field Dome], [Sponsors], pass,
+gen 4: buy, buy, buy, buy, pass, [Imported GHG], [Nuclear Zone], pass,
+gen 5: buy, buy, buy, buy, pass, [Local Heat Trapping], plants->greenery, pass,
+gen 6: buy, buy, buy, buy, pass, [Deep Well Heating], [Power Supply Consortium], [Underground City], pass,
+gen 7: buy, buy, buy, buy, pass, [Research Outpost], [Business Contacts], plants->greenery, [Tropical Resort], pass,
+gen 8: buy, buy, buy, buy, pass, [Medical Lab], [Worms], [Tardigrades], pass,
+gen 9: buy, pass, [Technology Demonstration], power-plant, [GHG Factories], [Insulation], [Mining Area], [Imported Hydrogen], plants->greenery, pass,
+gen 10: buy, buy, pass, [Mohole Area], [Trans-Neptune Probe], [Lightning Harvest], [Corporate Stronghold], [Subterranean Reservoir], [Algae], plants->greenery, pass,
+gen 11: buy, buy, buy, buy, pass, [Gene Repair], power-plant, [Cupola City], plants->greenery, pass,
+gen 12: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Noctis Farming], [Convoy From Europa], plants->greenery, asteroid, pass,
+gen 13: buy, pass, power-plant, [AI Central], use[AI Central], [Giant Ice Asteroid], heat->temp, plants->greenery, asteroid, pass,
+gen 14: buy, pass, use[AI Central], [Lava Flows], asteroid, asteroid, asteroid, [Ice Cap Melting], [Fish], pass,
+gen 15: buy, pass, use[AI Central], [Invention Contest], [Aerobraked Ammonia Asteroid], [Advanced Ecosystems], heat->temp, [Mangrove], [Insects], [Artificial Lake], greenery, pass,
+gen 16: pass, use[AI Central], [Restricted Area], use[Restricted Area], [Quantum Extractor], [Large Convoy], [Cartel], [Asteroid], [Interstellar Colony Ship], sell-card, sell-card, sell-card, plants->greenery, greenery, [Birds], [Carbonate Processing], heat->temp, plants->greenery, plants->greenery, pass,
+terraformed in generation 16, VP 102

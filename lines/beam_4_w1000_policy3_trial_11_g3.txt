@@ -1,0 +1,13 @@
+corporation: Inventrix
+gen 1: buy, pass, [Giant Ice Asteroid], [Flooding], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, pass, [Inventors' Guild], [Nitrophilic Moss], pass,
+gen 4: buy, buy, pass, [Algae], [Convoy From Europa], pass,
+gen 5: buy, pass, [Kelp Farming], plants->greenery, [Heather], plants->greenery, pass,
+gen 6: buy, pass, [Ice Asteroid], plants->greenery, heat->temp, use[Inventors' Guild], [Insects], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, pass,
+gen 8: buy, pass, [Black Polar Dust], [Deimos Down], plants->greenery, plants->greenery, plants->greenery, use[Inventors' Guild], [Technology Demonstration], [Deep Well Heating], pass,
+gen 9: pass, [Towing A Comet], plants->greenery, plants->greenery, heat->temp, asteroid, [Mangrove], [Bushes], plants->greenery, use[Inventors' Guild], pass,
+gen 10: pass, heat->temp, [Farming], [Research], [Quantum Extractor], [Mass Converter], use[Inventors' Guild], pass,
+gen 11: buy, buy, buy, buy, pass, [Trees], asteroid, [Grass], sell-card, [Imported GHG], heat->temp, [Business Contacts], [Hired Raiders], [Invention Contest], plants->greenery, use[Inventors' Guild], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Corporate Stronghold], plants->greenery, [Asteroid], pass,
+terraformed in generation 11, VP 83

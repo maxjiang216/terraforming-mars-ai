@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Deep Well Heating], [Nuclear Zone], [Technology Demonstration], [Mohole Area], [Carbonate Processing], pass,
+gen 2: buy, buy, buy, pass, [Extreme-Cold Fungus], [Mining Area], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 3: buy, pass, [Flooding], [Convoy From Europa], plants->greenery, [Robotic Workforce: Mohole Area], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 4: buy, pass, [Lava Flows], use[Extreme-Cold Fungus], [Investment Loan], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, heat->temp, use[Extreme-Cold Fungus], heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Artificial Lake], [Kelp Farming], heat->temp, plants->greenery, use[Extreme-Cold Fungus], [Heather], pass,
+gen 7: buy, pass, [Ice Asteroid], heat->temp, heat->temp, [Trees], use[Extreme-Cold Fungus], [Bushes], plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Business Contacts], [Algae], plants->greenery, [Insects], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 9: buy, pass, plants->greenery, greenery, plants->greenery, greenery, plants->greenery, [Farming], use[Extreme-Cold Fungus], pass,
+gen 10: buy, buy, pass, [Nitrophilic Moss], [Restricted Area], plants->greenery, plants->greenery, plants->greenery, use[Extreme-Cold Fungus], use[Restricted Area], [Invention Contest], [Tundra Farming], plants->greenery, city, heat->temp, pass,
+terraformed in generation 10, VP 84

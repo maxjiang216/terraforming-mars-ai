@@ -1,0 +1,10 @@
+corporation: Inventrix
+gen 1: buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Convoy From Europa], [Technology Demonstration], [Imported Hydrogen], [Business Contacts], [Sponsors], plants->greenery, [Cartel], heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Comet], [Imported GHG], [Algae], heat->temp, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], [Flooding], heat->temp, plants->greenery, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Bushes], [Investment Loan], [Restricted Area], use[Restricted Area], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Restricted Area], [Kelp Farming], pass,
+gen 6: buy, buy, pass, [Lava Flows], [Trees], use[Restricted Area], [Insects], plants->greenery, plants->greenery, plants->greenery, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Deimos Down], plants->greenery, [Mohole Area], use[Restricted Area], plants->greenery, plants->greenery, [Local Heat Trapping], [Robotic Workforce: Mohole Area], [Farming], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Viral Enhancers], [Quantum Extractor], [Mass Converter], plants->greenery, plants->greenery, plants->greenery, heat->temp, use[Restricted Area], [AI Central], use[AI Central], [Invention Contest], [Import of Advanced GHG], [Research], [Media Archives], [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 8, VP 82

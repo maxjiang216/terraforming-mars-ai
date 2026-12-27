@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Convoy From Europa], [Import of Advanced GHG], heat->temp, [Invention Contest], use[Search For Life], [Imported GHG], [Business Contacts], [Imported Hydrogen], heat->temp, [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [AI Central], heat->temp, heat->temp, [Cartel], use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Comet], [Media Archives], [Ice Asteroid], use[AI Central], [Algae], plants->greenery, [Miranda Resort], heat->temp, heat->temp, pass,
+gen 5: pass, use[AI Central], [Towing A Comet], [Giant Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, heat->temp, heat->temp, [Heather], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, heat->temp, use[AI Central], [Trees], [Large Convoy], plants->greenery, [Farming], [Insects], pass,
+gen 7: buy, buy, buy, pass, [Bushes], [Strip Mine], [Mining Rights], plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Protected Valley], [Local Heat Trapping], [Restricted Area], plants->greenery, use[Restricted Area], [Trans-Neptune Probe], [Corporate Stronghold], heat->temp, pass,
+terraformed in generation 7, VP 90

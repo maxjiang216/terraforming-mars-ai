@@ -1,0 +1,18 @@
+corporation: PhoboLog
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Convoy From Europa], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, pass, [ArchaeBacteria], asteroid, pass,
+gen 3: buy, pass, [Nitrophilic Moss], asteroid, pass,
+gen 4: buy, pass, [Arctic Algae], asteroid, pass,
+gen 5: pass, asteroid, pass,
+gen 6: buy, pass, heat->temp, asteroid, [Bushes], plants->greenery, pass,
+gen 7: buy, pass, [Martian Rails], asteroid, plants->greenery, pass,
+gen 8: pass, asteroid, asteroid, plants->greenery, aquifer, pass,
+gen 9: pass, asteroid, aquifer, plants->greenery, plants->greenery, pass,
+gen 10: buy, pass, [Trans-Neptune Probe], aquifer, aquifer, plants->greenery, heat->temp, [Insects], plants->greenery, [Windmills], pass,
+gen 11: pass, asteroid, asteroid, plants->greenery, asteroid, pass,
+gen 12: buy, pass, [Nitrogen-Rich Asteroid], aquifer, plants->greenery, pass,
+gen 13: pass, plants->greenery, plants->greenery, city, power-plant, city, pass,
+gen 14: pass, plants->greenery, power-plant, pass,
+gen 15: buy, buy, pass, [Kelp Farming], [Trees], power-plant, power-plant, power-plant, power-plant, power-plant, city, pass,
+gen 16: buy, pass, [Farming], power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, [Tundra Farming], pass,
+terraformed in generation 16, VP 97

@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Aquifer Pumping], [Investment Loan], [Nuclear Zone], [Sponsors], unmi-tr, pass,
+gen 2: buy, pass, [Cartel], use[Aquifer Pumping], unmi-tr, pass,
+gen 3: buy, pass, [Flooding], use[Aquifer Pumping], plants->greenery, unmi-tr, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], unmi-tr, pass,
+gen 5: buy, buy, pass, [Algae], use[Aquifer Pumping], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Black Polar Dust], use[Aquifer Pumping], [Kelp Farming], plants->greenery, unmi-tr, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Local Heat Trapping], plants->greenery, [Mineral Deposit], unmi-tr, use[Aquifer Pumping], pass,
+gen 8: buy, buy, pass, [Deimos Down], plants->greenery, [Technology Demonstration], [Mohole Area], plants->greenery, [Insects], pass,
+gen 9: buy, buy, pass, plants->greenery, plants->greenery, [Lava Flows], heat->temp, asteroid, [Trees], unmi-tr, pass,
+gen 10: buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, asteroid, heat->temp, asteroid, [Mangrove], unmi-tr, [Farming], pass,
+gen 11: buy, buy, pass, plants->greenery, plants->greenery, heat->temp, plants->greenery, [Business Contacts], [Tundra Farming], [Bushes], [Restricted Area], use[Restricted Area], [Invention Contest], unmi-tr, power-plant, [Business Network], use[Business Network], [Corporate Stronghold], asteroid, pass,
+terraformed in generation 11, VP 91

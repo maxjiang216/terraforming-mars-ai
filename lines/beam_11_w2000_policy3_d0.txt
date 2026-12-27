@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Convoy From Europa], [Business Contacts], [Invention Contest], [Nuclear Zone], plants->greenery, [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, pass, [Flooding], [Ice Asteroid], plants->greenery, [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, pass, [Algae], [Technology Demonstration], [Imported Hydrogen], [Investment Loan], [Kelp Farming], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Moss], plants->greenery, pass,
+gen 6: buy, pass, [Big Asteroid], [Comet], [Bushes], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 7: buy, buy, pass, plants->greenery, plants->greenery, [Deimos Down], [Protected Valley], [Trees], plants->greenery, pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, [Farming], [Local Heat Trapping], plants->greenery, asteroid, asteroid, pass,
+terraformed in generation 8, VP 76

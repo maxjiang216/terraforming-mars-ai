@@ -1,0 +1,12 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Investment Loan], [Cartel], unmi-tr, pass,
+gen 2: buy, buy, pass, [Lagrange Observatory], [Quantum Extractor], pass,
+gen 3: buy, buy, pass, [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Import of Advanced GHG], pass,
+gen 4: buy, pass, [Convoy From Europa], heat->temp, [Ice Asteroid], heat->temp, plants->greenery, unmi-tr, pass,
+gen 5: buy, buy, buy, pass, [Big Asteroid], heat->temp, [Imported Hydrogen], [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Flooding], heat->temp, pass,
+gen 7: buy, pass, heat->temp, [Algae], [Kelp Farming], [Trees], plants->greenery, plants->greenery, unmi-tr, heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], unmi-tr, [Bushes], plants->greenery, heat->temp, [Heather], plants->greenery, pass,
+gen 9: buy, buy, pass, [Farming], plants->greenery, [Insects], pass,
+gen 10: buy, buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, [Soletta], [Large Convoy], use[Search For Life], [Business Contacts], [Media Archives], unmi-tr, [Olympus Conference], [Invention Contest], sell-card, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Local Heat Trapping], pass,
+terraformed in generation 10, VP 91

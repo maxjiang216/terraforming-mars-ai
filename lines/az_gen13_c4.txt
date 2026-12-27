@@ -1,0 +1,15 @@
+corporation: Inventrix
+gen 1: pass, [Giant Ice Asteroid], [Nuclear Zone], pass,
+gen 2: buy, pass, [Black Polar Dust], plants->greenery, [Algae], pass,
+gen 3: buy, buy, pass, [Flooding], [Nitrophilic Moss], pass,
+gen 4: buy, buy, pass, [Research], [Investment Loan], [Titanium Mine], pass,
+gen 5: buy, pass, [Invention Contest], [Kelp Farming], sell-card, plants->greenery, heat->temp, pass,
+gen 6: buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 7: buy, buy, pass, plants->greenery, [Insects], plants->greenery, [Lava Flows], plants->greenery, pass,
+gen 8: buy, pass, [Optimal Aerobraking], plants->greenery, plants->greenery, asteroid, asteroid, heat->temp, pass,
+gen 9: buy, buy, pass, [Trees], [Lunar Beam], plants->greenery, plants->greenery, heat->temp, pass,
+gen 10: buy, pass, [Grass], plants->greenery, plants->greenery, plants->greenery, heat->temp, asteroid, asteroid, asteroid, pass,
+gen 11: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Mining Expedition], [Comet], aquifer, aquifer, [Mining Area], [Business Contacts], [Earth Office], [Cartel], pass,
+gen 12: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Deimos Down], [Technology Demonstration], [Carbonate Processing], [Deep Well Heating], pass,
+gen 13: buy, buy, buy, pass, plants->greenery, plants->greenery, [Ice Asteroid], [Bushes], [Mine], [Commercial District], [Convoy From Europa], [Local Heat Trapping], plants->greenery, [Ice Cap Melting], pass,
+terraformed in generation 13, VP 85

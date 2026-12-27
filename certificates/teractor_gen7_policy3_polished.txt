@@ -1,0 +1,109 @@
+g1 buy                          M€ 57 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 1  
+g1 buy                          M€ 54 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 2  
+g1 buy                          M€ 51 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 3  
+g1 pass                         M€ 51 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 3  
+g1 [Earth Office]               M€ 51 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 2  
+g1 [Media Group]                M€ 51 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 1  
+g1 [Technology Demonstration]   M€ 49 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 2  
+g1 [Invention Contest]          M€ 50 st 0 ti 0 pl  0 he  0 | -30C O2  0 oc 0 TR 14 hand 2  
+g1 [Convoy From Europa]         M€ 38 st 0 ti 0 pl  2 he  0 | -30C O2  0 oc 1 TR 15 hand 2 ocean at 29 (wpp) 
+g1 [Business Contacts]          M€ 40 st 0 ti 0 pl  2 he  0 | -30C O2  0 oc 1 TR 15 hand 3  
+g1 [Giant Ice Asteroid]         M€ 11 st 0 ti 0 pl  6 he  0 | -26C O2  0 oc 3 TR 19 hand 2 ocean at 30 (wpp), ocean at 31 (wpp) 
+g1 [Nuclear Zone]               M€ 11 st 0 ti 0 pl  8 he  0 | -22C O2  0 oc 3 TR 21 hand 1 special at 22 (pp) 
+g1 [Cartel]                     M€  9 st 0 ti 0 pl  8 he  0 | -22C O2  0 oc 3 TR 21 hand 0  
+g1 plants->greenery             M€ 13 st 0 ti 0 pl  1 he  0 | -22C O2  1 oc 3 TR 22 hand 0 greenery at 21 (p) 
+g2 pass                         M€ 40 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 0  
+g2 buy                          M€ 37 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 1  
+g2 buy                          M€ 34 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 2  
+g2 buy                          M€ 31 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 3  
+g2 buy                          M€ 28 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 4  
+g2 pass                         M€ 28 st 0 ti 0 pl  1 he  1 | -22C O2  1 oc 3 TR 22 hand 4  
+g2 [Flooding]                   M€ 24 st 0 ti 0 pl  3 he  1 | -22C O2  1 oc 4 TR 23 hand 3 ocean at 25 (wpp) 
+g2 [Lava Flows]                 M€  9 st 0 ti 0 pl  5 he  1 | -18C O2  1 oc 4 TR 25 hand 2 special at 26 (vpp) 
+g2 [Sponsors]                   M€  9 st 0 ti 0 pl  5 he  1 | -18C O2  1 oc 4 TR 25 hand 1  
+g3 pass                         M€ 41 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 1  
+g3 buy                          M€ 38 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 2  
+g3 buy                          M€ 35 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 3  
+g3 buy                          M€ 32 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 4  
+g3 buy                          M€ 29 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 5  
+g3 pass                         M€ 29 st 0 ti 0 pl  5 he  3 | -18C O2  1 oc 4 TR 25 hand 5  
+g3 [Ice Asteroid]               M€ 13 st 0 ti 0 pl  7 he  3 | -18C O2  1 oc 6 TR 27 hand 4 ocean at 40 (wp), ocean at 41 (wp) 
+g3 [Restricted Area]            M€  8 st 0 ti 0 pl  9 he  3 | -18C O2  1 oc 6 TR 27 hand 3 special at 32 (pp) 
+g3 use[Restricted Area]         M€  6 st 0 ti 0 pl  9 he  3 | -18C O2  1 oc 6 TR 27 hand 4  
+g3 [Investment Loan]            M€ 19 st 0 ti 0 pl  9 he  3 | -18C O2  1 oc 6 TR 27 hand 3  
+g3 [Mining Area]                M€ 15 st 0 ti 1 pl 10 he  3 | -18C O2  1 oc 6 TR 27 hand 2 special at 18 (vpt) 
+g3 [Imported Hydrogen]          M€ 13 st 0 ti 0 pl 14 he  3 | -18C O2  1 oc 7 TR 28 hand 1 ocean at 42 (wp) 
+g3 plants->greenery             M€ 19 st 0 ti 0 pl  8 he  3 | -18C O2  2 oc 7 TR 29 hand 1 greenery at 33 (pp) 
+g3 [Kelp Farming]               M€  2 st 0 ti 0 pl 10 he  3 | -18C O2  2 oc 7 TR 29 hand 0  
+g3 plants->greenery             M€  6 st 0 ti 0 pl  4 he  3 | -18C O2  3 oc 7 TR 30 hand 0 greenery at 34 (pp) 
+g4 pass                         M€ 44 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 0  
+g4 buy                          M€ 41 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 1  
+g4 buy                          M€ 38 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 2  
+g4 buy                          M€ 35 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 3  
+g4 buy                          M€ 32 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 4  
+g4 pass                         M€ 32 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 4  
+g4 use[Restricted Area]         M€ 30 st 0 ti 1 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 5  
+g4 [Optimal Aerobraking]        M€ 26 st 0 ti 0 pl  7 he  5 | -18C O2  3 oc 7 TR 30 hand 4  
+g4 [Import of Advanced GHG]     M€ 29 st 0 ti 0 pl  7 he  8 | -18C O2  3 oc 7 TR 30 hand 3  
+g4 [Imported GHG]               M€ 34 st 0 ti 0 pl  7 he 14 | -18C O2  3 oc 7 TR 30 hand 2  
+g4 [Algae]                      M€ 24 st 0 ti 0 pl  8 he 14 | -18C O2  3 oc 7 TR 30 hand 1  
+g4 plants->greenery             M€ 24 st 0 ti 0 pl  2 he 14 | -18C O2  4 oc 7 TR 31 hand 1 greenery at 27 (pp) 
+g4 [Nitrophilic Moss]           M€ 16 st 0 ti 0 pl  0 he 14 | -18C O2  4 oc 7 TR 31 hand 0  
+g4 heat->temp                   M€ 16 st 0 ti 0 pl  0 he  6 | -16C O2  4 oc 7 TR 32 hand 0  
+g5 pass                         M€ 56 st 0 ti 1 pl  7 he 11 | -16C O2  4 oc 7 TR 32 hand 0  
+g5 buy                          M€ 53 st 0 ti 1 pl  7 he 11 | -16C O2  4 oc 7 TR 32 hand 1  
+g5 pass                         M€ 53 st 0 ti 1 pl  7 he 11 | -16C O2  4 oc 7 TR 32 hand 1  
+g5 use[Restricted Area]         M€ 51 st 0 ti 1 pl  7 he 11 | -16C O2  4 oc 7 TR 32 hand 2  
+g5 [Bribed Committee]           M€ 53 st 0 ti 1 pl  7 he 11 | -16C O2  4 oc 7 TR 34 hand 1  
+g5 [Comet]                      M€ 41 st 0 ti 0 pl  7 he 14 | -14C O2  4 oc 8 TR 36 hand 2 ocean at 10 (wcc) 
+g5 [Nitrogen-Rich Asteroid]     M€ 16 st 0 ti 0 pl  7 he 17 | -12C O2  4 oc 8 TR 39 hand 1  
+g5 heat->temp                   M€ 16 st 0 ti 0 pl  7 he  9 | -10C O2  4 oc 8 TR 40 hand 1  
+g5 [Bushes]                     M€  6 st 0 ti 0 pl  9 he  9 | -10C O2  4 oc 8 TR 40 hand 0  
+g5 heat->temp                   M€  6 st 0 ti 0 pl  9 he  1 |  -8C O2  4 oc 8 TR 41 hand 0  
+g5 plants->greenery             M€  6 st 0 ti 0 pl  3 he  1 |  -8C O2  5 oc 8 TR 42 hand 0 greenery at 36 (pp) 
+g6 pass                         M€ 56 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 0  
+g6 buy                          M€ 53 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 1  
+g6 buy                          M€ 50 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 2  
+g6 buy                          M€ 47 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 3  
+g6 pass                         M€ 47 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 3  
+g6 use[Restricted Area]         M€ 45 st 0 ti 1 pl 16 he  6 |  -8C O2  5 oc 8 TR 42 hand 4  
+g6 [Big Asteroid]               M€ 27 st 0 ti 4 pl 16 he  9 |  -4C O2  5 oc 8 TR 44 hand 3  
+g6 [Towing A Comet]             M€ 24 st 0 ti 0 pl 18 he 12 |  -4C O2  6 oc 9 TR 46 hand 2 ocean at 4 (w) 
+g6 [Trees]                      M€ 11 st 0 ti 0 pl 19 he 12 |  -4C O2  6 oc 9 TR 46 hand 1  
+g6 [Insects]                    M€  2 st 0 ti 0 pl 19 he 12 |  -4C O2  6 oc 9 TR 46 hand 0  
+g6 heat->temp                   M€  2 st 0 ti 0 pl 19 he  4 |  -2C O2  6 oc 9 TR 47 hand 0  
+g6 plants->greenery             M€  4 st 0 ti 0 pl 12 he  4 |  -2C O2  7 oc 9 TR 48 hand 0 greenery at 20 (p) 
+g6 plants->greenery             M€  6 st 0 ti 0 pl  5 he  4 |  +0C O2  8 oc 9 TR 50 hand 0 greenery at 37 (p) !ocean wasted
+g7 pass                         M€ 64 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 0  
+g7 buy                          M€ 61 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 1  
+g7 buy                          M€ 58 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 2  
+g7 buy                          M€ 55 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 3  
+g7 buy                          M€ 52 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 4  
+g7 pass                         M€ 52 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 4  
+g7 use[Restricted Area]         M€ 50 st 0 ti 1 pl 26 he  9 |  +0C O2  8 oc 9 TR 50 hand 5  
+g7 [Local Heat Trapping]        M€ 52 st 0 ti 1 pl 30 he  4 |  +0C O2  8 oc 9 TR 50 hand 4  
+g7 [Imported Nitrogen]          M€ 44 st 0 ti 0 pl 34 he  7 |  +0C O2  8 oc 9 TR 51 hand 3  
+g7 [Deimos Down]                M€ 19 st 4 ti 0 pl 34 he 10 |  +6C O2  8 oc 9 TR 54 hand 2  
+g7 [Farming]                    M€  3 st 4 ti 0 pl 36 he 10 |  +6C O2  8 oc 9 TR 54 hand 1  
+g7 plants->greenery             M€  7 st 4 ti 0 pl 29 he 10 |  +6C O2  9 oc 9 TR 55 hand 1 greenery at 38 (p) 
+g7 plants->greenery             M€ 13 st 4 ti 0 pl 22 he 10 |  +6C O2 10 oc 9 TR 56 hand 1 greenery at 39 (p) 
+g7 plants->greenery             M€ 15 st 4 ti 0 pl 15 he 10 |  +6C O2 11 oc 9 TR 57 hand 1 greenery at 23 (p) 
+g7 plants->greenery             M€ 17 st 4 ti 0 pl  8 he 10 |  +6C O2 12 oc 9 TR 58 hand 1 greenery at 24 (p) 
+g7 plants->greenery             M€ 21 st 5 ti 0 pl  0 he 10 |  +6C O2 13 oc 9 TR 59 hand 1 greenery at 17 (s) 
+g7 [Mangrove]                   M€ 11 st 5 ti 0 pl  0 he 10 |  +6C O2 14 oc 9 TR 60 hand 1 greenery at 3 (wc) 
+g7 [Tropical Resort]            M€  8 st 0 ti 0 pl  0 he 10 |  +6C O2 14 oc 9 TR 60 hand 0  
+g7 heat->temp                   M€  8 st 0 ti 0 pl  0 he  2 |  +8C O2 14 oc 9 TR 61 hand 0  
+g8 pass                         M€ 82 st 0 ti 1 pl 23 he  5 |  +8C O2 14 oc 9 TR 61 hand 0  
+deal replayed from the fixed deck order
+after the end: greenery at 19 (p), plants left 16
+after the end: greenery at 35 (p), plants left 9
+after the end: greenery at 2 (-), plants left 1
+VP 79
+
+not in card list: none
+setup discards: Indentured Workers, Dust Seals, Fueled Generators, Micro-Mills
+deck used: 56 of 208 cards
+deck order after setup (- = any other card):
+  Earth Office, Media Group, Technology Demonstration, -, -, -, -, -, -, -, Invention Contest, Convoy From Europa, Business Contacts, -, -, Giant Ice Asteroid, Nuclear Zone, Cartel, -, -, Flooding, Lava Flows, Sponsors, Ice Asteroid, Restricted Area, Investment Loan, Mining Area, Imported Hydrogen, Kelp Farming, Optimal Aerobraking, Import of Advanced GHG, Imported GHG, Algae, Nitrophilic Moss, Bribed Committee, -, -, -, Comet, Nitrogen-Rich Asteroid, Bushes, Big Asteroid, Towing A Comet, Trees, -, Insects, Local Heat Trapping, Imported Nitrogen, Deimos Down, Farming, Mangrove, Tropical Resort
+
+RESULT: OK, terraformed in generation 7

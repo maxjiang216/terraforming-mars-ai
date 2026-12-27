@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Investment Loan], [Lava Flows], pass,
+gen 2: buy, pass, [Lightning Harvest], pass,
+gen 3: buy, pass, [AI Central], use[AI Central], pass,
+gen 4: pass, use[AI Central], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], heat->temp, [Imported GHG], heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Convoy From Europa], use[AI Central], heat->temp, plants->greenery, [Nitrophilic Moss], pass,
+gen 6: pass, [Giant Ice Asteroid], heat->temp, [Cartel], heat->temp, use[AI Central], pass,
+gen 7: pass, [Big Asteroid], [Artificial Lake], heat->temp, heat->temp, use[AI Central], [Towing A Comet], plants->greenery, [Trees], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Kelp Farming], [Algae], heat->temp, heat->temp, [Bushes], use[AI Central], plants->greenery, [Grass], plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, pass, [Farming], [Giant Space Mirror], [Mohole Area], use[AI Central], [Heather], plants->greenery, [Robotic Workforce: Mohole Area], pass,
+gen 10: buy, buy, buy, buy, pass, [Methane From Titan], [Miranda Resort], [Satellites], [Invention Contest], [Local Heat Trapping], use[AI Central], [Media Archives], use[Search For Life], [Business Contacts], sell-card, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mangrove], plants->greenery, plants->greenery, pass,
+terraformed in generation 10, VP 85

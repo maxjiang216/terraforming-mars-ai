@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Mining Rights], pass,
+gen 2: pass, [Quantum Extractor], pass,
+gen 3: buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Mass Converter], [Import of Advanced GHG], pass,
+gen 4: buy, buy, pass, [Nuclear Zone], heat->temp, pass,
+gen 5: buy, pass, [Ice Asteroid], [Protected Valley], plants->greenery, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 7: buy, buy, pass, [Towing A Comet], [Convoy From Europa], heat->temp, heat->temp, heat->temp, [Artificial Lake], plants->greenery, [Kelp Farming], pass,
+gen 8: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Bushes], [Trees], plants->greenery, [Insects], heat->temp, heat->temp, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Farming], [Mangrove], plants->greenery, plants->greenery, plants->greenery, [Mining Area], plants->greenery, [Business Contacts], [Grass], [Invention Contest], greenery, use[Search For Life], [Local Heat Trapping], plants->greenery, heat->temp, pass,
+terraformed in generation 10, VP 83

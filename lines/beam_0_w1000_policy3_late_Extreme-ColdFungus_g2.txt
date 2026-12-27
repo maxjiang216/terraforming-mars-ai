@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, buy, buy, pass, [Extreme-Cold Fungus], [Earth Office], [Investment Loan], [Technology Demonstration], use[Extreme-Cold Fungus], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, pass, [Lava Flows], use[Extreme-Cold Fungus], [Mining Area], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 5: buy, buy, pass, [Convoy From Europa], [Mohole Area], plants->greenery, [Imported Hydrogen], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Comet], heat->temp, use[Extreme-Cold Fungus], plants->greenery, [Heather], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Business Contacts], [Moss], [Insects], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 8: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, [Protected Valley], [Trees], use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, [Big Asteroid], plants->greenery, greenery, plants->greenery, plants->greenery, greenery, asteroid, [Invention Contest], use[Extreme-Cold Fungus], [Imported GHG], heat->temp, pass,
+terraformed in generation 9, VP 73

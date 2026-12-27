@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], sell-card, [Media Group], [Investment Loan], [Nuclear Zone], [Technology Demonstration], [Mineral Deposit], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, [Optimal Aerobraking], [Imported GHG], [Import of Advanced GHG], [Asteroid], [Convoy From Europa], heat->temp, heat->temp, pass,
+gen 4: pass, [Anti-Gravity Technology], use[AI Central], [Ice Asteroid], plants->greenery, heat->temp, heat->temp, [Business Contacts], [Big Asteroid], use[Search For Life], [Invention Contest], [Bushes], [Comet], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[AI Central], [Kelp Farming], [Imported Hydrogen], plants->greenery, plants->greenery, heat->temp, [Media Archives], [Large Convoy], heat->temp, [Farming], plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Trees], use[AI Central], [Algae], plants->greenery, [Mangrove], [Insects], pass,
+gen 7: buy, buy, buy, buy, pass, plants->greenery, [Methane From Titan], [Mohole Area], [Aerobraked Ammonia Asteroid], use[AI Central], [Miranda Resort], [Local Heat Trapping], [Robotic Workforce: Mohole Area], pass,
+gen 8: buy, buy, buy, buy, pass, [Beam From A Thorium Asteroid], [Soletta], [Bribed Committee], [Solar Wind Power], [Satellites], use[AI Central], [Mining Area], [Business Network], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Business Network], plants->greenery, [Restricted Area], use[Restricted Area], [Trans-Neptune Probe], [Rad-Chem Factory], pass,
+terraformed in generation 8, VP 99

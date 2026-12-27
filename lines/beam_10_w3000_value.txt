@@ -1,0 +1,16 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, buy, pass, [Media Group], [Earth Office], [Technology Demonstration], [Investment Loan], [Invention Contest], [Nuclear Zone], [Deep Well Heating], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Black Polar Dust], [Imported GHG], pass,
+gen 3: buy, buy, buy, pass, heat->temp, [Industrial Microbes], pass,
+gen 4: buy, buy, buy, buy, pass, heat->temp, [Hired Raiders], [Business Contacts], [Underground City], pass,
+gen 5: buy, buy, buy, buy, pass, heat->temp, [Mining Area], [Imported Hydrogen], plants->greenery, [Mohole Area], [Insulation], pass,
+gen 6: buy, buy, buy, buy, pass, greenery, pass,
+gen 7: buy, buy, buy, buy, pass, [Towing A Comet], plants->greenery, greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Protected Valley], plants->greenery, pass,
+gen 9: buy, pass, [Aerobraked Ammonia Asteroid], [Breathing Filters], [Tropical Resort], pass,
+gen 10: buy, buy, buy, buy, pass, asteroid, asteroid, [Eos Chasma National Park], plants->greenery, [Bushes], pass,
+gen 11: buy, buy, buy, pass, [Ice Asteroid], aquifer, plants->greenery, [Flooding], greenery, pass,
+gen 12: buy, pass, plants->greenery, greenery, power-plant, [Open City], plants->greenery, [Birds], [Advanced Ecosystems], pass,
+gen 13: buy, buy, pass, greenery, power-plant, [Carbonate Processing], aquifer, [Giant Ice Asteroid], pass,
+gen 14: buy, buy, pass, heat->temp, asteroid, asteroid, asteroid, [Ice Cap Melting], [Lava Flows], asteroid, pass,
+terraformed in generation 14, VP 83

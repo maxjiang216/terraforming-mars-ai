@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: buy, buy, pass, [Earth Office], [Giant Ice Asteroid], [Investment Loan], [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], [Algae], pass,
+gen 3: buy, buy, buy, pass, [Sponsors], [Cartel], [Business Contacts], use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, [Black Polar Dust], [Nitrophilic Moss], plants->greenery, use[Extreme-Cold Fungus], [Moss], pass,
+gen 5: buy, pass, [Kelp Farming], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[Extreme-Cold Fungus], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, pass, [Ice Asteroid], [Convoy From Europa], plants->greenery, [Insects], plants->greenery, plants->greenery, heat->temp, use[Extreme-Cold Fungus], pass,
+gen 8: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, [Trees], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, [Optimal Aerobraking], [Lava Flows], plants->greenery, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Technology Demonstration], [Big Asteroid], [Mining Area], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 10: buy, buy, buy, pass, [Farming], [Bushes], plants->greenery, [Large Convoy], heat->temp, use[Extreme-Cold Fungus], [Media Archives], plants->greenery, [Tundra Farming], plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 84

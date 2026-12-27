@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], [Imported GHG], heat->temp, [Invention Contest], [Asteroid], [Convoy From Europa], heat->temp, pass,
+gen 3: pass, [AI Central], use[AI Central], heat->temp, heat->temp, pass,
+gen 4: pass, [Anti-Gravity Technology], [Business Contacts], [Imported Hydrogen], [Media Archives], use[AI Central], [Nuclear Zone], [Cartel], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: pass, [Ice Asteroid], use[AI Central], [Giant Ice Asteroid], heat->temp, heat->temp, plants->greenery, [Algae], pass,
+gen 6: buy, buy, pass, [Big Asteroid], [Towing A Comet], [Kelp Farming], plants->greenery, [Permafrost Extraction], use[AI Central], [Trees], heat->temp, heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], [Mohole Area], [Farming], use[AI Central], plants->greenery, [Bushes], plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Methane From Titan], [Robotic Workforce: Mohole Area], plants->greenery, [Giant Space Mirror], [Biomass Combustors], use[AI Central], [Miranda Resort], [Satellites], pass,
+gen 9: buy, buy, buy, pass, [Soletta], [Beam From A Thorium Asteroid], [Carbonate Processing], use[AI Central], [Restricted Area], [Local Heat Trapping], use[Restricted Area], [Mineral Deposit], use[Search For Life], [Noctis Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 9, VP 90

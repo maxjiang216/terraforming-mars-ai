@@ -1,0 +1,15 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nuclear Zone], pass,
+gen 2: buy, pass, [Fueled Generators], pass,
+gen 3: pass, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, power-plant, plants->greenery, pass,
+gen 5: buy, buy, buy, buy, pass, [Lava Flows], [Investment Loan], [Mining Area], pass,
+gen 6: buy, pass, [Towing A Comet], [Convoy From Europa], plants->greenery, plants->greenery, [Algae], pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Insects], heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, asteroid, plants->greenery, heat->temp, pass,
+gen 10: buy, pass, [Black Polar Dust], asteroid, [Mohole Area], plants->greenery, plants->greenery, [Technology Demonstration], [Magnetic Field Dome], plants->greenery, asteroid, [Local Heat Trapping], plants->greenery, pass,
+gen 11: buy, buy, buy, pass, plants->greenery, plants->greenery, heat->temp, [Nitrophilic Moss], asteroid, asteroid, [Deep Well Heating], pass,
+gen 12: buy, buy, pass, plants->greenery, plants->greenery, [Optimal Aerobraking], greenery, [Farming], greenery, pass,
+gen 13: buy, buy, pass, [Peroxide Power], plants->greenery, plants->greenery, plants->greenery, [Flooding], [Artificial Lake], [Mangrove], [Business Contacts], [Invention Contest], sell-card, sell-card, [Carbonate Processing], [Energy Tapping], pass,
+terraformed in generation 13, VP 87

@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Regolith Eaters], [Black Polar Dust], use[Regolith Eaters], pass,
+gen 2: buy, buy, pass, [Flooding], [Nuclear Zone], use[Regolith Eaters], pass,
+gen 3: buy, pass, [Lava Flows], plants->greenery, heat->temp, use[Regolith Eaters], pass,
+gen 4: buy, buy, pass, [Mohole Area], [Mining Area], use[Regolith Eaters], pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Moss], use[Regolith Eaters], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], use[Regolith Eaters], [Kelp Farming], plants->greenery, pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 8: buy, buy, pass, [Towing A Comet], [Insects], plants->greenery, plants->greenery, heat->temp, heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], [Trees], heat->temp, plants->greenery, [Artificial Lake], plants->greenery, use[Regolith Eaters], [Nitrophilic Moss], pass,
+gen 10: buy, buy, pass, [Big Asteroid], plants->greenery, plants->greenery, plants->greenery, [Business Contacts], heat->temp, [Bushes], [Technology Demonstration], [Earth Office], [Research], [Investment Loan], [Mangrove], use[Regolith Eaters], [Asteroid], pass,
+terraformed in generation 10, VP 74

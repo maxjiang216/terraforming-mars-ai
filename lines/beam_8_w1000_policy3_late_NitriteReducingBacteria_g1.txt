@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Nitrite Reducing Bacteria], [Deimos Down], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, buy, pass, [Deep Well Heating], [Nuclear Zone], use[Nitrite Reducing Bacteria (b)], pass,
+gen 3: buy, buy, buy, pass, [Investment Loan], [Lava Flows], [Energy Tapping], use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, buy, buy, pass, heat->temp, [Mining Area], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 6: buy, pass, [Ice Asteroid], [Bushes], heat->temp, use[Nitrite Reducing Bacteria (b)], plants->greenery, pass,
+gen 7: buy, pass, [Artificial Lake], [Convoy From Europa], use[Nitrite Reducing Bacteria (b)], [Kelp Farming], plants->greenery, pass,
+gen 8: buy, buy, pass, [Algae], plants->greenery, [Nitrogen-Rich Asteroid], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], [Towing A Comet], heat->temp, [Trees], plants->greenery, [Insects], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Heather], [Technology Demonstration], [Cloud Seeding], asteroid, [Farming], use[Nitrite Reducing Bacteria (b)], pass,
+gen 11: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Nitrite Reducing Bacteria (b)], [Peroxide Power], power-plant, power-plant, power-plant, power-plant, power-plant, [Invention Contest], power-plant, [Business Contacts], [Hired Raiders], [Media Archives], asteroid, pass,
+terraformed in generation 11, VP 80

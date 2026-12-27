@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Cartel], [Imported Hydrogen], [Nitrophilic Moss], pass,
+gen 3: buy, buy, buy, buy, pass, [Advanced Alloys], [Lunar Beam], [Imported GHG], [Technology Demonstration], [Investment Loan], [Lava Flows], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], heat->temp, [Mineral Deposit], [Mohole Area], plants->greenery, pass,
+gen 5: buy, buy, pass, [Kelp Farming], [Convoy From Europa], heat->temp, [Subterranean Reservoir], [Heather], plants->greenery, [Acquired Company], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Bushes], heat->temp, plants->greenery, pass,
+gen 7: buy, buy, pass, [Deimos Down], [Protected Valley], heat->temp, plants->greenery, plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, pass, [Trees], plants->greenery, heat->temp, plants->greenery, [Farming], plants->greenery, [Strip Mine], pass,
+gen 9: buy, buy, buy, buy, pass, [Algae], [Miranda Resort], heat->temp, [Methane From Titan], plants->greenery, [Invention Contest], power-plant, power-plant, plants->greenery, plants->greenery, [Research], [Hired Raiders], heat->temp, [Noctis City], pass,
+terraformed in generation 9, VP 86

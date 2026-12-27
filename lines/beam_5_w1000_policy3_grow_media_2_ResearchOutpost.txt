@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Mining Rights], [Business Contacts], [Imported GHG], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Sponsors], [Investment Loan], [Convoy From Europa], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Comet], plants->greenery, [Imported Hydrogen], heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], [Kelp Farming], heat->temp, [Mohole Area], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, [Algae], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Towing A Comet], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Lava Flows], [Bushes], plants->greenery, [Insects], plants->greenery, plants->greenery, asteroid, heat->temp, pass,
+gen 8: buy, buy, buy, buy, pass, [Trees], [Farming], plants->greenery, [Miranda Resort], plants->greenery, heat->temp, [Protected Valley], pass,
+gen 9: buy, buy, buy, buy, pass, [Soletta], [Mangrove], plants->greenery, plants->greenery, [Local Heat Trapping], [Large Convoy], [Import of Advanced GHG], [Restricted Area], use[Restricted Area], [Invention Contest], plants->greenery, plants->greenery, [Research], [Sabotage], [Eos Chasma National Park], heat->temp, pass,
+terraformed in generation 9, VP 84

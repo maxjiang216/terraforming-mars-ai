@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: buy, pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Investment Loan], pass,
+gen 2: buy, buy, pass, [AI Central], use[AI Central], pass,
+gen 3: pass, [Asteroid], [Convoy From Europa], [Earth Office], [Import of Advanced GHG], use[AI Central], heat->temp, heat->temp, pass,
+gen 4: pass, [Ice Asteroid], [Nuclear Zone], use[AI Central], plants->greenery, heat->temp, [Imported Hydrogen], heat->temp, heat->temp, [Cartel], pass,
+gen 5: pass, use[AI Central], [Comet], [Kelp Farming], heat->temp, plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, [Algae], use[AI Central], plants->greenery, heat->temp, [Media Archives], [Bushes], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], [Nitrophilic Moss], plants->greenery, use[AI Central], [Moss], [Insects], pass,
+gen 8: buy, pass, [Trees], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Strip Mine], [Towing A Comet], pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Lichen], plants->greenery, [Open City], plants->greenery, plants->greenery, [Giant Space Mirror], use[AI Central], plants->greenery, [Invention Contest], [Carbonate Processing], [Business Contacts], use[Search For Life], [Local Heat Trapping], [Greenhouses], heat->temp, pass,
+terraformed in generation 9, VP 84

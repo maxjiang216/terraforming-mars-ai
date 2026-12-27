@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], pass,
+gen 3: pass, [Convoy From Europa], [Flooding], plants->greenery, heat->temp, use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Investment Loan], [Kelp Farming], use[Extreme-Cold Fungus], pass,
+gen 6: buy, buy, pass, [Algae], plants->greenery, use[Extreme-Cold Fungus], [Nitrophilic Moss], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Black Polar Dust], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, [Insects], plants->greenery, [Technology Demonstration], [Heather], plants->greenery, use[Extreme-Cold Fungus], heat->temp, [Bushes], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, use[Extreme-Cold Fungus], heat->temp, asteroid, [Deep Well Heating], pass,
+gen 10: buy, buy, pass, [Invention Contest], plants->greenery, plants->greenery, heat->temp, [Trees], [Business Contacts], [Imported GHG], [Mangrove], [Media Archives], asteroid, use[Extreme-Cold Fungus], plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 74

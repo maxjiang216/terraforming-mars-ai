@@ -1,0 +1,11 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Lava Flows], plants->greenery, [Mining Area], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Flooding], [Sponsors], [Technology Demonstration], [Business Contacts], [Imported GHG], [Cartel], pass,
+gen 4: buy, pass, [Ice Asteroid], [Algae], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, buy, buy, pass, [Imported Hydrogen], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, pass, [Towing A Comet], [Convoy From Europa], heat->temp, [Heather], plants->greenery, pass,
+gen 7: pass, [Moss], [Nitrophilic Moss], [Nitrogen-Rich Asteroid], plants->greenery, [Insects], pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, [Bushes], [Deimos Down], heat->temp, asteroid, plants->greenery, pass,
+gen 9: buy, buy, pass, [Trees], plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, [Mangrove], [Local Heat Trapping], plants->greenery, asteroid, asteroid, pass,
+terraformed in generation 9, VP 74

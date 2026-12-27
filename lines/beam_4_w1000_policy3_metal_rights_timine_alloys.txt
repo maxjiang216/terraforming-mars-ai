@@ -1,0 +1,13 @@
+corporation: Inventrix
+gen 1: buy, buy, buy, pass, [Mining Rights], [Titanium Mine], [Flooding], [Nitrophilic Moss], pass,
+gen 2: pass, [Advanced Alloys], [Convoy From Europa], [Nuclear Zone], pass,
+gen 3: buy, buy, pass, plants->greenery, [Ice Asteroid], pass,
+gen 4: buy, pass, [Kelp Farming], plants->greenery, [Technology Demonstration], [Investment Loan], [Algae], pass,
+gen 5: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 6: buy, buy, pass, [Lava Flows], plants->greenery, plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Giant Ice Asteroid], plants->greenery, [Black Polar Dust], plants->greenery, plants->greenery, pass,
+gen 8: buy, pass, [Deimos Down], plants->greenery, aquifer, plants->greenery, [Mohole Area], [Bushes], heat->temp, pass,
+gen 9: buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, [Mangrove], [Robotic Workforce: Mohole Area], pass,
+gen 10: buy, buy, pass, [Trees], heat->temp, [Research], [Mass Converter], [Farming], pass,
+gen 11: buy, buy, buy, pass, [Invention Contest], heat->temp, heat->temp, [Carbonate Processing], [Quantum Extractor], power-plant, [Business Contacts], [Media Archives], power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Lagrange Observatory], [Interstellar Colony Ship], asteroid, pass,
+terraformed in generation 11, VP 88

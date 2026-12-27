@@ -1,0 +1,18 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Ice Asteroid], [Towing A Comet], [Earth Office], plants->greenery, [Media Group], pass,
+gen 2: buy, buy, buy, pass, [Industrial Microbes], pass,
+gen 3: buy, buy, buy, buy, pass, [Sponsors], [Fueled Generators], [Magnetic Field Dome], pass,
+gen 4: buy, buy, buy, buy, pass, [Imported GHG], [Nuclear Zone], pass,
+gen 5: buy, buy, buy, buy, pass, [Local Heat Trapping], plants->greenery, pass,
+gen 6: buy, buy, buy, buy, pass, [Deep Well Heating], [Power Supply Consortium], [Underground City], pass,
+gen 7: buy, buy, buy, buy, pass, [Research Outpost], plants->greenery, [Business Contacts], [Tropical Resort], pass,
+gen 8: buy, buy, buy, buy, pass, [Worms], [Medical Lab], [Tardigrades], pass,
+gen 9: buy, pass, power-plant, [GHG Factories], [Insulation], [Mining Area], [Technology Demonstration], [Imported Hydrogen], plants->greenery, pass,
+gen 10: buy, buy, pass, [Mohole Area], [Trans-Neptune Probe], [Lightning Harvest], [Subterranean Reservoir], [Corporate Stronghold], plants->greenery, [Algae], pass,
+gen 11: buy, buy, buy, buy, pass, power-plant, [Cupola City], plants->greenery, [Gene Repair], pass,
+gen 12: buy, buy, pass, heat->temp, [Nitrogen-Rich Asteroid], [Noctis Farming], asteroid, plants->greenery, [Convoy From Europa], pass,
+gen 13: buy, pass, heat->temp, [Giant Ice Asteroid], power-plant, [AI Central], plants->greenery, asteroid, use[AI Central], pass,
+gen 14: buy, pass, use[AI Central], asteroid, asteroid, [Lava Flows], asteroid, [Ice Cap Melting], [Fish], pass,
+gen 15: buy, pass, use[AI Central], [Artificial Lake], [Advanced Ecosystems], [Aerobraked Ammonia Asteroid], heat->temp, greenery, [Mangrove], [Invention Contest], [Insects], pass,
+gen 16: pass, use[AI Central], [Quantum Extractor], [Carbonate Processing], heat->temp, [Large Convoy], greenery, [Cartel], plants->greenery, [Birds], plants->greenery, [Restricted Area], use[Restricted Area], sell-card, sell-card, sell-card, plants->greenery, [Asteroid], [Interstellar Colony Ship], pass,
+terraformed in generation 16, VP 102

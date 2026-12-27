@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Flooding], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Black Polar Dust], [Investment Loan], [Subterranean Reservoir], plants->greenery, unmi-tr, pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Moss], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, pass, [Lava Flows], [Mining Area], use[Nitrite Reducing Bacteria (b)], unmi-tr, pass,
+gen 5: buy, pass, [Ice Asteroid], plants->greenery, [Algae], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 6: buy, pass, [Convoy From Europa], [Kelp Farming], unmi-tr, use[Nitrite Reducing Bacteria (b)], plants->greenery, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Nitrite Reducing Bacteria], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Giant Ice Asteroid], heat->temp, [Bushes], plants->greenery, plants->greenery, [Insects], [Business Contacts], use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, plants->greenery, [Trees], [Mohole Area], unmi-tr, plants->greenery, asteroid, use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Nitrophilic Moss], plants->greenery, plants->greenery, heat->temp, asteroid, [Mangrove], [Farming], use[Nitrite Reducing Bacteria (b)], pass,
+gen 11: buy, buy, buy, buy, pass, [Invention Contest], heat->temp, plants->greenery, plants->greenery, [Lunar Beam], use[Nitrite Reducing Bacteria], [Soletta], [Restricted Area], use[Restricted Area], [Media Archives], unmi-tr, plants->greenery, [Open City], plants->greenery, heat->temp, pass,
+terraformed in generation 11, VP 92

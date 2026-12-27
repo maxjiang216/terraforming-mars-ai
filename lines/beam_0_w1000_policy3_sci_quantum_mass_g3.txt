@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Earth Office], [Investment Loan], [Nuclear Zone], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Invention Contest], [Import of Advanced GHG], [Cartel], heat->temp, pass,
+gen 3: buy, pass, heat->temp, heat->temp, [Convoy From Europa], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Big Asteroid], heat->temp, heat->temp, [Towing A Comet], heat->temp, [Media Archives], [Kelp Farming], pass,
+gen 6: buy, buy, buy, buy, pass, [Algae], [Trees], plants->greenery, plants->greenery, heat->temp, [Bushes], [Local Heat Trapping], plants->greenery, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Large Convoy], [Heather], [Insects], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Farming], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Soletta], plants->greenery, plants->greenery, plants->greenery, [Methane From Titan], [Mining Area], [Restricted Area], [Miranda Resort], use[Restricted Area], [Mangrove], [Business Contacts], use[Search For Life], sell-card, plants->greenery, heat->temp, [Trans-Neptune Probe], pass,
+terraformed in generation 9, VP 91

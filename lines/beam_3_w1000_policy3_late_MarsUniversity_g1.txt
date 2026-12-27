@@ -1,0 +1,13 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Mars University], [Technology Demonstration], [Nuclear Zone], [Deep Well Heating], [Mohole Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Investment Loan], [Flooding], [Mining Area], pass,
+gen 3: buy, buy, pass, [Subterranean Reservoir], plants->greenery, heat->temp, [Convoy From Europa], [Mine], pass,
+gen 4: buy, pass, [Lava Flows], heat->temp, heat->temp, pass,
+gen 5: buy, pass, [Deimos Down], heat->temp, [Artificial Lake], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Permafrost Extraction], [Kelp Farming], heat->temp, pass,
+gen 7: buy, pass, [Giant Ice Asteroid], plants->greenery, [Trees], heat->temp, heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], [Business Contacts], plants->greenery, [Farming], plants->greenery, [Nitrophilic Moss], pass,
+gen 9: buy, pass, plants->greenery, [Insects], pass,
+gen 10: buy, buy, buy, pass, [Bushes], [Research], [Quantum Extractor], [Mass Converter], [Hackers], pass,
+gen 11: buy, buy, buy, buy, pass, [Soletta], [Grass], [Search For Life], plants->greenery, use[Search For Life], [Heather], power-plant, city, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, pass,
+terraformed in generation 11, VP 89

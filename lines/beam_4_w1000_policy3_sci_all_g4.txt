@@ -1,0 +1,10 @@
+corporation: Inventrix
+gen 1: buy, pass, [Research], [Search For Life], [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Earth Office], [Imported GHG], heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Lagrange Observatory], [Nuclear Zone], [Investment Loan], [Cartel], pass,
+gen 3: buy, pass, [AI Central], use[AI Central], heat->temp, [Import of Advanced GHG], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], use[AI Central], heat->temp, heat->temp, [Media Group], [Invention Contest], [Bribed Committee], [Heather], [Hired Raiders], [Business Contacts], [Media Archives], [Convoy From Europa], [Flooding], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[AI Central], [Imported Hydrogen], [Bushes], heat->temp, plants->greenery, plants->greenery, pass,
+gen 6: pass, use[AI Central], [Kelp Farming], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 7: buy, pass, [Ice Asteroid], [Algae], [Large Convoy], [Mangrove], [Trees], plants->greenery, [Insects], plants->greenery, use[AI Central], heat->temp, plants->greenery, heat->temp, [Mining Expedition], [Ore Processor], use[Ore Processor], pass,
+gen 8: buy, buy, pass, use[Ore Processor], [Farming], use[AI Central], [Methane From Titan], [Protected Valley], plants->greenery, plants->greenery, plants->greenery, use[Search For Life], [Noctis City], heat->temp, pass,
+terraformed in generation 8, VP 92

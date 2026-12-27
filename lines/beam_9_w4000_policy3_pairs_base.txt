@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Nuclear Zone], [Flooding], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Subterranean Reservoir], [Business Contacts], [Investment Loan], [Lava Flows], unmi-tr, plants->greenery, [Mining Area], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], plants->greenery, [Kelp Farming], pass,
+gen 5: buy, buy, buy, pass, [Algae], [Black Polar Dust], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Moss], unmi-tr, heat->temp, pass,
+gen 7: buy, buy, pass, [Convoy From Europa], [Big Asteroid], [Imported Hydrogen], [Bushes], plants->greenery, plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, pass, [Optimal Aerobraking], [Deimos Down], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mohole Area], [Trees], unmi-tr, pass,
+gen 9: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, heat->temp, [Farming], [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, asteroid, [Research], [Imported GHG], unmi-tr, [Invention Contest], [Media Archives], [Restricted Area], use[Restricted Area], [Import of Advanced GHG], [Mangrove], heat->temp, pass,
+terraformed in generation 9, VP 83

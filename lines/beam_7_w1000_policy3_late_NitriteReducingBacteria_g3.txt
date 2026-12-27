@@ -1,0 +1,12 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Mining Area], [Flooding], pass,
+gen 2: pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Nitrophilic Moss], use[Nitrite Reducing Bacteria], pass,
+gen 4: pass, [Ice Asteroid], [Algae], use[Nitrite Reducing Bacteria (b)], plants->greenery, pass,
+gen 5: buy, pass, [Convoy From Europa], [Kelp Farming], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Technology Demonstration], [Moss], use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, pass, [Black Polar Dust], [Lava Flows], plants->greenery, plants->greenery, [Insects], use[Nitrite Reducing Bacteria], pass,
+gen 8: buy, pass, [Comet], plants->greenery, plants->greenery, heat->temp, [Mohole Area], [Bushes], use[Nitrite Reducing Bacteria (b)], plants->greenery, pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, asteroid, [Trees], use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Robotic Workforce: Mohole Area], asteroid, [Mangrove], [Business Contacts], asteroid, [Noctis Farming], plants->greenery, use[Nitrite Reducing Bacteria (b)], [Imported GHG], heat->temp, pass,
+terraformed in generation 10, VP 81

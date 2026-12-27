@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Business Contacts], [Deep Well Heating], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Optimal Aerobraking], [Investment Loan], [Technology Demonstration], [Subterranean Reservoir], plants->greenery, [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, pass, [Restricted Area], heat->temp, use[Restricted Area], [Convoy From Europa], [Nitrophilic Moss], pass,
+gen 4: buy, pass, [Ice Asteroid], heat->temp, use[Restricted Area], plants->greenery, heat->temp, [Imported GHG], heat->temp, pass,
+gen 5: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], use[Restricted Area], [Bushes], plants->greenery, pass,
+gen 6: buy, pass, [Lava Flows], [Kelp Farming], heat->temp, plants->greenery, use[Restricted Area], [Carbonate Processing], pass,
+gen 7: buy, pass, [Towing A Comet], [Trees], [Algae], plants->greenery, use[Restricted Area], [Insects], heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], use[Restricted Area], [Farming], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, [Protected Valley], [Mangrove], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], plants->greenery, [Invention Contest], power-plant, [Research], [Caretaker Contract], use[Caretaker Contract], heat->temp, [Rad-Chem Factory], pass,
+terraformed in generation 9, VP 82

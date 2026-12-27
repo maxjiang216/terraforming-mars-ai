@@ -1,0 +1,11 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Investment Loan], [Lightning Harvest], pass,
+gen 2: buy, buy, pass, [AI Central], use[AI Central], pass,
+gen 3: pass, [Olympus Conference], [Mass Converter], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, pass,
+gen 4: pass, [Media Group], [Convoy From Europa], [Imported Hydrogen], [Flooding], heat->temp, plants->greenery, use[AI Central], [Acquired Company], [Cartel], pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Invention Contest], [Algae], plants->greenery, heat->temp, pass,
+gen 6: pass, [Ice Asteroid], use[AI Central], [Deimos Down], heat->temp, heat->temp, [Artificial Lake], [Bushes], plants->greenery, pass,
+gen 7: pass, [Kelp Farming], use[AI Central], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, plants->greenery, [Trees], pass,
+gen 8: buy, pass, plants->greenery, plants->greenery, [Insects], use[AI Central], [Towing A Comet], [Strip Mine], pass,
+gen 9: buy, pass, [Quantum Extractor], use[AI Central], heat->temp, plants->greenery, heat->temp, plants->greenery, plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], [Business Contacts], [Farming], [Restricted Area], use[Restricted Area], greenery, use[Search For Life], [Lagrange Observatory], [Media Archives], plants->greenery, [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 9, VP 86

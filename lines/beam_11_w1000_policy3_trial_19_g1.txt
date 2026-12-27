@@ -1,0 +1,12 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Water Import From Europa], [Nuclear Zone], [Business Contacts], [Sponsors], [Cartel], use[Water Import From Europa], pass,
+gen 2: buy, buy, pass, [Media Group], use[Water Import From Europa], [Technology Demonstration], [Flooding], plants->greenery, [Imported Hydrogen], pass,
+gen 3: buy, buy, pass, [Lava Flows], use[Water Import From Europa], plants->greenery, [Investment Loan], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Water Import From Europa], [Bribed Committee], [Mining Area], pass,
+gen 5: buy, buy, pass, use[Water Import From Europa], [Mohole Area], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, [Bushes], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], plants->greenery, [Nitrophilic Moss], pass,
+gen 8: buy, buy, buy, pass, [Big Asteroid], [Trees], plants->greenery, [Insects], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Lunar Beam], plants->greenery, [Miranda Resort], plants->greenery, [Protected Valley], plants->greenery, heat->temp, asteroid, [Farming], pass,
+gen 10: buy, buy, buy, pass, [Methane From Titan], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Invention Contest], [Imported GHG], [Local Heat Trapping], power-plant, power-plant, power-plant, power-plant, power-plant, asteroid, pass,
+terraformed in generation 10, VP 80

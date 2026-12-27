@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, pass, [Extreme-Cold Fungus], [Giant Ice Asteroid], [Business Contacts], [Investment Loan], [Technology Demonstration], [Earth Office], [Nuclear Zone], use[Extreme-Cold Fungus], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Sponsors], [Cartel], plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 3: buy, buy, pass, [Lava Flows], use[Extreme-Cold Fungus], [Mining Area], pass,
+gen 4: buy, buy, pass, [Imported Hydrogen], [Convoy From Europa], [Algae], use[Extreme-Cold Fungus], plants->greenery, plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], use[Extreme-Cold Fungus], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, buy, pass, [Nitrophilic Moss], [Nitrogen-Rich Asteroid], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 7: buy, buy, pass, [Heather], [Towing A Comet], plants->greenery, [Insects], plants->greenery, plants->greenery, [Black Polar Dust], use[Extreme-Cold Fungus], pass,
+gen 8: buy, buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, [Bushes], plants->greenery, [Deep Well Heating], use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, buy, pass, [Trees], [Big Asteroid], use[Extreme-Cold Fungus], plants->greenery, plants->greenery, plants->greenery, heat->temp, asteroid, [Media Archives], asteroid, asteroid, pass,
+terraformed in generation 9, VP 72

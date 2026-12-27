@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Investment Loan], [Quantum Extractor], pass,
+gen 2: buy, pass, [Mass Converter], [Lagrange Observatory], [Optimal Aerobraking], [Technology Demonstration], [Media Group], [Invention Contest], [Imported GHG], [Business Contacts], [Import of Advanced GHG], heat->temp, [Convoy From Europa], [Mineral Deposit], pass,
+gen 3: buy, buy, buy, pass, [AI Central], heat->temp, use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Asteroid], [Flooding], [Imported Hydrogen], [Nuclear Zone], heat->temp, heat->temp, use[AI Central], heat->temp, plants->greenery, [Ice Asteroid], [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Media Archives], [Big Asteroid], heat->temp, heat->temp, heat->temp, [Towing A Comet], [Restricted Area], use[Restricted Area], plants->greenery, [Heather], plants->greenery, pass,
+gen 6: buy, pass, [Kelp Farming], use[AI Central], [Cartel], [Nitrogen-Rich Asteroid], use[Restricted Area], [Trees], plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Viral Enhancers], [Protected Valley], [Farming], plants->greenery, use[AI Central], [Algae], [Insects], use[Restricted Area], plants->greenery, [Miranda Resort], plants->greenery, pass,
+gen 8: buy, pass, plants->greenery, [Bushes], plants->greenery, plants->greenery, use[AI Central], [Beam From A Thorium Asteroid], [Mangrove], use[Restricted Area], [Open City], plants->greenery, power-plant, power-plant, use[Search For Life], heat->temp, pass,
+terraformed in generation 8, VP 92

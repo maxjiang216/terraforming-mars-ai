@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Investment Loan], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, pass, [Robotic Workforce: Mohole Area], pass,
+gen 3: buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], heat->temp, [Mining Rights], pass,
+gen 4: buy, pass, [Ice Asteroid], plants->greenery, heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, heat->temp, [Artificial Lake], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, buy, pass, [Kelp Farming], [Deep Well Heating], [Trees], use[Nitrite Reducing Bacteria], heat->temp, pass,
+gen 8: buy, pass, [Lava Flows], [Lake Marineris], [Bushes], plants->greenery, plants->greenery, use[Nitrite Reducing Bacteria (b)], [Algae], pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Technology Demonstration], [Farming], plants->greenery, [Insects], use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, pass, plants->greenery, plants->greenery, [Soletta], plants->greenery, greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 11: buy, buy, pass, use[Nitrite Reducing Bacteria], plants->greenery, plants->greenery, [Local Heat Trapping], plants->greenery, plants->greenery, [Business Contacts], [Biomass Combustors], power-plant, power-plant, [Invention Contest], power-plant, [Research], [Olympus Conference], [Quantum Extractor], [Business Network], use[Business Network], [Lagrange Observatory], [Trans-Neptune Probe], [Noctis City], heat->temp, pass,
+terraformed in generation 11, VP 91

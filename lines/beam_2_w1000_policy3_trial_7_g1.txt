@@ -1,0 +1,11 @@
+corporation: Helion
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Nuclear Zone], [Convoy From Europa], [Technology Demonstration], [Investment Loan], [Lava Flows], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Mining Area], plants->greenery, [Business Contacts], [Sponsors], [Cartel], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], plants->greenery, heat->temp, [Kelp Farming], pass,
+gen 5: buy, buy, buy, pass, [Algae], [Nitrophilic Moss], [Imported Hydrogen], plants->greenery, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Towing A Comet], plants->greenery, [Moss], pass,
+gen 7: buy, buy, pass, [Comet], plants->greenery, plants->greenery, [Protected Valley], [Bushes], [Insects], pass,
+gen 8: buy, buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Trees], plants->greenery, asteroid, [Mohole Area], pass,
+gen 9: buy, buy, buy, pass, [Big Asteroid], heat->temp, [Farming], plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], asteroid, plants->greenery, [Invention Contest], [Lagrange Observatory], [Deep Well Heating], pass,
+terraformed in generation 9, VP 78

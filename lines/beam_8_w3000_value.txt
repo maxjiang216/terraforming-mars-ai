@@ -1,0 +1,16 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, buy, pass, [Media Group], [Earth Office], [Nuclear Zone], [Cartel], [Technology Demonstration], [Imported GHG], [Deep Well Heating], pass,
+gen 2: buy, buy, buy, buy, pass, [Investment Loan], [Underground City], pass,
+gen 3: buy, buy, buy, buy, pass, heat->temp, pass,
+gen 4: buy, buy, buy, buy, pass, [Industrial Microbes], [Black Polar Dust], pass,
+gen 5: buy, buy, buy, buy, pass, heat->temp, [Carbonate Processing], [Business Contacts], [Insulation], [Invention Contest], pass,
+gen 6: buy, buy, buy, buy, pass, greenery, plants->greenery, [Mining Area], pass,
+gen 7: buy, buy, buy, buy, pass, [Towing A Comet], [Tardigrades], [Energy Tapping], [Power Supply Consortium], [Magnetic Field Dome], [Protected Habitats], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Worms], pass,
+gen 9: buy, buy, buy, buy, pass, [Subterranean Reservoir], [Ice Asteroid], [Fueled Generators], [Cupola City], [Algae], pass,
+gen 10: buy, buy, buy, buy, pass, [Giant Ice Asteroid], power-plant, plants->greenery, [GHG Factories], plants->greenery, [Import of Advanced GHG], pass,
+gen 11: buy, pass, [Convoy From Europa], [Noctis Farming], [Local Heat Trapping], [Big Asteroid], [Aerobraked Ammonia Asteroid], pass,
+gen 12: buy, buy, buy, buy, pass, heat->temp, plants->greenery, [Immigration Shuttles], plants->greenery, [Mohole Area], [Artificial Lake], pass,
+gen 13: buy, buy, buy, pass, heat->temp, asteroid, heat->temp, asteroid, [Fish], plants->greenery, plants->greenery, asteroid, [Ice Cap Melting], [Mangrove], pass,
+gen 14: buy, buy, buy, buy, pass, greenery, greenery, plants->greenery, heat->temp, asteroid, [Medical Lab], [Advanced Ecosystems], pass,
+terraformed in generation 14, VP 83

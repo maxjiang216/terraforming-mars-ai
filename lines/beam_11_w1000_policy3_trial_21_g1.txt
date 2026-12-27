@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Giant Ice Asteroid], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Lava Flows], [Earth Office], plants->greenery, [Business Contacts], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Black Polar Dust], [Media Group], [Invention Contest], [Import of Advanced GHG], [Technology Demonstration], [Mining Area], pass,
+gen 4: buy, pass, [Flooding], [Convoy From Europa], [Imported Hydrogen], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Kelp Farming], [Ice Asteroid], [Imported GHG], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, buy, buy, pass, [Algae], [Comet], [Bribed Committee], [Lunar Beam], heat->temp, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, [Bushes], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, [Strip Mine], plants->greenery, [Trees], use[Restricted Area], plants->greenery, [Insects], heat->temp, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Deimos Down], [Farming], use[Restricted Area], plants->greenery, [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Business Network], use[Business Network], [Research], [Windmills], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 9, VP 79

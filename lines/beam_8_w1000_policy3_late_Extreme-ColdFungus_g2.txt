@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Business Contacts], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], [Sponsors], pass,
+gen 3: buy, buy, pass, [Cartel], [Flooding], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 4: buy, buy, pass, [Lava Flows], use[Extreme-Cold Fungus], [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, use[Extreme-Cold Fungus], heat->temp, [Mining Area], pass,
+gen 6: buy, buy, pass, [Comet], [Kelp Farming], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 7: buy, buy, pass, [Algae], [Convoy From Europa], [Imported Hydrogen], plants->greenery, plants->greenery, use[Extreme-Cold Fungus], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Bushes], plants->greenery, [Insects], use[Extreme-Cold Fungus], pass,
+gen 9: buy, buy, pass, [Deimos Down], [Trees], plants->greenery, plants->greenery, plants->greenery, asteroid, use[Extreme-Cold Fungus], pass,
+gen 10: buy, buy, pass, [Big Asteroid], plants->greenery, plants->greenery, plants->greenery, [Mangrove], [Technology Demonstration], [Farming], use[Extreme-Cold Fungus], plants->greenery, asteroid, [Deep Well Heating], pass,
+terraformed in generation 10, VP 76

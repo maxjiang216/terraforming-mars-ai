@@ -1,0 +1,12 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Quantum Extractor], pass,
+gen 2: buy, buy, buy, pass, [Mass Converter], [Earth Office], [Investment Loan], [Technology Demonstration], [Nuclear Zone], pass,
+gen 3: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Cartel], [Imported GHG], heat->temp, pass,
+gen 4: pass, [Ice Asteroid], [Convoy From Europa], heat->temp, heat->temp, [Import of Advanced GHG], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, [Mining Area], pass,
+gen 6: buy, buy, buy, buy, pass, [Big Asteroid], [Bushes], plants->greenery, heat->temp, heat->temp, [Asteroid], [Imported Hydrogen], heat->temp, pass,
+gen 7: buy, buy, buy, buy, pass, [Kelp Farming], [Towing A Comet], [Algae], plants->greenery, plants->greenery, heat->temp, [Trees], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], [Farming], plants->greenery, [Insects], plants->greenery, pass,
+gen 9: buy, buy, pass, [Large Convoy], [Methane From Titan], [Energy Saving], pass,
+gen 10: buy, buy, buy, buy, pass, [Invention Contest], [Local Heat Trapping], [Business Contacts], [Mohole Area], [Robotic Workforce: Mohole Area], [Heather], [Media Archives], use[Search For Life], [Business Network], use[Business Network], [Cupola City], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 10, VP 93

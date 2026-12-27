@@ -1,0 +1,11 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Earth Office], [Nuclear Zone], [Mining Area], pass,
+gen 2: buy, buy, buy, pass, [Lagrange Observatory], [Quantum Extractor], [Investment Loan], [Mass Converter], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Archives], [Cartel], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Import of Advanced GHG], [Convoy From Europa], [Lichen], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], [Comet], [Kelp Farming], heat->temp, heat->temp, pass,
+gen 7: pass, heat->temp, heat->temp, aquifer, [Trees], plants->greenery, plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 8: buy, buy, buy, buy, pass, [Bushes], [Towing A Comet], plants->greenery, [Insects], plants->greenery, heat->temp, [Farming], plants->greenery, pass,
+gen 9: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Strip Mine], [Tundra Farming], [Business Contacts], [Mangrove], [Invention Contest], [Local Heat Trapping], plants->greenery, [Corporate Stronghold], heat->temp, use[Search For Life], pass,
+terraformed in generation 9, VP 88

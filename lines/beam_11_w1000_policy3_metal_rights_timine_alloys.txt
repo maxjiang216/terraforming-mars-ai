@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Mining Rights], [Titanium Mine], [Deimos Down], [Earth Office], [Business Contacts], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Advanced Alloys], [Deep Well Heating], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Flooding], plants->greenery, [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Comet], [Technology Demonstration], [Imported GHG], [Imported Hydrogen], plants->greenery, heat->temp, heat->temp, pass,
+gen 5: buy, buy, buy, pass, [Giant Ice Asteroid], [Asteroid], [Convoy From Europa], [Media Archives], [Mohole Area], plants->greenery, heat->temp, [Trees], heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], heat->temp, [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Bushes], [Protected Valley], plants->greenery, [Algae], [Insects], heat->temp, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Heather], [Lunar Beam], [Strip Mine], plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, [Miranda Resort], [Research], [Mass Converter], [Restricted Area], use[Restricted Area], [Quantum Extractor], [Invention Contest], [Mining Area], [Methane From Titan], [Lagrange Observatory], [Solar Wind Power], plants->greenery, plants->greenery, [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 9, VP 87

@@ -1,0 +1,14 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Technology Demonstration], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, pass, [Lava Flows], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Flooding], [Mining Area], [Nitrophilic Moss], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], pass,
+gen 5: pass, [Convoy From Europa], [Development Center], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Kelp Farming], use[Development Center], [Algae], plants->greenery, pass,
+gen 7: buy, buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], [Heather], pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, [Insects], heat->temp, [Deimos Down], pass,
+gen 9: buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, greenery, [Deep Well Heating], pass,
+gen 10: buy, buy, pass, heat->temp, [Big Asteroid], [Mangrove], plants->greenery, plants->greenery, [Black Polar Dust], use[Development Center], [Comet], pass,
+gen 11: buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, use[Development Center], [Trees], [Business Contacts], [Mohole Area], [Invention Contest], [Carbonate Processing], pass,
+gen 12: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, use[Development Center], greenery, [Earth Office], [Bushes], [Artificial Lake], power-plant, [Cartel], pass,
+terraformed in generation 12, VP 84

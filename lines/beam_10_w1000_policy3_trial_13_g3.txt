@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lava Flows], [Mining Area], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Technology Demonstration], [Investment Loan], [Convoy From Europa], [Sponsors], plants->greenery, [Cartel], pass,
+gen 3: buy, buy, pass, [Restricted Area], [Imported Hydrogen], use[Restricted Area], plants->greenery, pass,
+gen 4: pass, [Giant Ice Asteroid], use[Restricted Area], [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Ice Asteroid], use[Restricted Area], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, pass, [Algae], plants->greenery, use[Restricted Area], [Black Polar Dust], [Moss], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Restricted Area], [Deep Well Heating], [Business Contacts], pass,
+gen 8: pass, [Towing A Comet], plants->greenery, plants->greenery, [Bushes], [Insects], asteroid, use[Restricted Area], heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], use[Restricted Area], [Trees], [Imported GHG], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Mohole Area], pass,
+gen 10: buy, buy, buy, buy, pass, [Big Asteroid], [Mangrove], plants->greenery, [Farming], use[Restricted Area], plants->greenery, [Miranda Resort], [Local Heat Trapping], [Heather], plants->greenery, plants->greenery, power-plant, heat->temp, pass,
+terraformed in generation 10, VP 80

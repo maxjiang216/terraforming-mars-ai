@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Investment Loan], [Mohole Area], [Mining Area], pass,
+gen 2: buy, pass, [Mining Rights], pass,
+gen 3: buy, pass, [Extreme-Cold Fungus], heat->temp, use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Flooding], use[Extreme-Cold Fungus], heat->temp, pass,
+gen 6: buy, buy, pass, [Convoy From Europa], [Kelp Farming], use[Extreme-Cold Fungus], heat->temp, [Protected Valley], plants->greenery, pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 8: buy, pass, [Towing A Comet], [Insects], [Robotic Workforce: Mohole Area], plants->greenery, heat->temp, pass,
+gen 9: buy, pass, plants->greenery, [Lava Flows], plants->greenery, heat->temp, [Deimos Down], use[Extreme-Cold Fungus], pass,
+gen 10: buy, pass, [Artificial Lake], heat->temp, plants->greenery, plants->greenery, heat->temp, greenery, greenery, [Technology Demonstration], [Trees], plants->greenery, [Business Contacts], [Media Archives], use[Extreme-Cold Fungus], [Invention Contest], [Business Network], use[Business Network], [Deep Well Heating], pass,
+terraformed in generation 10, VP 73

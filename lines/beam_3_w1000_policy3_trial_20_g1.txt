@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, buy, pass, [Regolith Eaters], [Deep Well Heating], use[Regolith Eaters], [GHG Factories], [Mohole Area], pass,
+gen 2: buy, pass, [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Flooding], heat->temp, heat->temp, [Technology Demonstration], [Investment Loan], [Convoy From Europa], plants->greenery, use[Regolith Eaters], [Mining Area], pass,
+gen 4: buy, pass, [Big Asteroid], use[Regolith Eaters], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Regolith Eaters], pass,
+gen 6: buy, buy, pass, [Lava Flows], [Artificial Lake], plants->greenery, heat->temp, [Algae], pass,
+gen 7: buy, pass, [Ice Asteroid], heat->temp, [Kelp Farming], heat->temp, plants->greenery, use[Regolith Eaters], [Nitrophilic Moss], pass,
+gen 8: buy, buy, pass, [Trees], plants->greenery, heat->temp, use[Regolith Eaters], [Insects], greenery, pass,
+gen 9: buy, buy, pass, [Farming], [Bushes], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, [Business Contacts], [Biomass Combustors], [Heather], [Invention Contest], use[Regolith Eaters], power-plant, power-plant, [Research], [Caretaker Contract], use[Caretaker Contract], [Lagrange Observatory], [Noctis City], heat->temp, pass,
+terraformed in generation 10, VP 80

@@ -1,0 +1,9 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], use[Search For Life], [Convoy From Europa], heat->temp, [Invention Contest], [Imported GHG], [Business Contacts], [Asteroid], [Comet], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, [Media Archives], [Imported Hydrogen], [Nuclear Zone], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], use[AI Central], heat->temp, [Cartel], heat->temp, [Local Heat Trapping], plants->greenery, [Heather], [Sponsors], pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Giant Ice Asteroid], [Ice Asteroid], heat->temp, [Restricted Area], [Bushes], plants->greenery, plants->greenery, use[Restricted Area], [Trees], heat->temp, pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Towing A Comet], [Mangrove], [Kelp Farming], plants->greenery, use[Restricted Area], plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Farming], [Algae], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Mining Expedition], [Strip Mine], use[Restricted Area], [Solar Wind Power], [Miranda Resort], power-plant, heat->temp, pass,
+terraformed in generation 7, VP 86

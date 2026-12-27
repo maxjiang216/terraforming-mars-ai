@@ -1,0 +1,14 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Earth Office], [Investment Loan], [Business Contacts], [Giant Ice Asteroid], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Black Polar Dust], plants->greenery, [Mineral Deposit], [Deep Well Heating], pass,
+gen 3: buy, buy, pass, [Lunar Beam], [Cartel], pass,
+gen 4: buy, pass, [Technology Demonstration], [Energy Tapping], [Power Grid], heat->temp, heat->temp, pass,
+gen 5: buy, pass, [Lava Flows], heat->temp, pass,
+gen 6: buy, pass, heat->temp, heat->temp, [Artificial Lake], asteroid, pass,
+gen 7: buy, pass, [Convoy From Europa], heat->temp, heat->temp, [Lake Marineris], plants->greenery, [Bushes], pass,
+gen 8: buy, pass, [Restricted Area], use[Restricted Area], [Trees], [Kelp Farming], heat->temp, heat->temp, plants->greenery, pass,
+gen 9: buy, pass, use[Restricted Area], [Business Network], use[Business Network], [Local Heat Trapping], [Research], [Farming], [Algae], heat->temp, plants->greenery, plants->greenery, plants->greenery, power-plant, pass,
+gen 10: buy, pass, use[Restricted Area], use[Business Network], [Development Center], use[Development Center], [Invention Contest], [Nitrophilic Moss], [Mohole Area], plants->greenery, [Insects], pass,
+gen 11: buy, pass, use[Restricted Area], use[Business Network], use[Development Center], [Quantum Extractor], [Mass Converter], [Mining Area], [Miranda Resort], pass,
+gen 12: buy, pass, use[Restricted Area], use[Business Network], use[Development Center], [Heather], [Biomass Combustors], [Beam From A Thorium Asteroid], [Methane From Titan], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, greenery, pass,
+terraformed in generation 12, VP 81

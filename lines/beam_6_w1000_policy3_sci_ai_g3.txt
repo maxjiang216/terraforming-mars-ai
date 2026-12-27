@@ -1,0 +1,12 @@
+corporation: PhoboLog
+gen 1: buy, buy, pass, [Research], [Search For Life], [Giant Ice Asteroid], [Technology Demonstration], [Energy Tapping], pass,
+gen 2: buy, pass, [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, pass, [AI Central], use[AI Central], [Investment Loan], [Quantum Extractor], pass,
+gen 4: buy, buy, pass, [Mass Converter], use[AI Central], pass,
+gen 5: buy, pass, [Optimal Aerobraking], [Ice Asteroid], use[AI Central], [Solar Wind Power], [Asteroid], heat->temp, [Convoy From Europa], heat->temp, pass,
+gen 6: pass, [Big Asteroid], [Comet], use[AI Central], heat->temp, heat->temp, [Artificial Lake], plants->greenery, [Bushes], pass,
+gen 7: pass, [Kelp Farming], [Algae], plants->greenery, heat->temp, use[AI Central], [Trees], heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, use[AI Central], heat->temp, plants->greenery, [Farming], plants->greenery, [Nitrophilic Moss], pass,
+gen 9: pass, plants->greenery, [Insects], use[AI Central], [Methane From Titan], plants->greenery, [Strip Mine], pass,
+gen 10: buy, buy, pass, use[Search For Life], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, greenery, use[AI Central], [Carbonate Processing], [Invention Contest], [Business Contacts], [Imported GHG], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 10, VP 83

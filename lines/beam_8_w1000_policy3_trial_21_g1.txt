@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Nitrite Reducing Bacteria], [Deimos Down], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, buy, pass, [Earth Office], [Nuclear Zone], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, buy, buy, pass, [Sponsors], [Cartel], [Deep Well Heating], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, buy, pass, [Lava Flows], [Investment Loan], use[Nitrite Reducing Bacteria], [Mining Area], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 6: buy, buy, pass, [Comet], [Artificial Lake], plants->greenery, pass,
+gen 7: buy, buy, pass, [Big Asteroid], heat->temp, [Convoy From Europa], [Kelp Farming], use[Nitrite Reducing Bacteria], pass,
+gen 8: buy, buy, pass, [Lake Marineris], [Trees], [Algae], plants->greenery, [Business Contacts], [Bushes], pass,
+gen 9: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, greenery, [Insects], pass,
+gen 10: buy, buy, pass, [Strip Mine], plants->greenery, plants->greenery, plants->greenery, [Technology Demonstration], [Mangrove], [Farming], heat->temp, pass,
+gen 11: pass, greenery, greenery, heat->temp, pass,
+terraformed in generation 11, VP 83

@@ -1,0 +1,11 @@
+corporation: Helion
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Fueled Generators], pass,
+gen 2: buy, pass, [AI Central], use[AI Central], [Investment Loan], [Quantum Extractor], pass,
+gen 3: buy, buy, pass, [Mass Converter], [Lagrange Observatory], use[AI Central], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], [Cartel], [Imported GHG], heat->temp, [Imported Hydrogen], [Flooding], plants->greenery, [Business Contacts], [Import of Advanced GHG], [Convoy From Europa], [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Ice Asteroid], [Algae], plants->greenery, pass,
+gen 6: buy, pass, [Kelp Farming], use[AI Central], [Big Asteroid], [Comet], [Media Archives], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, pass, [Deimos Down], [Trees], heat->temp, heat->temp, plants->greenery, plants->greenery, use[AI Central], [Bushes], [Protected Valley], [Insects], pass,
+gen 8: buy, buy, pass, plants->greenery, [Strip Mine], use[AI Central], [Mohole Area], [Robotic Workforce: Mohole Area], heat->temp, [Farming], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 9: buy, buy, pass, use[AI Central], [Soletta], plants->greenery, [Methane From Titan], [Mining Area], [Satellites], heat->temp, use[Search For Life], plants->greenery, city, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 9, VP 92

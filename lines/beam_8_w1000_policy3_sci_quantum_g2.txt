@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Investment Loan], [Nuclear Zone], pass,
+gen 3: pass, [Convoy From Europa], heat->temp, heat->temp, [Import of Advanced GHG], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Hackers], heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Artificial Lake], [Comet], heat->temp, heat->temp, [Algae], plants->greenery, [Nitrophilic Moss], pass,
+gen 7: buy, buy, buy, buy, pass, [Kelp Farming], heat->temp, [Bushes], plants->greenery, heat->temp, [Moss], pass,
+gen 8: buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, [Ironworks], use[Ironworks], pass,
+gen 9: buy, buy, pass, use[Ironworks], [Farming], [Insects], pass,
+gen 10: buy, buy, buy, buy, pass, [Invention Contest], use[Ironworks], [Grass], [Mohole Area], [Robotic Workforce: Mohole Area], [Business Contacts], [Media Archives], use[Search For Life], [AI Central], use[AI Central], [Caretaker Contract], use[Caretaker Contract], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Anti-Gravity Technology], pass,
+terraformed in generation 10, VP 85

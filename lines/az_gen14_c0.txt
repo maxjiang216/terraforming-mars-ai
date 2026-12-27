@@ -1,0 +1,16 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Development Center], [Giant Ice Asteroid], pass,
+gen 2: buy, buy, pass, [Nuclear Zone], [Technology Demonstration], [Flooding], plants->greenery, [Investment Loan], pass,
+gen 3: buy, pass, [Deimos Down], pass,
+gen 4: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, pass,
+gen 6: buy, buy, pass, [Towing A Comet], [Noctis Farming], plants->greenery, pass,
+gen 7: buy, pass, heat->temp, [Convoy From Europa], [Bushes], plants->greenery, aquifer, pass,
+gen 8: pass, [Nitrophilic Moss], [Kelp Farming], asteroid, pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Insects], pass,
+gen 10: buy, buy, pass, [Big Asteroid], plants->greenery, plants->greenery, plants->greenery, [Business Contacts], [Comet], greenery, plants->greenery, asteroid, pass,
+gen 11: buy, buy, buy, pass, [Mangrove], plants->greenery, [Farming], plants->greenery, heat->temp, [Trees], plants->greenery, [Invention Contest], [Subterranean Reservoir], pass,
+gen 12: buy, buy, buy, buy, pass, plants->greenery, [Artificial Lake], plants->greenery, plants->greenery, greenery, greenery, [Cloud Seeding], [Satellites], pass,
+gen 13: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, greenery, greenery, [Moss], pass,
+gen 14: buy, pass, [Large Convoy], [Local Heat Trapping], [Lake Marineris], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Deep Well Heating], [Ice Cap Melting], power-plant, sell-card, sell-card, sell-card, [Energy Tapping], [Biomass Combustors], pass,
+terraformed in generation 14, VP 95

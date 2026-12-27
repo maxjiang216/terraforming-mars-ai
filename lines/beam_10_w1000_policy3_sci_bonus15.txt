@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Search For Life], [Nuclear Zone], [Invention Contest], pass,
+gen 2: pass, [Earth Office], [Quantum Extractor], [Technology Demonstration], [Investment Loan], [Mass Converter], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Imported GHG], heat->temp, pass,
+gen 4: buy, pass, [Ice Asteroid], [Black Polar Dust], heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, buy, buy, buy, pass, [Nitrophilic Moss], heat->temp, heat->temp, [Flooding], [Imported Hydrogen], pass,
+gen 6: pass, [Giant Ice Asteroid], [Restricted Area], heat->temp, heat->temp, use[Restricted Area], plants->greenery, [Bushes], pass,
+gen 7: pass, [Kelp Farming], heat->temp, heat->temp, use[Restricted Area], [Trees], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Viral Enhancers], [Algae], heat->temp, heat->temp, use[Restricted Area], heat->temp, plants->greenery, [Mangrove], plants->greenery, [Business Contacts], pass,
+gen 9: buy, pass, [Moss], [Farming], [Insects], plants->greenery, plants->greenery, use[Restricted Area], [Strip Mine], pass,
+gen 10: buy, buy, buy, pass, [Soletta], [Methane From Titan], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mining Area], use[Search For Life], plants->greenery, [Lagrange Observatory], [Caretaker Contract], use[Caretaker Contract], heat->temp, pass,
+terraformed in generation 10, VP 87

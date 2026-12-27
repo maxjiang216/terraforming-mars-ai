@@ -1,0 +1,8 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Olympus Conference], [Search For Life], [Media Group], [Research], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], [Business Contacts], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Invention Contest], [Optimal Aerobraking], [Import of Advanced GHG], [Investment Loan], [Ice Asteroid], [Miranda Resort], [Imported Hydrogen], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], use[AI Central], [Imported GHG], [Convoy From Europa], [Comet], [Asteroid], heat->temp, heat->temp, heat->temp, [Heather], plants->greenery, pass,
+gen 4: buy, pass, use[AI Central], [Anti-Gravity Technology], [Big Asteroid], [Giant Ice Asteroid], [Media Archives], [Bushes], [Kelp Farming], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, buy, pass, use[AI Central], [Local Heat Trapping], [Large Convoy], [Nitrogen-Rich Asteroid], heat->temp, [Farming], plants->greenery, [Trees], plants->greenery, [Algae], plants->greenery, [Insects], pass,
+gen 6: buy, buy, pass, use[Search For Life], use[AI Central], [Plantation], [Mohole Area], plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], [Robotic Workforce: Mohole Area], [Imported Nitrogen], plants->greenery, [Mining Expedition], [Strip Mine], heat->temp, plants->greenery, pass,
+terraformed in generation 6, VP 88

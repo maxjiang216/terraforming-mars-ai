@@ -1,0 +1,12 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, pass, [Lava Flows], [Nuclear Zone], [Mining Area], pass,
+gen 2: buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, pass, [Giant Ice Asteroid], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, buy, buy, pass, [Optimal Aerobraking], [Flooding], [Convoy From Europa], plants->greenery, [Technology Demonstration], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 5: buy, pass, [Big Asteroid], [Comet], [Imported GHG], heat->temp, use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], [Artificial Lake], use[Nitrite Reducing Bacteria], pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Towing A Comet], use[Nitrite Reducing Bacteria (b)], plants->greenery, [Bushes], heat->temp, [Algae], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, [Business Contacts], [Farming], use[Nitrite Reducing Bacteria (b)], plants->greenery, [Heather], pass,
+gen 9: buy, buy, pass, [Trees], [Insects], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, city, city, [Greenhouses], use[Nitrite Reducing Bacteria], greenery, greenery, pass,
+terraformed in generation 10, VP 92

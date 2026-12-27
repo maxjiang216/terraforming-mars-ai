@@ -1,0 +1,12 @@
+corporation: Inventrix
+gen 1: buy, pass, [Nitrite Reducing Bacteria], [Investment Loan], [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, pass, [Subterranean Reservoir], [Nuclear Zone], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 3: buy, buy, pass, [Flooding], [Kelp Farming], use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, buy, buy, pass, [Algae], plants->greenery, use[Nitrite Reducing Bacteria (b)], [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Black Polar Dust], plants->greenery, [Technology Demonstration], use[Nitrite Reducing Bacteria], pass,
+gen 6: pass, [Moss], [Ice Asteroid], plants->greenery, [Insects], use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Lava Flows], plants->greenery, plants->greenery, [Convoy From Europa], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, heat->temp, [Bushes], use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, pass, [Deimos Down], use[Nitrite Reducing Bacteria], [Deep Well Heating], plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+gen 10: buy, buy, pass, [Trees], plants->greenery, plants->greenery, plants->greenery, heat->temp, asteroid, asteroid, [Business Contacts], [Earth Office], [Invention Contest], [Media Archives], use[Nitrite Reducing Bacteria (b)], asteroid, pass,
+terraformed in generation 10, VP 77

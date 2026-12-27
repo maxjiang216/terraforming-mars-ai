@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Titanium Mine], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Advanced Alloys], [Technology Demonstration], [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, buy, pass, [Flooding], [Investment Loan], [Optimal Aerobraking], [Convoy From Europa], plants->greenery, [Imported GHG], heat->temp, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], pass,
+gen 5: buy, buy, pass, [Big Asteroid], [Ice Asteroid], heat->temp, plants->greenery, heat->temp, pass,
+gen 6: buy, buy, pass, [Deimos Down], heat->temp, [Artificial Lake], [Restricted Area], [Algae], plants->greenery, use[Restricted Area], [Nitrophilic Moss], pass,
+gen 7: buy, buy, pass, [Kelp Farming], [Nitrogen-Rich Asteroid], use[Restricted Area], pass,
+gen 8: buy, buy, pass, [Trees], heat->temp, [Farming], [Bushes], use[Restricted Area], plants->greenery, plants->greenery, plants->greenery, [Insects], pass,
+gen 9: buy, pass, [Research], [Quantum Extractor], [Strip Mine], use[Restricted Area], plants->greenery, plants->greenery, [Mass Converter], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], [Moss], plants->greenery, plants->greenery, plants->greenery, power-plant, use[Restricted Area], [Business Contacts], [Carbonate Processing], power-plant, [Large Convoy], [Mineral Deposit], plants->greenery, [Invention Contest], [Deep Well Heating], pass,
+terraformed in generation 10, VP 79

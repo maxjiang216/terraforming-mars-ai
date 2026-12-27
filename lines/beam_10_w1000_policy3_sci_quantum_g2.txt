@@ -1,0 +1,11 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Earth Office], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Quantum Extractor], [Investment Loan], [Mass Converter], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Cartel], [Imported GHG], heat->temp, [Convoy From Europa], [Flooding], pass,
+gen 4: buy, pass, [Ice Asteroid], heat->temp, heat->temp, plants->greenery, aquifer, pass,
+gen 5: buy, buy, pass, [Towing A Comet], [Kelp Farming], heat->temp, plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], [Algae], heat->temp, [Business Contacts], heat->temp, [Import of Advanced GHG], [Bushes], plants->greenery, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, heat->temp, pass,
+gen 8: buy, buy, pass, [Trees], [Nitrophilic Moss], plants->greenery, greenery, plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Farming], [Mangrove], [Insects], [Restricted Area], plants->greenery, plants->greenery, heat->temp, greenery, use[Restricted Area], plants->greenery, [Large Convoy], plants->greenery, [Olympus Conference], [Invention Contest], [Media Archives], use[Search For Life], [Anti-Gravity Technology], heat->temp, pass,
+terraformed in generation 9, VP 87

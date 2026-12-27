@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Flooding], pass,
+gen 2: buy, buy, pass, [AI Central], use[AI Central], [Investment Loan], [Sponsors], [Cartel], use[Search For Life], pass,
+gen 3: pass, use[AI Central], [Quantum Extractor], [Mass Converter], pass,
+gen 4: pass, use[AI Central], [Lava Flows], [Convoy From Europa], plants->greenery, pass,
+gen 5: pass, [Giant Ice Asteroid], heat->temp, use[AI Central], pass,
+gen 6: pass, heat->temp, heat->temp, [Deimos Down], [Artificial Lake], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], plants->greenery, [Imported GHG], [Algae], heat->temp, pass,
+gen 7: buy, pass, [Ice Asteroid], heat->temp, heat->temp, [Kelp Farming], [Mining Area], use[AI Central], plants->greenery, [Nitrophilic Moss], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, use[AI Central], [Trees], plants->greenery, [Strip Mine], pass,
+gen 9: buy, pass, [Bushes], [Insects], use[AI Central], [Mohole Area], [Robotic Workforce: Mohole Area], plants->greenery, pass,
+gen 10: buy, buy, buy, buy, pass, [Farming], [Soletta], [Fusion Power], [Heather], use[AI Central], [Import of Advanced GHG], [Business Contacts], [Local Heat Trapping], [Media Archives], power-plant, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, greenery, pass,
+terraformed in generation 10, VP 80

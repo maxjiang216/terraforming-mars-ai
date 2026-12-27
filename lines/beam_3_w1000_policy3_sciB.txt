@@ -1,0 +1,10 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Research Outpost], [Research], [Search For Life], [Lagrange Observatory], [Invention Contest], [Technology Demonstration], [Earth Office], [Business Contacts], [Investment Loan], [Mass Converter], pass,
+gen 2: buy, buy, pass, [Quantum Extractor], [AI Central], use[AI Central], pass,
+gen 3: pass, [Optimal Aerobraking], [Convoy From Europa], [Nuclear Zone], use[AI Central], [Imported GHG], heat->temp, [Flooding], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], use[AI Central], [Asteroid], heat->temp, [Media Archives], [Towing A Comet], plants->greenery, heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], use[AI Central], [Mining Area], [Imported Hydrogen], [Heather], [Import of Advanced GHG], heat->temp, heat->temp, plants->greenery, [Bushes], heat->temp, pass,
+gen 6: buy, pass, [Lava Flows], [Kelp Farming], heat->temp, plants->greenery, use[AI Central], [Trees], pass,
+gen 7: pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[AI Central], [Algae], [Mangrove], [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Strip Mine], use[AI Central], [Local Heat Trapping], plants->greenery, [Nitrophilic Moss], use[Search For Life], [Trans-Neptune Probe], heat->temp, pass,
+terraformed in generation 8, VP 83

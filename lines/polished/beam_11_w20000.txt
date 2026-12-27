@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Business Network], use[Business Network], [Media Group], [Technology Demonstration], [Invention Contest], [Convoy From Europa], [Investment Loan], [Business Contacts], [Giant Ice Asteroid], [Nuclear Zone], [Research], [Acquired Company], [Cartel], plants->greenery, pass,
+gen 2: buy, buy, pass, use[Business Network], [Sponsors], [Miranda Resort], [Imported Hydrogen], pass,
+gen 3: buy, pass, use[Business Network], [Flooding], [Large Convoy], [Import of Advanced GHG], [Bribed Committee], plants->greenery, asteroid, pass,
+gen 4: buy, pass, use[Business Network], [Imported GHG], [Ice Asteroid], [Mohole Area], plants->greenery, [Kelp Farming], heat->temp, pass,
+gen 5: buy, buy, pass, use[Business Network], [Deimos Down], heat->temp, [Bushes], [Algae], plants->greenery, pass,
+gen 6: buy, buy, pass, use[Business Network], [Lava Flows], [Nitrogen-Rich Asteroid], [Deep Well Heating], heat->temp, plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, pass, [Restricted Area], use[Restricted Area], use[Business Network], [Protected Valley], heat->temp, plants->greenery, [Farming], [Trees], [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, use[Restricted Area], use[Business Network], [Soletta], [Mining Expedition], [Mineral Deposit], [Mangrove], heat->temp, plants->greenery, plants->greenery, plants->greenery, [Open City], asteroid, pass,
+terraformed in generation 8, VP 83

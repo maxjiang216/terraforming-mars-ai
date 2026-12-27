@@ -1,0 +1,14 @@
+corporation: Inventrix
+gen 1: pass, [Giant Ice Asteroid], [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], pass,
+gen 2: pass, [Nitrophilic Moss], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, buy, buy, buy, pass, [Nuclear Zone], [Flooding], plants->greenery, [Optimal Aerobraking], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, buy, buy, pass, [Noctis Farming], use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, buy, pass, [Algae], use[Nitrite Reducing Bacteria], plants->greenery, [Cartel], sell-card, sell-card, [Investment Loan], [Technology Demonstration], [Lichen], pass,
+gen 6: pass, [Convoy From Europa], plants->greenery, [Kelp Farming], use[Nitrite Reducing Bacteria], heat->temp, pass,
+gen 7: pass, use[Nitrite Reducing Bacteria], asteroid, plants->greenery, asteroid, pass,
+gen 8: buy, buy, buy, pass, [Insects], use[Nitrite Reducing Bacteria], plants->greenery, [Ice Asteroid], plants->greenery, heat->temp, [Mining Area], pass,
+gen 9: pass, use[Nitrite Reducing Bacteria], asteroid, plants->greenery, asteroid, asteroid, pass,
+gen 10: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 11: buy, buy, pass, use[Nitrite Reducing Bacteria], [Lava Flows], asteroid, asteroid, plants->greenery, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Trees], pass,
+gen 12: buy, buy, pass, use[Nitrite Reducing Bacteria], plants->greenery, plants->greenery, [Deimos Down], [Towing A Comet], plants->greenery, plants->greenery, [Artificial Lake], [Business Contacts], [Heather], [Invention Contest], sell-card, pass,
+terraformed in generation 12, VP 82

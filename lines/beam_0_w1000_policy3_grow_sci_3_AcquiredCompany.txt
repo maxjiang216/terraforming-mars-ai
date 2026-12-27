@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], [Convoy From Europa], heat->temp, [Invention Contest], [Imported GHG], [Comet], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [AI Central], use[AI Central], [Local Heat Trapping], plants->greenery, [Nuclear Zone], heat->temp, [Cartel], pass,
+gen 4: buy, buy, pass, [Anti-Gravity Technology], use[AI Central], [Imported Hydrogen], [Flooding], plants->greenery, heat->temp, [Asteroid], [Heather], [Business Contacts], [Miranda Resort], heat->temp, heat->temp, pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Giant Ice Asteroid], [Ice Asteroid], heat->temp, [Kelp Farming], [Restricted Area], plants->greenery, use[Restricted Area], [Bushes], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Algae], use[AI Central], [Trees], [Nitrogen-Rich Asteroid], plants->greenery, use[Restricted Area], [Protected Valley], [Insects], pass,
+gen 7: buy, buy, pass, [Strip Mine], [Farming], plants->greenery, plants->greenery, use[AI Central], [Methane From Titan], [Satellites], use[Restricted Area], plants->greenery, [Acquired Company], pass,
+gen 8: buy, buy, pass, [Soletta], [Aerobraked Ammonia Asteroid], use[AI Central], [Mohole Area], [Robotic Workforce: Mohole Area], [Corporate Stronghold], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Media Archives], use[Search For Life], city, city, heat->temp, pass,
+terraformed in generation 8, VP 95

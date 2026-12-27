@@ -1,0 +1,11 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Nuclear Zone], [Lava Flows], plants->greenery, pass,
+gen 2: buy, buy, buy, pass, [Mining Area], [Flooding], plants->greenery, pass,
+gen 3: buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], heat->temp, pass,
+gen 4: pass, plants->greenery, [Giant Ice Asteroid], [Local Heat Trapping], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, [Imported Hydrogen], [Algae], heat->temp, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, [Nitrophilic Moss], [Insects], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Big Asteroid], [Deimos Down], plants->greenery, [Imported GHG], heat->temp, heat->temp, plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Trees], [Bushes], [Windmills], [Open City], plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 9, VP 82

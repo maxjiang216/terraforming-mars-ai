@@ -1,0 +1,11 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Nuclear Zone], [Fueled Generators], pass,
+gen 2: buy, pass, [AI Central], use[AI Central], [Investment Loan], pass,
+gen 3: buy, buy, pass, [Quantum Extractor], [Mass Converter], [Lagrange Observatory], use[AI Central], pass,
+gen 4: pass, [Anti-Gravity Technology], [Media Group], [Invention Contest], use[AI Central], [Optimal Aerobraking], [Technology Demonstration], [Flooding], [Imported GHG], [Convoy From Europa], heat->temp, [Business Contacts], [Asteroid], heat->temp, [Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Imported Hydrogen], use[AI Central], [Comet], [Media Archives], [Kelp Farming], heat->temp, heat->temp, plants->greenery, heat->temp, [Moss], pass,
+gen 6: buy, buy, pass, [Deimos Down], [Trees], use[AI Central], [Cartel], plants->greenery, heat->temp, heat->temp, [Heather], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], use[AI Central], plants->greenery, [Grass], plants->greenery, heat->temp, [Protected Valley], [Insects], pass,
+gen 8: buy, buy, buy, pass, [Algae], [Methane From Titan], use[AI Central], plants->greenery, [Farming], [Lunar Beam], [Miranda Resort], pass,
+gen 9: buy, buy, buy, buy, pass, [Soletta], [Satellites], use[AI Central], [Corporate Stronghold], [Nitrophilic Moss], [Local Heat Trapping], [Import of Advanced GHG], use[Search For Life], plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 9, VP 94

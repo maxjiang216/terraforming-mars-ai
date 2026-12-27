@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Convoy From Europa], [Business Contacts], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Bribed Committee], [AI Central], use[AI Central], heat->temp, [Imported GHG], heat->temp, [Media Archives], [Flooding], [Asteroid], plants->greenery, [Ice Asteroid], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Lava Flows], [Heather], heat->temp, heat->temp, use[AI Central], [Mining Area], [Invention Contest], [Acquired Company], [Miranda Resort], plants->greenery, pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Kelp Farming], heat->temp, heat->temp, [Algae], plants->greenery, [Bushes], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Trees], use[AI Central], [Large Convoy], heat->temp, [Farming], plants->greenery, plants->greenery, plants->greenery, [Nitrophilic Moss], [Insects], pass,
+gen 7: buy, pass, [Black Polar Dust], plants->greenery, plants->greenery, plants->greenery, use[AI Central], plants->greenery, [Methane From Titan], greenery, [Mangrove], greenery, [Mining Expedition], use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 92

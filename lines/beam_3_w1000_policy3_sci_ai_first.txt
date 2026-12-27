@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Technology Demonstration], [Investment Loan], [Nuclear Zone], [Deep Well Heating], [AI Central], use[AI Central], [Mining Rights], pass,
+gen 2: pass, [Quantum Extractor], use[AI Central], pass,
+gen 3: buy, buy, pass, [Mass Converter], [Optimal Aerobraking], [Lagrange Observatory], use[AI Central], [Earth Office], [Imported GHG], [Imported Hydrogen], plants->greenery, heat->temp, [Cartel], pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], use[AI Central], heat->temp, [Import of Advanced GHG], [Bribed Committee], [Asteroid], [Convoy From Europa], heat->temp, [Invention Contest], [Business Contacts], [Media Archives], [Ice Asteroid], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Big Asteroid], [Comet], heat->temp, heat->temp, heat->temp, [Corporate Stronghold], [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Kelp Farming], plants->greenery, use[AI Central], [Trees], [Large Convoy], plants->greenery, [Bushes], [Local Heat Trapping], plants->greenery, heat->temp, heat->temp, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Farming], use[AI Central], [Algae], [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Mohole Area], [Robotic Workforce: Mohole Area], [Miranda Resort], [Soletta], use[AI Central], [Mining Area], [Satellites], pass,
+gen 9: buy, buy, pass, [Protected Valley], [Grass], [Energy Saving], use[AI Central], [Methane From Titan], use[Search For Life], [Business Network], heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Business Network], [Noctis City], pass,
+terraformed in generation 9, VP 99

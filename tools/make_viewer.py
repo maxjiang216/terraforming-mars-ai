@@ -59,7 +59,7 @@ def main():
     # Per corporation: its best game that still replays (games from before an engine
     # fix may not), and for each better generation than 8 the best checked one.
     found = {}
-    for p in glob.glob(str(ROOT / "lines/beam_*.txt")):
+    for p in glob.glob(str(ROOT / "lines/beam_*.txt")) + glob.glob(str(ROOT / "lines/alpha_*.txt")):
         text = Path(p).read_text()
         end = re.search(r"generation (\d+), VP (\d+)", text)
         if end:

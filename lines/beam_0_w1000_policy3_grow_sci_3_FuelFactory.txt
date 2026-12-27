@@ -1,0 +1,10 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Lagrange Observatory], [Investment Loan], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Import of Advanced GHG], use[Search For Life], [Convoy From Europa], heat->temp, [Invention Contest], [Imported Hydrogen], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, pass, [AI Central], heat->temp, [Imported GHG], heat->temp, use[AI Central], [Cartel], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], heat->temp, heat->temp, [Flooding], use[AI Central], [Land Claim], [Ice Asteroid], [Business Contacts], [Algae], plants->greenery, [Miranda Resort], heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[AI Central], [Comet], [Kelp Farming], heat->temp, heat->temp, [Local Heat Trapping], plants->greenery, [Heather], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, use[AI Central], [Trees], [Protected Valley], [Bushes], plants->greenery, heat->temp, pass,
+gen 7: pass, use[AI Central], [Nitrophilic Moss], [Insects], plants->greenery, plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Farming], use[AI Central], [Methane From Titan], [Soletta], plants->greenery, plants->greenery, plants->greenery, greenery, greenery, city, plants->greenery, city, heat->temp, pass,
+terraformed in generation 8, VP 94

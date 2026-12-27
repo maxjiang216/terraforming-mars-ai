@@ -1,0 +1,12 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Extreme-Cold Fungus], [Giant Ice Asteroid], use[Extreme-Cold Fungus], pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Nuclear Zone], use[Extreme-Cold Fungus], plants->greenery, [Moss], pass,
+gen 3: buy, buy, pass, [Comet], use[Extreme-Cold Fungus], pass,
+gen 4: buy, pass, [Ice Asteroid], [Algae], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 5: buy, buy, pass, [Kelp Farming], use[Extreme-Cold Fungus], plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], use[Extreme-Cold Fungus], pass,
+gen 7: buy, pass, [Convoy From Europa], plants->greenery, plants->greenery, [Insects], use[Extreme-Cold Fungus], [Technology Demonstration], [Lava Flows], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Deimos Down], [Artificial Lake], use[Extreme-Cold Fungus], plants->greenery, [Mining Area], plants->greenery, plants->greenery, [Trees], pass,
+gen 9: buy, buy, buy, pass, [Bushes], [Big Asteroid], plants->greenery, use[Extreme-Cold Fungus], plants->greenery, plants->greenery, [Methane From Titan], pass,
+gen 10: buy, buy, pass, [Deep Well Heating], plants->greenery, asteroid, heat->temp, [Business Contacts], [Farming], plants->greenery, plants->greenery, [Research], [Investment Loan], [Media Archives], asteroid, pass,
+terraformed in generation 10, VP 82

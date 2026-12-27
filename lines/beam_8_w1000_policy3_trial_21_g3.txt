@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Business Contacts], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Flooding], [Sponsors], plants->greenery, [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Moss], pass,
+gen 4: pass, [Lava Flows], [Convoy From Europa], [Mining Area], pass,
+gen 5: buy, pass, [Technology Demonstration], [Ice Asteroid], heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Imported Hydrogen], [Mohole Area], plants->greenery, [Subterranean Reservoir], plants->greenery, [Nitrophilic Moss], use[Nitrite Reducing Bacteria], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Algae], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, [Big Asteroid], [Bushes], plants->greenery, [Insects], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, plants->greenery, [Deimos Down], plants->greenery, heat->temp, asteroid, [Mangrove], [Trees], pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Peroxide Power], plants->greenery, power-plant, power-plant, power-plant, power-plant, [Large Convoy], [Hired Raiders], use[Nitrite Reducing Bacteria], [Invention Contest], [Development Center], use[Development Center], [Imported GHG], heat->temp, pass,
+terraformed in generation 10, VP 80

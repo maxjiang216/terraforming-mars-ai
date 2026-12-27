@@ -1,0 +1,11 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Nuclear Zone], [Flooding], plants->greenery, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, buy, pass, [Ice Asteroid], [Investment Loan], [Algae], plants->greenery, pass,
+gen 4: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Nitrophilic Moss], heat->temp, pass,
+gen 5: buy, pass, [Kelp Farming], [Technology Demonstration], plants->greenery, [Moss], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Heather], pass,
+gen 7: buy, buy, pass, plants->greenery, plants->greenery, [Insects], [Black Polar Dust], [Towing A Comet], pass,
+gen 8: pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Deimos Down], [Big Asteroid], heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Trees], [Farming], plants->greenery, plants->greenery, plants->greenery, [Business Contacts], [Comet], heat->temp, [Invention Contest], [Mangrove], [Tundra Farming], pass,
+terraformed in generation 9, VP 79

@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Business Contacts], [Mohole Area], [Olympus Conference], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Sponsors], [Investment Loan], [Convoy From Europa], [Invention Contest], [Mining Area], plants->greenery, [Cartel], pass,
+gen 3: buy, buy, pass, [Media Group], [Lava Flows], heat->temp, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], [Robotic Workforce: Mohole Area], heat->temp, pass,
+gen 5: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, plants->greenery, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Ice Asteroid], heat->temp, heat->temp, [Bushes], plants->greenery, [Trees], pass,
+gen 7: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Heather], [Research], plants->greenery, [Local Heat Trapping], plants->greenery, [Quantum Extractor], [Imported GHG], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Mass Converter], [Farming], [Algae], plants->greenery, [Insects], plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Mining Expedition], [Black Polar Dust], [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Restricted Area], [Media Archives], greenery, use[Restricted Area], [Lagrange Observatory], [AI Central], use[AI Central], [Hired Raiders], [Mineral Deposit], [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 85

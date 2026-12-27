@@ -1,0 +1,12 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Media Group], [Lava Flows], [Technology Demonstration], [Nitrophilic Moss], [Sponsors], pass,
+gen 3: buy, buy, buy, buy, pass, [Mars University], [Imported Hydrogen], plants->greenery, [Investment Loan], [Convoy From Europa], [Mining Area], pass,
+gen 4: buy, buy, buy, pass, [Ice Asteroid], plants->greenery, [Media Archives], [Kelp Farming], pass,
+gen 5: buy, buy, buy, pass, [Algae], [Mohole Area], plants->greenery, [Black Polar Dust], [Imported GHG], heat->temp, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Heather], plants->greenery, plants->greenery, [Insects], heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Towing A Comet], plants->greenery, [Miranda Resort], [Bushes], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, [Deimos Down], heat->temp, heat->temp, plants->greenery, plants->greenery, plants->greenery, asteroid, [Mangrove], [Trees], pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Olympus Conference], [Robotic Workforce: Mohole Area], heat->temp, plants->greenery, [Medical Lab], [Quantum Extractor], [Mass Converter], pass,
+gen 10: buy, buy, buy, buy, pass, [Lunar Beam], [Soletta], [Fusion Power], [Power Grid], [Invention Contest], plants->greenery, plants->greenery, plants->greenery, [Lagrange Observatory], plants->greenery, plants->greenery, [Local Heat Trapping], [Research], [Import of Advanced GHG], [Business Network], use[Business Network], plants->greenery, [Mineral Deposit], [Immigrant City], heat->temp, pass,
+terraformed in generation 10, VP 93

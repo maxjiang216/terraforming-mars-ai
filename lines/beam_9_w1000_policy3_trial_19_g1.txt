@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, pass, [Water Import From Europa], [Earth Office], [Sponsors], pass,
+gen 2: buy, buy, pass, [Nuclear Zone], [Cartel], pass,
+gen 3: buy, buy, buy, buy, pass, [Media Group], [Flooding], [Investment Loan], [Technology Demonstration], unmi-tr, use[Water Import From Europa], pass,
+gen 4: pass, [Lava Flows], [Mining Area], plants->greenery, use[Water Import From Europa], unmi-tr, pass,
+gen 5: buy, pass, use[Water Import From Europa], [Nitrophilic Moss], unmi-tr, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], use[Water Import From Europa], plants->greenery, pass,
+gen 7: buy, pass, [Kelp Farming], use[Water Import From Europa], [Algae], plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Water Import From Europa], plants->greenery, [Business Contacts], unmi-tr, pass,
+gen 9: buy, pass, [Deimos Down], [Bushes], plants->greenery, plants->greenery, [Moss], [Insects], heat->temp, unmi-tr, pass,
+gen 10: buy, buy, pass, [Big Asteroid], plants->greenery, plants->greenery, [Protected Valley], [Miranda Resort], asteroid, plants->greenery, asteroid, pass,
+gen 11: buy, pass, asteroid, [Trees], asteroid, plants->greenery, plants->greenery, asteroid, greenery, plants->greenery, unmi-tr, pass,
+terraformed in generation 11, VP 80

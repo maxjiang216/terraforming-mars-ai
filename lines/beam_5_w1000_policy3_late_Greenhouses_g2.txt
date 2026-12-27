@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Greenhouses], pass,
+gen 2: buy, pass, [Nuclear Zone], pass,
+gen 3: buy, pass, [Convoy From Europa], [Technology Demonstration], [Flooding], plants->greenery, [Mining Rights], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], pass,
+gen 6: buy, buy, pass, [Towing A Comet], [Mohole Area], [Kelp Farming], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Algae], [Black Polar Dust], plants->greenery, [Robotic Workforce: Mohole Area], heat->temp, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, heat->temp, [Heather], [Insects], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, [Protected Valley], heat->temp, [Trees], pass,
+gen 10: buy, buy, pass, plants->greenery, plants->greenery, [Bushes], plants->greenery, heat->temp, heat->temp, [Business Contacts], [Farming], [Mangrove], pass,
+gen 11: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Biomass Combustors], heat->temp, [Soletta], [Restricted Area], use[Restricted Area], plants->greenery, [Invention Contest], [Inventors' Guild], use[Inventors' Guild], plants->greenery, plants->greenery, [Research], [Corporate Stronghold], [Deep Well Heating], pass,
+terraformed in generation 11, VP 79

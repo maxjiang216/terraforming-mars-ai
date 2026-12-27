@@ -1,0 +1,16 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Lava Flows], [Nuclear Zone], pass,
+gen 2: buy, pass, [Underground Detonations], pass,
+gen 3: buy, pass, [Satellites], asteroid, power-plant, pass,
+gen 4: buy, buy, buy, pass, [Flooding], [Convoy From Europa], [Hired Raiders], plants->greenery, [Mining Area], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], pass,
+gen 6: pass, greenery, plants->greenery, use[Underground Detonations], pass,
+gen 7: buy, buy, buy, pass, [Rad-Chem Factory], [Ice Asteroid], [Algae], pass,
+gen 8: buy, buy, buy, pass, [Kelp Farming], [Optimal Aerobraking], [Nitrophilic Moss], pass,
+gen 9: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], use[Underground Detonations], plants->greenery, [Lichen], [Moss], pass,
+gen 10: buy, buy, buy, pass, [Great Dam], [Towing A Comet], use[Underground Detonations], [Technology Demonstration], plants->greenery, [Insects], plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, pass, use[Underground Detonations], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Big Asteroid], [Strip Mine], [Business Contacts], [Giant Space Mirror], pass,
+gen 12: pass, [Deimos Down], use[Underground Detonations], [Adapted Lichen], [Artificial Lake], plants->greenery, heat->temp, asteroid, plants->greenery, heat->temp, pass,
+gen 13: buy, pass, use[Underground Detonations], [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 14: buy, pass, [Cartel], plants->greenery, asteroid, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, power-plant, power-plant, power-plant, plants->greenery, power-plant, pass,
+terraformed in generation 14, VP 80

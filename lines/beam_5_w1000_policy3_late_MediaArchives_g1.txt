@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Earth Office], [Media Archives], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, pass, [Sponsors], [Mining Rights], [Cartel], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, buy, buy, pass, [Black Polar Dust], [Media Group], [Imported Hydrogen], [Technology Demonstration], [Investment Loan], [Convoy From Europa], plants->greenery, [Business Contacts], [Mohole Area], pass,
+gen 6: buy, pass, [Ice Asteroid], [Flooding], [Kelp Farming], heat->temp, plants->greenery, [Nitrophilic Moss], pass,
+gen 7: buy, buy, pass, [Algae], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Deimos Down], plants->greenery, [Bushes], plants->greenery, [Insects], heat->temp, pass,
+gen 9: buy, buy, pass, [Towing A Comet], plants->greenery, heat->temp, heat->temp, plants->greenery, [Protected Valley], asteroid, [Farming], plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Trees], heat->temp, plants->greenery, plants->greenery, [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, [Research], [Medical Lab], [Mass Converter], [Restricted Area], use[Restricted Area], [Invention Contest], [Miranda Resort], [Imported GHG], [Carbonate Processing], asteroid, pass,
+terraformed in generation 10, VP 78

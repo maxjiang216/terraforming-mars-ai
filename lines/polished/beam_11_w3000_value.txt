@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Flooding], [Convoy From Europa], [Black Polar Dust], [Nuclear Zone], [Sponsors], [Cartel], plants->greenery, pass,
+gen 2: buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Lichen], pass,
+gen 3: buy, buy, buy, buy, pass, [Local Heat Trapping], [Investment Loan], [Big Asteroid], [Ice Asteroid], heat->temp, plants->greenery, pass,
+gen 4: buy, buy, buy, buy, pass, [Imported Hydrogen], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 5: pass, [Giant Ice Asteroid], [Algae], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Deimos Down], [Mohole Area], heat->temp, plants->greenery, pass,
+gen 7: buy, buy, pass, plants->greenery, [Insects], [Nitrogen-Rich Asteroid], heat->temp, heat->temp, asteroid, pass,
+gen 8: buy, buy, pass, heat->temp, [Deep Well Heating], greenery, pass,
+gen 9: buy, pass, [Breathing Filters], [Bushes], plants->greenery, plants->greenery, [Mangrove], plants->greenery, plants->greenery, plants->greenery, greenery, plants->greenery, greenery, [Eos Chasma National Park], pass,
+terraformed in generation 9, VP 79

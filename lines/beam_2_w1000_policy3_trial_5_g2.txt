@@ -1,0 +1,15 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Giant Ice Asteroid], pass,
+gen 2: buy, buy, buy, pass, [Standard Technology], [Flooding], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 4: buy, pass, [Black Polar Dust], heat->temp, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Algae], plants->greenery, [Mohole Area], [Nitrophilic Moss], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, plants->greenery, asteroid, heat->temp, pass,
+gen 9: pass, heat->temp, [Trees], [Technology Demonstration], [Bushes], [Insects], plants->greenery, plants->greenery, greenery, pass,
+gen 10: buy, buy, pass, heat->temp, [Farming], plants->greenery, plants->greenery, plants->greenery, greenery, heat->temp, power-plant, [Heather], pass,
+gen 11: buy, buy, pass, [Soletta], plants->greenery, [Grass], pass,
+gen 12: pass, pass,
+gen 13: buy, pass, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, [Open City], heat->temp, pass,
+terraformed in generation 13, VP 92

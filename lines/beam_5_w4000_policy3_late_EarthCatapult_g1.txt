@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Earth Catapult], [Deep Well Heating], pass,
+gen 2: buy, buy, buy, buy, pass, [Carbonate Processing], [Earth Office], [Investment Loan], [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 4: buy, buy, buy, pass, [Media Group], [Flooding], heat->temp, [Technology Demonstration], [Sponsors], [Business Contacts], [Mining Rights], [Invention Contest], [Convoy From Europa], [Cartel], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Imported GHG], heat->temp, pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 7: buy, buy, pass, [Deimos Down], [Large Convoy], [Artificial Lake], [Trees], plants->greenery, [Mohole Area], [Bushes], plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Algae], plants->greenery, [Insects], heat->temp, heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Towing A Comet], plants->greenery, [Olympus Conference], [Robotic Workforce: Mohole Area], plants->greenery, heat->temp, plants->greenery, greenery, [Research], [Quantum Extractor], [Media Archives], [Mass Converter], [Miranda Resort], pass,
+gen 10: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, [Caretaker Contract], use[Caretaker Contract], [Methane From Titan], [Medical Lab], city, city, heat->temp, pass,
+terraformed in generation 10, VP 93

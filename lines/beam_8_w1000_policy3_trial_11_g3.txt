@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, pass, [Giant Ice Asteroid], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, pass, [Lava Flows], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Inventors' Guild], [Flooding], [Mining Area], pass,
+gen 4: buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], heat->temp, use[Inventors' Guild], pass,
+gen 5: buy, pass, [Ice Asteroid], [Algae], plants->greenery, heat->temp, pass,
+gen 6: buy, pass, [Kelp Farming], [Technology Demonstration], [Nitrophilic Moss], use[Inventors' Guild], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, use[Inventors' Guild], pass,
+gen 8: pass, [Towing A Comet], [Bushes], plants->greenery, plants->greenery, [Insects], use[Inventors' Guild], plants->greenery, heat->temp, pass,
+gen 9: pass, [Deimos Down], plants->greenery, plants->greenery, [Biomass Combustors], [Strip Mine], use[Inventors' Guild], [Trees], heat->temp, plants->greenery, pass,
+gen 10: buy, buy, pass, [Black Polar Dust], [Deep Well Heating], use[Inventors' Guild], [Farming], plants->greenery, plants->greenery, pass,
+gen 11: buy, buy, buy, pass, [Mohole Area], heat->temp, [Peroxide Power], [Import of Advanced GHG], power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, plants->greenery, use[Inventors' Guild], plants->greenery, [Mangrove], plants->greenery, [Business Contacts], plants->greenery, [Imported GHG], [Windmills], heat->temp, pass,
+terraformed in generation 11, VP 79

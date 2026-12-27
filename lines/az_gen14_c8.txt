@@ -1,0 +1,16 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Technology Demonstration], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, pass, [Lava Flows], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Flooding], [Mining Area], [Nitrophilic Moss], pass,
+gen 4: buy, pass, [Ice Asteroid], pass,
+gen 5: buy, pass, [Convoy From Europa], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 6: buy, pass, [Security Fleet], aquifer, pass,
+gen 7: buy, buy, pass, [Algae], [Black Polar Dust], [Insulation], heat->temp, plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Big Asteroid], [Heather], plants->greenery, sell-card, [Imported Hydrogen], plants->greenery, [Business Contacts], pass,
+gen 9: pass, [Protected Valley], [Insects], plants->greenery, asteroid, pass,
+gen 10: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Deimos Down], plants->greenery, pass,
+gen 11: buy, buy, pass, [Trees], [Water Splitting Plant], plants->greenery, plants->greenery, greenery, plants->greenery, asteroid, asteroid, pass,
+gen 12: buy, buy, pass, [Local Heat Trapping], [GHG Factories], plants->greenery, plants->greenery, plants->greenery, greenery, greenery, power-plant, pass,
+gen 13: buy, buy, pass, greenery, plants->greenery, greenery, plants->greenery, plants->greenery, [Mohole Area], [Biomass Combustors], pass,
+gen 14: buy, pass, [Underground City], greenery, use[Water Splitting Plant], plants->greenery, plants->greenery, heat->temp, greenery, sell-card, sell-card, [Invention Contest], sell-card, pass,
+terraformed in generation 14, VP 93

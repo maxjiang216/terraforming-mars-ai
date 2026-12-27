@@ -1,0 +1,17 @@
+corporation: Inventrix
+gen 1: pass, [Space Station], [Power Plant], [Colonizer Training Camp], pass,
+gen 2: buy, buy, pass, [Callisto Penal Mines], [Mine], pass,
+gen 3: pass, pass,
+gen 4: buy, buy, buy, pass, [Beam From A Thorium Asteroid], pass,
+gen 5: buy, buy, buy, pass, [Investment Loan], [Nuclear Zone], pass,
+gen 6: buy, buy, buy, pass, [Deep Well Heating], [Energy Tapping], heat->temp, [Technology Demonstration], [Local Heat Trapping], pass,
+gen 7: buy, pass, [Water Splitting Plant], [Power Supply Consortium], heat->temp, use[Water Splitting Plant], pass,
+gen 8: buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], use[Water Splitting Plant], heat->temp, pass,
+gen 9: buy, pass, [Convoy From Europa], [Business Contacts], [Space Mirrors], use[Water Splitting Plant], heat->temp, [Mining Area], [Trans-Neptune Probe], pass,
+gen 10: buy, buy, buy, pass, use[Water Splitting Plant], [Flooding], plants->greenery, [Insects], [Power Infrastructure], heat->temp, [Optimal Aerobraking], pass,
+gen 11: buy, buy, buy, buy, pass, aquifer, [Small Animals], heat->temp, use[Water Splitting Plant], sell-card, sell-card, sell-card, pass,
+gen 12: buy, buy, buy, buy, pass, [Kelp Farming], plants->greenery, heat->temp, [Trees], use[Water Splitting Plant], sell-card, [Hired Raiders], pass,
+gen 13: buy, buy, buy, pass, aquifer, [Giant Space Mirror], heat->temp, plants->greenery, plants->greenery, use[Water Splitting Plant], asteroid, [Noctis Farming], sell-card, pass,
+gen 14: buy, buy, buy, buy, pass, heat->temp, [Business Network], aquifer, aquifer, plants->greenery, plants->greenery, use[Water Splitting Plant], sell-card, sell-card, [Development Center], use[Development Center], sell-card, sell-card, sell-card, use[Business Network], sell-card, pass,
+gen 15: buy, buy, buy, buy, pass, [Ganymede Colony], heat->temp, heat->temp, plants->greenery, [Deimos Down], [Great Dam], use[Water Splitting Plant], use[Development Center], use[Business Network], sell-card, sell-card, [Invention Contest], sell-card, pass,
+terraformed in generation 15, VP 72

@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Olympus Conference], [Cartel], [Convoy From Europa], [Invention Contest], [Bribed Committee], [Technology Demonstration], [Investment Loan], [Lava Flows], pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Restricted Area], plants->greenery, [Mining Area], [Imported Hydrogen], plants->greenery, use[Restricted Area], [Nitrophilic Moss], pass,
+gen 4: buy, buy, pass, [Comet], [Kelp Farming], [Media Archives], use[Restricted Area], [Algae], pass,
+gen 5: buy, buy, pass, [Optimal Aerobraking], [Nitrogen-Rich Asteroid], heat->temp, use[Restricted Area], [Imported GHG], heat->temp, [Bushes], plants->greenery, plants->greenery, pass,
+gen 6: buy, buy, pass, [Towing A Comet], [Insects], use[Restricted Area], plants->greenery, plants->greenery, [Research], [Quantum Extractor], [Import of Advanced GHG], [Mass Converter], heat->temp, pass,
+gen 7: buy, pass, [Miranda Resort], [Big Asteroid], use[Restricted Area], [Trees], plants->greenery, plants->greenery, greenery, plants->greenery, heat->temp, pass,
+gen 8: buy, buy, pass, heat->temp, [Deep Well Heating], [Mangrove], [Farming], use[Restricted Area], plants->greenery, heat->temp, [Tundra Farming], power-plant, plants->greenery, asteroid, pass,
+terraformed in generation 8, VP 83

@@ -1,0 +1,16 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Business Contacts], [Protected Habitats], [Mohole Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Mining Area], [Mining Rights], pass,
+gen 3: buy, pass, [Ice Asteroid], [Flooding], plants->greenery, [Nitrophilic Moss], heat->temp, pass,
+gen 4: buy, buy, pass, [Convoy From Europa], heat->temp, [Sponsors], pass,
+gen 5: pass, [Power Infrastructure], power-plant, plants->greenery, asteroid, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, pass,
+gen 7: buy, pass, [Lava Flows], [Kelp Farming], heat->temp, plants->greenery, pass,
+gen 8: buy, buy, pass, [Strip Mine], [Space Station], heat->temp, plants->greenery, pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Cartel], pass,
+gen 10: buy, buy, pass, [Big Asteroid], [Security Fleet], heat->temp, asteroid, pass,
+gen 11: buy, pass, [Invention Contest], [Black Polar Dust], [Comet], [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, pass,
+gen 12: buy, buy, buy, buy, pass, [Deimos Down], [Trees], [Media Group], [Vesta Shipyard], plants->greenery, pass,
+gen 13: pass, plants->greenery, plants->greenery, pass,
+gen 14: buy, pass, [Development Center], plants->greenery, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, greenery, power-plant, pass,
+terraformed in generation 14, VP 72

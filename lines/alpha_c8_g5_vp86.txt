@@ -1,0 +1,7 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Olympus Conference], [Invention Contest], [Optimal Aerobraking], [Business Contacts], [Investment Loan], [Technology Demonstration], [Convoy From Europa], [Research], [Mineral Deposit], [Flooding], [Hired Raiders], [AI Central], [Imported GHG], use[AI Central], [Nuclear Zone], heat->temp, [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Quantum Extractor], [Mass Converter], [Import of Advanced GHG], [Imported Hydrogen], use[AI Central], [Asteroid], heat->temp, plants->greenery, [Towing A Comet], heat->temp, plants->greenery, pass,
+gen 3: buy, buy, pass, [Big Asteroid], [Giant Ice Asteroid], use[AI Central], [Local Heat Trapping], [Ice Asteroid], [Media Archives], [Restricted Area], plants->greenery, heat->temp, use[Restricted Area], [Lagrange Observatory], [Steelworks], use[Steelworks], [Ore Processor], use[Ore Processor], pass,
+gen 4: buy, buy, pass, [Anti-Gravity Technology], [Deimos Down], use[Steelworks], use[Ore Processor], use[AI Central], [Research Outpost], [Imported Nitrogen], heat->temp, heat->temp, [Mangrove], plants->greenery, [Mining Expedition], use[Restricted Area], [Water Splitting Plant], pass,
+gen 5: buy, buy, buy, buy, pass, use[Steelworks], [Ironworks], use[Ironworks], [Plantation], [Shuttles], [Large Convoy], heat->temp, use[AI Central], [Interstellar Colony Ship], [Solar Wind Power], use[Restricted Area], [Comet], [Trans-Neptune Probe], [Farming], [Rad-Chem Factory], pass,
+terraformed in generation 5, VP 86

@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Regolith Eaters], [Mining Rights], [Flooding], use[Regolith Eaters], pass,
+gen 2: buy, pass, [Nuclear Zone], use[Regolith Eaters], pass,
+gen 3: buy, buy, buy, buy, pass, [Investment Loan], [Ice Asteroid], plants->greenery, use[Regolith Eaters], [Nitrophilic Moss], pass,
+gen 4: pass, [Mohole Area], use[Regolith Eaters], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], plants->greenery, use[Regolith Eaters], pass,
+gen 6: buy, buy, pass, [Subterranean Reservoir], [Kelp Farming], heat->temp, use[Regolith Eaters], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Algae], plants->greenery, [Insects], [Technology Demonstration], [Deep Well Heating], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Local Heat Trapping], plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], [Artificial Lake], [Business Contacts], plants->greenery, [Bushes], plants->greenery, plants->greenery, pass,
+gen 10: pass, [Lava Flows], [Trees], heat->temp, plants->greenery, [Big Asteroid], plants->greenery, [Mining Area], use[Regolith Eaters], pass,
+gen 11: buy, buy, buy, buy, pass, [Farming], [Biomass Combustors], use[Regolith Eaters], [Lunar Beam], heat->temp, plants->greenery, [Restricted Area], use[Restricted Area], [Convoy From Europa], [Invention Contest], [Research], [Corporate Stronghold], plants->greenery, plants->greenery, [Imported GHG], heat->temp, pass,
+terraformed in generation 11, VP 78

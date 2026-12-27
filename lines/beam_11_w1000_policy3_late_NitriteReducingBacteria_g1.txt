@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Giant Ice Asteroid], [Investment Loan], [Nuclear Zone], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, buy, buy, pass, [Lava Flows], [Earth Office], [Business Contacts], plants->greenery, [Sponsors], [Cartel], use[Nitrite Reducing Bacteria (b)], pass,
+gen 3: buy, buy, pass, [Black Polar Dust], use[Nitrite Reducing Bacteria (b)], [Nitrophilic Moss], pass,
+gen 4: buy, buy, buy, pass, [Media Group], [Flooding], [Convoy From Europa], [Technology Demonstration], [Invention Contest], [Imported Hydrogen], plants->greenery, heat->temp, [Mining Area], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 6: buy, pass, [Algae], plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, greenery, [Bushes], use[Nitrite Reducing Bacteria (b)], [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Deimos Down], [Mohole Area], plants->greenery, plants->greenery, plants->greenery, [Trees], use[Nitrite Reducing Bacteria (b)], heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Robotic Workforce: Mohole Area], heat->temp, plants->greenery, plants->greenery, plants->greenery, use[Nitrite Reducing Bacteria], asteroid, asteroid, [Farming], [Imported GHG], [Media Archives], asteroid, heat->temp, pass,
+terraformed in generation 9, VP 78

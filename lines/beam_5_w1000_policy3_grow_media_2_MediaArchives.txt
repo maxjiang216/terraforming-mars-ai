@@ -1,0 +1,11 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Mining Rights], [Business Contacts], [Imported GHG], [Nuclear Zone], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Sponsors], [Investment Loan], [Convoy From Europa], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Comet], plants->greenery, heat->temp, [Imported Hydrogen], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Kelp Farming], [Mohole Area], plants->greenery, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, plants->greenery, [Media Archives], [Towing A Comet], heat->temp, [Bushes], pass,
+gen 6: buy, buy, buy, pass, [Lava Flows], heat->temp, plants->greenery, plants->greenery, [Algae], [Trees], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Insects], plants->greenery, asteroid, plants->greenery, heat->temp, pass,
+gen 8: buy, buy, buy, buy, pass, [Protected Valley], [Miranda Resort], plants->greenery, plants->greenery, heat->temp, greenery, [Heather], [Farming], pass,
+gen 9: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Soletta], [Mangrove], plants->greenery, [Restricted Area], use[Restricted Area], plants->greenery, [Invention Contest], plants->greenery, [Lagrange Observatory], [Tropical Resort], heat->temp, pass,
+terraformed in generation 9, VP 83

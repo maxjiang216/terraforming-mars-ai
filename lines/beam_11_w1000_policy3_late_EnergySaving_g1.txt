@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, pass, [Energy Saving], [Giant Ice Asteroid], [Hired Raiders], pass,
+gen 2: buy, buy, pass, [Flooding], [Nuclear Zone], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Lava Flows], [Earth Office], [Media Group], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 4: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Technology Demonstration], [Imported Hydrogen], [Mining Area], [Investment Loan], [Convoy From Europa], plants->greenery, [Algae], pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], heat->temp, [Media Archives], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Black Polar Dust], pass,
+gen 7: buy, pass, [Towing A Comet], heat->temp, plants->greenery, plants->greenery, [Bushes], use[Restricted Area], [Heather], [Insects], pass,
+gen 8: buy, buy, pass, heat->temp, [Deimos Down], [Strip Mine], plants->greenery, use[Restricted Area], plants->greenery, [Trees], plants->greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Olympus Conference], heat->temp, [Big Asteroid], use[Restricted Area], [Lunar Beam], [Miranda Resort], [Mangrove], [Invention Contest], [Imported GHG], asteroid, plants->greenery, plants->greenery, plants->greenery, [Deep Well Heating], pass,
+terraformed in generation 9, VP 77

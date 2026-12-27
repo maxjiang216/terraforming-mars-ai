@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, pass, [Extreme-Cold Fungus], [Nuclear Zone], [Deep Well Heating], use[Extreme-Cold Fungus], pass,
+gen 2: pass, use[Extreme-Cold Fungus], [Lava Flows], pass,
+gen 3: buy, buy, buy, pass, [Flooding], plants->greenery, use[Extreme-Cold Fungus], [Investment Loan], [Mining Area], pass,
+gen 4: buy, buy, pass, heat->temp, [Convoy From Europa], [Subterranean Reservoir], use[Extreme-Cold Fungus], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Black Polar Dust], use[Extreme-Cold Fungus], pass,
+gen 6: buy, pass, [Ice Asteroid], [Algae], heat->temp, use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 7: buy, pass, [Kelp Farming], use[Extreme-Cold Fungus], plants->greenery, heat->temp, pass,
+gen 8: buy, pass, [Giant Ice Asteroid], [Bushes], use[Extreme-Cold Fungus], plants->greenery, plants->greenery, heat->temp, [Insects], pass,
+gen 9: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[Extreme-Cold Fungus], asteroid, heat->temp, pass,
+gen 10: buy, pass, [Deimos Down], [Mangrove], plants->greenery, plants->greenery, plants->greenery, [Strip Mine], heat->temp, pass,
+terraformed in generation 10, VP 71

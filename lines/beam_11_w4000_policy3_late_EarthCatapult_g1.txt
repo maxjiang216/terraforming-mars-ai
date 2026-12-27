@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Large Convoy], [Nuclear Zone], plants->greenery, [Technology Demonstration], [Media Group], [Business Contacts], [Olympus Conference], [Invention Contest], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, pass, [Lava Flows], [Convoy From Europa], [Imported Hydrogen], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Flooding], [Research], [Investment Loan], [Kelp Farming], plants->greenery, [Mining Area], pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Algae], [Media Archives], [Restricted Area], plants->greenery, use[Restricted Area], [Robotic Workforce: Mining Area], [Mass Converter], pass,
+gen 5: buy, buy, pass, [Quantum Extractor], [Nitrophilic Moss], [Nitrogen-Rich Asteroid], use[Restricted Area], plants->greenery, [Miranda Resort], pass,
+gen 6: buy, buy, buy, pass, [Deimos Down], [Bushes], heat->temp, [Towing A Comet], use[Restricted Area], [Insects], plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, buy, buy, pass, [Big Asteroid], heat->temp, [Trees], heat->temp, [Deep Well Heating], [Mangrove], [Farming], plants->greenery, use[Restricted Area], [Steelworks], use[Steelworks], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Lunar Beam], use[Steelworks], heat->temp, [Geothermal Power], [Power Grid], [Soletta], power-plant, use[Restricted Area], [Development Center], use[Development Center], [Business Network], use[Business Network], [Lagrange Observatory], [Mineral Deposit], [Open City], plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 8, VP 88

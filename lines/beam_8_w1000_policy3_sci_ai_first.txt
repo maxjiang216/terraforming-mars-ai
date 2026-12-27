@@ -1,0 +1,12 @@
+corporation: ThorGate
+gen 1: buy, pass, [Research], [Search For Life], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [AI Central], use[AI Central], [Quantum Extractor], pass,
+gen 3: buy, pass, [Mass Converter], [Lagrange Observatory], use[AI Central], [Heat Trappers], pass,
+gen 4: pass, [Anti-Gravity Technology], [Optimal Aerobraking], [Technology Demonstration], use[AI Central], [Imported GHG], heat->temp, [Solar Wind Power], [Asteroid], heat->temp, [Convoy From Europa], [Satellites], pass,
+gen 5: pass, use[AI Central], [Big Asteroid], [Towing A Comet], heat->temp, heat->temp, heat->temp, plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], use[AI Central], [Artificial Lake], heat->temp, plants->greenery, heat->temp, [Trees], pass,
+gen 7: pass, use[AI Central], [Kelp Farming], heat->temp, [Lake Marineris], [Algae], [Bushes], heat->temp, plants->greenery, pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Farming], plants->greenery, plants->greenery, [Insects], pass,
+gen 9: buy, pass, [Nitrophilic Moss], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Methane From Titan], [Mohole Area], pass,
+gen 10: buy, pass, [Robotic Workforce: Mohole Area], use[AI Central], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Power Grid], [Invention Contest], [Business Contacts], [Local Heat Trapping], [Lightning Harvest], greenery, power-plant, use[Search For Life], city, plants->greenery, city, heat->temp, pass,
+terraformed in generation 10, VP 96

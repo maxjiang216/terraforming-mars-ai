@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Technology Demonstration], [Nuclear Zone], unmi-tr, [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Investment Loan], [Lava Flows], [Mining Area], unmi-tr, pass,
+gen 3: buy, buy, buy, buy, pass, [Sponsors], [Convoy From Europa], plants->greenery, [Imported Hydrogen], heat->temp, unmi-tr, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, [Business Contacts], [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, heat->temp, unmi-tr, pass,
+gen 6: buy, pass, [Algae], [Nitrogen-Rich Asteroid], heat->temp, [Bushes], plants->greenery, pass,
+gen 7: buy, buy, buy, buy, pass, [Moss], [Towing A Comet], [Heather], plants->greenery, [Insects], plants->greenery, [Deep Well Heating], [Local Heat Trapping], unmi-tr, plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Trees], [Black Polar Dust], unmi-tr, pass,
+gen 9: buy, buy, buy, buy, pass, [Big Asteroid], [Comet], plants->greenery, plants->greenery, plants->greenery, [Farming], heat->temp, plants->greenery, [Lichen], [Invention Contest], unmi-tr, [Restricted Area], use[Restricted Area], [Research], [Hired Raiders], [Open City], pass,
+terraformed in generation 9, VP 90

@@ -1,0 +1,12 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Flooding], [Ice Asteroid], plants->greenery, pass,
+gen 2: buy, buy, pass, [Restricted Area], plants->greenery, [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Media Group], [Lava Flows], plants->greenery, use[Restricted Area], [Mining Area], pass,
+gen 4: buy, pass, [Convoy From Europa], [Imported Hydrogen], plants->greenery, use[Restricted Area], [Technology Demonstration], [Investment Loan], [Algae], pass,
+gen 5: buy, pass, plants->greenery, [Subterranean Reservoir], use[Restricted Area], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], use[Restricted Area], plants->greenery, [Moss], pass,
+gen 7: buy, pass, [Nitrophilic Moss], [Insects], plants->greenery, plants->greenery, use[Restricted Area], [Black Polar Dust], pass,
+gen 8: buy, pass, [Giant Ice Asteroid], plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Heather], heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, [Bushes], use[Restricted Area], [Deep Well Heating], heat->temp, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Big Asteroid], [Optimal Aerobraking], [Asteroid], heat->temp, use[Restricted Area], [Business Contacts], [Trees], plants->greenery, plants->greenery, plants->greenery, [Local Heat Trapping], plants->greenery, plants->greenery, plants->greenery, [Invention Contest], [Imported GHG], [Farming], heat->temp, pass,
+terraformed in generation 10, VP 83

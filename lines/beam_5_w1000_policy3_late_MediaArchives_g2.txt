@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Mining Rights], [Flooding], pass,
+gen 2: buy, buy, buy, buy, pass, [Investment Loan], [Convoy From Europa], [Media Archives], [Sponsors], [Cartel], pass,
+gen 3: buy, pass, [Lava Flows], plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], pass,
+gen 5: buy, buy, buy, pass, [Ice Asteroid], [Mohole Area], plants->greenery, [Kelp Farming], pass,
+gen 6: buy, buy, buy, buy, pass, [Algae], [Nitrophilic Moss], [Business Contacts], plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Optimal Aerobraking], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Imported GHG], heat->temp, [Technology Demonstration], [Deep Well Heating], pass,
+gen 8: buy, pass, [Deimos Down], [Artificial Lake], heat->temp, [Trees], plants->greenery, plants->greenery, [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Bushes], [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, [Energy Tapping], [Strip Mine], heat->temp, heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, [Olympus Conference], [Robotic Workforce: Mohole Area], [Research], [Quantum Extractor], [Mass Converter], [Invention Contest], [Import of Advanced GHG], [Lagrange Observatory], [Magnetic Field Dome], plants->greenery, [Shuttles], heat->temp, pass,
+terraformed in generation 10, VP 79

@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Nuclear Zone], [Mineral Deposit], [Mohole Area], pass,
+gen 2: buy, buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], [Mining Area], pass,
+gen 3: pass, [Ice Asteroid], plants->greenery, use[Nitrite Reducing Bacteria (b)], pass,
+gen 4: buy, pass, [Lava Flows], [Mining Rights], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, buy, pass, [Deep Well Heating], use[Nitrite Reducing Bacteria], heat->temp, [Convoy From Europa], [Black Polar Dust], plants->greenery, pass,
+gen 7: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, asteroid, use[Nitrite Reducing Bacteria (b)], pass,
+gen 8: buy, buy, pass, [Kelp Farming], [Trees], [Investment Loan], [Algae], plants->greenery, heat->temp, use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, buy, buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], [Local Heat Trapping], [Technology Demonstration], [Farming], plants->greenery, use[Nitrite Reducing Bacteria (b)], [Bushes], pass,
+gen 10: buy, buy, pass, [Mangrove], plants->greenery, [Insects], use[Nitrite Reducing Bacteria], plants->greenery, greenery, plants->greenery, pass,
+gen 11: buy, buy, buy, pass, [Protected Valley], plants->greenery, [Robotic Workforce: Mohole Area], plants->greenery, plants->greenery, [Restricted Area], use[Restricted Area], [Invention Contest], use[Nitrite Reducing Bacteria (b)], [Business Contacts], [Media Archives], power-plant, power-plant, [Business Network], use[Business Network], [Lagrange Observatory], [Noctis City], heat->temp, pass,
+terraformed in generation 11, VP 88

@@ -1,0 +1,17 @@
+corporation: Helion
+gen 1: pass, pass,
+gen 2: buy, buy, pass, [Lava Flows], [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Ice Asteroid], [Convoy From Europa], [Business Network], pass,
+gen 4: buy, buy, buy, buy, pass, [Flooding], [Nitrophilic Moss], plants->greenery, [Mining Area], pass,
+gen 5: pass, [Towing A Comet], use[Business Network], [Technology Demonstration], plants->greenery, [Investment Loan], [Algae], pass,
+gen 6: buy, pass, [Comet], use[Business Network], [Moss], plants->greenery, pass,
+gen 7: buy, pass, [Kelp Farming], use[Business Network], plants->greenery, [Lichen], pass,
+gen 8: buy, pass, [Giant Ice Asteroid], plants->greenery, [Insects], pass,
+gen 9: buy, pass, [Research], [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, use[Business Network], [Heather], plants->greenery, [Business Contacts], pass,
+gen 10: pass, [Deimos Down], [Development Center], plants->greenery, plants->greenery, use[Business Network], [Gene Repair], [Invention Contest], [Local Heat Trapping], plants->greenery, pass,
+gen 11: pass, asteroid, asteroid, asteroid, use[Business Network], plants->greenery, plants->greenery, plants->greenery, [Big Asteroid], pass,
+gen 12: pass, use[Business Network], plants->greenery, plants->greenery, asteroid, [Imported Hydrogen], power-plant, pass,
+gen 13: buy, pass, use[Development Center], [Mining Rights], [Grass], plants->greenery, plants->greenery, use[Business Network], [AI Central], use[AI Central], [Artificial Lake], [Trees], plants->greenery, plants->greenery, greenery, [Mass Converter], pass,
+gen 14: buy, pass, use[Development Center], use[AI Central], [Cartel], [Soil Factory], [Farming], [Black Polar Dust], plants->greenery, plants->greenery, plants->greenery, [Aquifer Pumping], use[Business Network], [Imported GHG], sell-card, pass,
+gen 15: buy, buy, buy, pass, use[AI Central], use[Development Center], [Bushes], [Subterranean Reservoir], plants->greenery, plants->greenery, [Magnetic Field Dome], heat->temp, plants->greenery, [Mohole Area], use[Business Network], [Asteroid], sell-card, power-plant, [Lagrange Observatory], [Import of Advanced GHG], pass,
+terraformed in generation 15, VP 98

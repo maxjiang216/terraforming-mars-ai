@@ -1,0 +1,7 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Investment Loan], [Olympus Conference], [Invention Contest], [Optimal Aerobraking], [Technology Demonstration], [Imported Hydrogen], [Business Contacts], [Flooding], plants->greenery, [Research], [Imported GHG], [Mineral Deposit], [Research Outpost], heat->temp, [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Quantum Extractor], [Mass Converter], [Import of Advanced GHG], [Convoy From Europa], [Asteroid], heat->temp, pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Big Asteroid], plants->greenery, [Large Convoy], [Restricted Area], [Lagrange Observatory], [Media Archives], [Towing A Comet], plants->greenery, heat->temp, plants->greenery, use[Restricted Area], [Comet], heat->temp, [Hired Raiders], [Steelworks], use[Steelworks], heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Deimos Down], [Mining Expedition], use[Steelworks], use[Restricted Area], [AI Central], heat->temp, heat->temp, use[AI Central], [Corporate Stronghold], [Mangrove], [Cartel], [Ironworks], use[Ironworks], pass,
+gen 5: buy, buy, buy, buy, pass, [Plantation], heat->temp, use[Steelworks], [Ore Processor], use[Ore Processor], [Interstellar Colony Ship], use[AI Central], [Imported Nitrogen], [Local Heat Trapping], plants->greenery, use[Restricted Area], [Farming], [Nitrogen-Rich Asteroid], pass,
+terraformed in generation 5, VP 86

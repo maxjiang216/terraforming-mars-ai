@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Quantum Extractor], [Mass Converter], [Investment Loan], [Optimal Aerobraking], [Technology Demonstration], [Nuclear Zone], [Imported GHG], heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Earth Office], [Import of Advanced GHG], [Convoy From Europa], heat->temp, [Sponsors], [Cartel], pass,
+gen 3: buy, pass, [Ice Asteroid], heat->temp, heat->temp, pass,
+gen 4: buy, buy, pass, [Giant Ice Asteroid], [Imported Hydrogen], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Deimos Down], [Artificial Lake], heat->temp, heat->temp, [Algae], plants->greenery, plants->greenery, [Trees], heat->temp, pass,
+gen 6: buy, buy, buy, buy, pass, [Kelp Farming], [Bushes], [Heather], plants->greenery, [Business Contacts], plants->greenery, [Nitrophilic Moss], heat->temp, [Local Heat Trapping], pass,
+gen 7: buy, buy, buy, pass, [Nitrogen-Rich Asteroid], [Plantation], plants->greenery, [Insects], plants->greenery, pass,
+gen 8: buy, buy, buy, buy, pass, [Farming], [Methane From Titan], [Corporate Stronghold], pass,
+gen 9: buy, buy, buy, buy, pass, [Large Convoy], [Media Archives], [Miranda Resort], [Mohole Area], [Robotic Workforce: Mohole Area], use[Search For Life], [Olympus Conference], [Invention Contest], [Rad-Suits], [Magnetic Field Dome], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 9, VP 94

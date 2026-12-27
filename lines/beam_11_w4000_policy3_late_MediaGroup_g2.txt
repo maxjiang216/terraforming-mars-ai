@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Nuclear Zone], [Business Contacts], [Sponsors], [Technology Demonstration], [Olympus Conference], [Cartel], pass,
+gen 2: buy, buy, buy, pass, [Media Group], [Flooding], plants->greenery, [Invention Contest], [Lava Flows], [Mining Area], pass,
+gen 3: buy, buy, buy, pass, [Ice Asteroid], [Investment Loan], [Convoy From Europa], [Kelp Farming], plants->greenery, pass,
+gen 4: buy, buy, buy, pass, [Algae], [Imported Hydrogen], [Research], [Imported GHG], [Media Archives], heat->temp, [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Robotic Workforce: Mining Area], [Mass Converter], pass,
+gen 5: buy, buy, pass, [Quantum Extractor], [Nitrophilic Moss], [Comet], use[Restricted Area], [Heather], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Bushes], plants->greenery, use[Restricted Area], plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Deimos Down], [Miranda Resort], [Trees], use[Restricted Area], heat->temp, heat->temp, [Search For Life], plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+gen 8: buy, buy, buy, pass, [Anti-Gravity Technology], [Farming], [Soletta], [Mangrove], heat->temp, plants->greenery, use[Restricted Area], plants->greenery, plants->greenery, [Bribed Committee], [Development Center], use[Development Center], use[Search For Life], [Business Network], use[Business Network], [Lagrange Observatory], [Local Heat Trapping], plants->greenery, [Deep Well Heating], pass,
+terraformed in generation 8, VP 87

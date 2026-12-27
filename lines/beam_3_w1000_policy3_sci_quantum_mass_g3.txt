@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Technology Demonstration], [Investment Loan], [Nuclear Zone], [Deep Well Heating], [AI Central], use[AI Central], [Mining Rights], pass,
+gen 2: pass, [Lagrange Observatory], [Quantum Extractor], use[AI Central], pass,
+gen 3: buy, pass, [Optimal Aerobraking], [Mass Converter], [Earth Office], use[AI Central], [Import of Advanced GHG], [Business Contacts], [Imported GHG], heat->temp, [Cartel], pass,
+gen 4: buy, pass, [Ice Asteroid], use[AI Central], [Convoy From Europa], plants->greenery, [Nitrophilic Moss], heat->temp, heat->temp, pass,
+gen 5: pass, [Big Asteroid], use[AI Central], [Towing A Comet], heat->temp, heat->temp, [Bushes], plants->greenery, pass,
+gen 6: pass, use[AI Central], [Giant Ice Asteroid], [Artificial Lake], heat->temp, plants->greenery, heat->temp, heat->temp, [Media Archives], [Kelp Farming], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Trees], use[AI Central], plants->greenery, [Algae], plants->greenery, heat->temp, [Insects], pass,
+gen 8: pass, plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Farming], [Soletta], pass,
+gen 9: buy, buy, pass, [Black Polar Dust], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Giant Space Mirror], use[AI Central], [Mohole Area], [Large Convoy], plants->greenery, [Invention Contest], use[Search For Life], [Local Heat Trapping], [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 90

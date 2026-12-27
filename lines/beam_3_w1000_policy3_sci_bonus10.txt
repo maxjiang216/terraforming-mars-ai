@@ -1,0 +1,12 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Technology Demonstration], [Deep Well Heating], [Mohole Area], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Investment Loan], [Subterranean Reservoir], [Robotic Workforce: Mohole Area], plants->greenery, pass,
+gen 3: buy, pass, [Big Asteroid], heat->temp, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 5: buy, buy, pass, [Lava Flows], [Artificial Lake], plants->greenery, [Bushes], heat->temp, pass,
+gen 6: buy, buy, pass, [Kelp Farming], [Convoy From Europa], heat->temp, heat->temp, plants->greenery, [Trees], pass,
+gen 7: buy, buy, pass, [Towing A Comet], [Algae], plants->greenery, plants->greenery, [Nitrophilic Moss], [Insects], heat->temp, pass,
+gen 8: buy, buy, pass, [Heather], plants->greenery, [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 9: buy, buy, pass, [Farming], [Research], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Olympus Conference], [Quantum Extractor], [Mass Converter], pass,
+gen 10: buy, buy, buy, buy, pass, [Biomass Combustors], [Open City], plants->greenery, plants->greenery, [Fusion Power], [Power Grid], [Business Contacts], [Local Heat Trapping], [Invention Contest], [Solar Wind Power], [Lagrange Observatory], [Trans-Neptune Probe], plants->greenery, [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 10, VP 86

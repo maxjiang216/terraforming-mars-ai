@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Research], [Search For Life], [Earth Office], [Nuclear Zone], pass,
+gen 2: buy, buy, buy, pass, [Lagrange Observatory], [Quantum Extractor], [Investment Loan], [Mass Converter], pass,
+gen 3: buy, buy, buy, pass, [Optimal Aerobraking], [Convoy From Europa], [Technology Demonstration], [Imported GHG], [Imported Hydrogen], [Cartel], heat->temp, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], heat->temp, heat->temp, plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, buy, pass, [Big Asteroid], [Comet], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, [Media Archives], [Kelp Farming], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Algae], [Trees], [Bushes], plants->greenery, heat->temp, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, [Black Polar Dust], [Nitrogen-Rich Asteroid], [Mangrove], plants->greenery, [Insects], plants->greenery, pass,
+gen 9: buy, buy, pass, plants->greenery, [Farming], plants->greenery, plants->greenery, [Methane From Titan], pass,
+gen 10: buy, buy, buy, pass, [Beam From A Thorium Asteroid], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Mohole Area], [Business Contacts], [Robotic Workforce: Mohole Area], [Restricted Area], use[Restricted Area], [Invention Contest], [Noctis City], plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 10, VP 92

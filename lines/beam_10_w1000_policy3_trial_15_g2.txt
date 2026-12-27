@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Lava Flows], [Mining Area], pass,
+gen 2: buy, buy, pass, [Release of Inert Gases], pass,
+gen 3: pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Nitrophilic Moss], pass,
+gen 5: buy, buy, buy, buy, pass, [Flooding], [Algae], [Investment Loan], [Convoy From Europa], [Moss], plants->greenery, pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 7: buy, buy, pass, [Kelp Farming], plants->greenery, plants->greenery, [Technology Demonstration], [Grass], plants->greenery, pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, [Comet], [Heather], [Insects], pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Big Asteroid], pass,
+gen 10: buy, buy, pass, [Trees], plants->greenery, plants->greenery, heat->temp, plants->greenery, [Business Contacts], [Deep Well Heating], asteroid, asteroid, [Mangrove], [Lagrange Observatory], [Space Station], pass,
+terraformed in generation 10, VP 79

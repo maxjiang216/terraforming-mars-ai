@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Arctic Algae], [Investment Loan], [Flooding], [Mining Rights], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Imported Hydrogen], plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, pass, [Ice Asteroid], [Mohole Area], [Black Polar Dust], plants->greenery, plants->greenery, [Algae], pass,
+gen 6: buy, buy, pass, [Kelp Farming], plants->greenery, [Insects], heat->temp, pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Nitrophilic Moss], pass,
+gen 8: buy, pass, [Towing A Comet], plants->greenery, plants->greenery, [Lava Flows], [Bushes], [Deep Well Heating], heat->temp, pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Business Contacts], [Olympus Conference], [Robotic Workforce: Mohole Area], [Technology Demonstration], [Mining Area], [Trees], heat->temp, pass,
+gen 10: buy, pass, [Research], [Quantum Extractor], [Mass Converter], plants->greenery, [Invention Contest], [Media Archives], heat->temp, [Farming], plants->greenery, plants->greenery, heat->temp, [Mangrove], [Development Center], use[Development Center], [Lagrange Observatory], [Optimal Aerobraking], [Imported GHG], heat->temp, pass,
+terraformed in generation 10, VP 82

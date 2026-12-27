@@ -1,0 +1,15 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Lava Flows], [Research], pass,
+gen 2: buy, pass, [Nuclear Zone], [Subterranean Reservoir], pass,
+gen 3: buy, pass, [Convoy From Europa], [Flooding], plants->greenery, [Tardigrades], pass,
+gen 4: buy, pass, [Big Asteroid], pass,
+gen 5: buy, pass, [Giant Ice Asteroid], pass,
+gen 6: buy, buy, buy, pass, [Algae], [Cartel], [Insulation (b)], pass,
+gen 7: buy, pass, [Deimos Down], heat->temp, plants->greenery, pass,
+gen 8: buy, pass, [Artificial Lake], pass,
+gen 9: buy, pass, plants->greenery, [Kelp Farming], asteroid, aquifer, aquifer, [Trees], [Moss], pass,
+gen 10: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, plants->greenery, asteroid, pass,
+gen 11: pass, plants->greenery, plants->greenery, asteroid, asteroid, asteroid, pass,
+gen 12: pass, plants->greenery, plants->greenery, greenery, greenery, pass,
+gen 13: pass, plants->greenery, plants->greenery, greenery, greenery, greenery, greenery, power-plant, city, pass,
+terraformed in generation 13, VP 82

@@ -1,0 +1,11 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Optimal Aerobraking], [Nuclear Zone], [Technology Demonstration], [Cartel], unmi-tr, pass,
+gen 2: buy, buy, buy, pass, [Flooding], [Investment Loan], [Lava Flows], [Mining Area], unmi-tr, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], plants->greenery, [Imported Hydrogen], heat->temp, plants->greenery, unmi-tr, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Towing A Comet], heat->temp, unmi-tr, pass,
+gen 5: buy, pass, [Convoy From Europa], [Giant Ice Asteroid], plants->greenery, [Business Contacts], [Import of Advanced GHG], [Bushes], heat->temp, pass,
+gen 6: buy, pass, [Deimos Down], heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 7: buy, buy, pass, [Algae], heat->temp, [Protected Valley], [Nitrogen-Rich Asteroid], unmi-tr, pass,
+gen 8: buy, buy, pass, [Farming], [Insects], plants->greenery, plants->greenery, greenery, plants->greenery, greenery, pass,
+gen 9: buy, buy, buy, buy, pass, [Trees], plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], [Large Convoy], plants->greenery, plants->greenery, [Olympus Conference], unmi-tr, [Invention Contest], [Media Archives], [Research], [Local Heat Trapping], [Restricted Area], use[Restricted Area], plants->greenery, [Land Claim], [Lagrange Observatory], [Hired Raiders], [Windmills], heat->temp, pass,
+terraformed in generation 9, VP 88

@@ -1,0 +1,14 @@
+corporation: ThorGate
+gen 1: buy, buy, buy, buy, pass, [Aquifer Pumping], [Flooding], use[Aquifer Pumping], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, pass, use[Aquifer Pumping], [Nitrophilic Moss], pass,
+gen 3: buy, pass, [Black Polar Dust], plants->greenery, use[Aquifer Pumping], pass,
+gen 4: buy, pass, [Algae], use[Aquifer Pumping], plants->greenery, pass,
+gen 5: buy, buy, pass, [Kelp Farming], heat->temp, pass,
+gen 6: buy, pass, [Ice Asteroid], plants->greenery, plants->greenery, [Deep Well Heating], pass,
+gen 7: buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], heat->temp, pass,
+gen 8: buy, pass, [Lava Flows], [Heather], heat->temp, plants->greenery, [Insects], plants->greenery, pass,
+gen 9: buy, pass, [Deimos Down], plants->greenery, plants->greenery, heat->temp, plants->greenery, asteroid, pass,
+gen 10: buy, buy, pass, asteroid, [Trees], [Technology Demonstration], [Mining Area], plants->greenery, plants->greenery, heat->temp, [Mangrove], [Carbonate Processing], pass,
+gen 11: buy, buy, pass, [Farming], plants->greenery, [Bushes], pass,
+gen 12: buy, buy, buy, pass, [Mohole Area], [Methane From Titan], [Biomass Combustors], power-plant, power-plant, power-plant, power-plant, heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, heat->temp, pass,
+terraformed in generation 12, VP 88

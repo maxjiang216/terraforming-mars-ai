@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Investment Loan], [Sponsors], pass,
+gen 2: buy, buy, buy, pass, [Quantum Extractor], [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Media Group], [Imported GHG], heat->temp, [Invention Contest], [Nuclear Zone], pass,
+gen 3: buy, buy, pass, [Lagrange Observatory], [Convoy From Europa], [Import of Advanced GHG], [Imported Hydrogen], [Cartel], plants->greenery, heat->temp, pass,
+gen 4: buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, heat->temp, [Asteroid], [Media Archives], [Flooding], [Miranda Resort], pass,
+gen 5: buy, buy, pass, [Anti-Gravity Technology], [Comet], [Ice Asteroid], heat->temp, heat->temp, heat->temp, use[AI Central], [Algae], [Heather], plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], [Trees], [Kelp Farming], heat->temp, use[AI Central], heat->temp, [Business Contacts], plants->greenery, [Bushes], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], [Plantation], [Strip Mine], plants->greenery, plants->greenery, use[AI Central], [Nitrophilic Moss], [Mangrove], [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Methane From Titan], [Mohole Area], [Satellites], use[AI Central], heat->temp, [Robotic Workforce: Mohole Area], [Restricted Area], [Mining Expedition], use[Restricted Area], [Industrial Center], use[Search For Life], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 8, VP 90

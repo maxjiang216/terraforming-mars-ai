@@ -1,0 +1,12 @@
+corporation: Saturn Systems
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Search For Life], [Nuclear Zone], [Invention Contest], pass,
+gen 2: pass, [Earth Office], [Quantum Extractor], [Technology Demonstration], [Investment Loan], [Mass Converter], [Cartel], pass,
+gen 3: buy, buy, pass, [Comet], pass,
+gen 4: buy, pass, [Black Polar Dust], heat->temp, [Imported Hydrogen], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, use[Search For Life], heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Convoy From Europa], [Kelp Farming], heat->temp, heat->temp, pass,
+gen 7: pass, [Giant Ice Asteroid], plants->greenery, heat->temp, [Bushes], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Trees], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Nitrophilic Moss], heat->temp, plants->greenery, [Insects], plants->greenery, greenery, heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Viral Enhancers], [Farming], plants->greenery, [Mangrove], plants->greenery, plants->greenery, heat->temp, plants->greenery, [Restricted Area], use[Restricted Area], [Mining Area], [Business Contacts], [Greenhouses], plants->greenery, [Lagrange Observatory], [Anti-Gravity Technology], [Miranda Resort], heat->temp, pass,
+terraformed in generation 10, VP 88

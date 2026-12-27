@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, pass, [Arctic Algae], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Mohole Area], [Mining Area], pass,
+gen 3: buy, buy, pass, [Mining Rights], pass,
+gen 4: pass, [Giant Ice Asteroid], plants->greenery, heat->temp, pass,
+gen 5: buy, buy, pass, [Convoy From Europa], [Flooding], plants->greenery, plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Ice Asteroid], plants->greenery, [Algae], heat->temp, pass,
+gen 7: buy, buy, pass, [Kelp Farming], plants->greenery, [Technology Demonstration], [Protected Valley], [Insects], heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], heat->temp, plants->greenery, plants->greenery, [Lava Flows], pass,
+gen 9: buy, pass, [Big Asteroid], [Artificial Lake], [Trees], plants->greenery, plants->greenery, plants->greenery, [Deimos Down], pass,
+gen 10: buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, heat->temp, [Business Contacts], [Bushes], [Business Network], use[Business Network], [Restricted Area], use[Restricted Area], [Research], [Investment Loan], [Mangrove], plants->greenery, [Lagrange Observatory], [Deep Well Heating], pass,
+terraformed in generation 10, VP 82

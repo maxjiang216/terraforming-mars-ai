@@ -1,0 +1,11 @@
+corporation: Inventrix
+gen 1: buy, pass, [Media Group], [Giant Ice Asteroid], [Investment Loan], [Nuclear Zone], pass,
+gen 2: buy, buy, pass, [Arctic Algae], [Flooding], plants->greenery, pass,
+gen 3: buy, buy, buy, pass, [Lava Flows], [Mining Area], [Technology Demonstration], pass,
+gen 4: pass, [Imported Hydrogen], [Kelp Farming], plants->greenery, plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], plants->greenery, [Nitrophilic Moss], pass,
+gen 6: buy, pass, [Convoy From Europa], [Towing A Comet], plants->greenery, plants->greenery, [Business Contacts], [Heather], [Local Heat Trapping], plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Bushes], plants->greenery, pass,
+gen 8: buy, buy, pass, [Big Asteroid], [Deimos Down], plants->greenery, plants->greenery, asteroid, pass,
+gen 9: pass, asteroid, asteroid, asteroid, plants->greenery, plants->greenery, asteroid, heat->temp, pass,
+terraformed in generation 9, VP 72

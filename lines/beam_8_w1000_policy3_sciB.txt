@@ -1,0 +1,13 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Research], [Search For Life], [Lagrange Observatory], [Quantum Extractor], [Mass Converter], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], heat->temp, [Investment Loan], [Nuclear Zone], pass,
+gen 3: pass, [Convoy From Europa], heat->temp, heat->temp, [Import of Advanced GHG], pass,
+gen 4: buy, pass, [Ice Asteroid], heat->temp, heat->temp, plants->greenery, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, pass,
+gen 6: buy, buy, pass, [Comet], [Artificial Lake], heat->temp, heat->temp, [Heather], [Algae], plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Kelp Farming], [Trees], plants->greenery, heat->temp, [Nitrophilic Moss], heat->temp, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Farming], use[Search For Life], pass,
+gen 9: buy, buy, pass, [Bushes], plants->greenery, plants->greenery, [Insects], pass,
+gen 10: buy, buy, buy, buy, pass, [Methane From Titan], [Beam From A Thorium Asteroid], [Mohole Area], [Satellites], plants->greenery, pass,
+gen 11: buy, buy, buy, buy, pass, [Robotic Workforce: Mohole Area], [Giant Space Mirror], [Power Grid], [Business Contacts], [Local Heat Trapping], [Invention Contest], [Media Archives], heat->temp, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, city, pass,
+terraformed in generation 11, VP 91

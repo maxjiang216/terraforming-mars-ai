@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, pass, [Earth Office], [Nuclear Zone], unmi-tr, pass,
+gen 2: buy, buy, buy, buy, pass, [Water Import From Europa], [Media Group], [Investment Loan], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 3: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 4: buy, pass, [Flooding], use[Water Import From Europa], plants->greenery, unmi-tr, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], use[Water Import From Europa], unmi-tr, pass,
+gen 6: buy, buy, pass, use[Water Import From Europa], [Kelp Farming], [Algae], plants->greenery, pass,
+gen 7: buy, pass, [Convoy From Europa], [Mohole Area], use[Water Import From Europa], plants->greenery, [Nitrophilic Moss], pass,
+gen 8: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, use[Water Import From Europa], [Business Contacts], [Heather], plants->greenery, unmi-tr, pass,
+gen 9: buy, buy, pass, [Deimos Down], plants->greenery, [Bushes], plants->greenery, plants->greenery, [Insects], heat->temp, unmi-tr, pass,
+gen 10: buy, buy, pass, [Big Asteroid], plants->greenery, plants->greenery, asteroid, heat->temp, [Mangrove], unmi-tr, [Trees], pass,
+gen 11: buy, buy, buy, buy, pass, [Farming], plants->greenery, plants->greenery, plants->greenery, asteroid, plants->greenery, unmi-tr, [Soletta], [Restricted Area], use[Restricted Area], [Invention Contest], [Local Heat Trapping], [Noctis Farming], plants->greenery, asteroid, pass,
+terraformed in generation 11, VP 86

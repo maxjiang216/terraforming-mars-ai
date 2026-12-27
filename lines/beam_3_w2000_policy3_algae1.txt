@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Arctic Algae], [Aquifer Pumping], [Flooding], use[Aquifer Pumping], plants->greenery, pass,
+gen 2: buy, pass, [Nuclear Zone], use[Aquifer Pumping], plants->greenery, pass,
+gen 3: buy, pass, [Giant Ice Asteroid], plants->greenery, use[Aquifer Pumping], pass,
+gen 4: buy, buy, pass, [Kelp Farming], use[Aquifer Pumping], plants->greenery, [Nitrophilic Moss], pass,
+gen 5: buy, pass, [Lava Flows], plants->greenery, use[Aquifer Pumping], [Algae], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Insects], pass,
+gen 7: buy, buy, pass, [Deimos Down], plants->greenery, plants->greenery, plants->greenery, [Technology Demonstration], [Investment Loan], asteroid, pass,
+gen 8: buy, pass, plants->greenery, plants->greenery, heat->temp, asteroid, asteroid, [Business Contacts], [Trees], [Mining Area], pass,
+gen 9: buy, pass, [Big Asteroid], plants->greenery, plants->greenery, asteroid, plants->greenery, [Farming], asteroid, pass,
+terraformed in generation 9, VP 76

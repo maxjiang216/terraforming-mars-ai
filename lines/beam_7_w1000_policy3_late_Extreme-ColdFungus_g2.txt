@@ -1,0 +1,12 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Flooding], [Convoy From Europa], [Mining Area], plants->greenery, pass,
+gen 2: buy, buy, pass, [Extreme-Cold Fungus], use[Extreme-Cold Fungus], pass,
+gen 3: pass, [Giant Ice Asteroid], use[Extreme-Cold Fungus], plants->greenery, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Algae], use[Extreme-Cold Fungus], pass,
+gen 5: buy, buy, pass, [Kelp Farming], plants->greenery, use[Extreme-Cold Fungus], [Nitrophilic Moss], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Technology Demonstration], use[Extreme-Cold Fungus], [Moss], pass,
+gen 7: buy, buy, pass, [Black Polar Dust], [Lava Flows], plants->greenery, plants->greenery, [Investment Loan], use[Extreme-Cold Fungus], [Insects], pass,
+gen 8: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Deimos Down], [Business Contacts], use[Extreme-Cold Fungus], [Deep Well Heating], pass,
+gen 9: buy, pass, [Big Asteroid], plants->greenery, plants->greenery, [Mohole Area], use[Extreme-Cold Fungus], [Trees], pass,
+gen 10: buy, pass, [Bushes], heat->temp, plants->greenery, plants->greenery, plants->greenery, heat->temp, [Large Convoy], [Media Archives], asteroid, use[Extreme-Cold Fungus], [Mangrove], plants->greenery, [Mine], asteroid, pass,
+terraformed in generation 10, VP 81

@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Nuclear Zone], [Media Group], [Business Contacts], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Lagrange Observatory], [Imported Hydrogen], [Investment Loan], [Ice Asteroid], [Miranda Resort], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], use[AI Central], heat->temp, [Flooding], [Optimal Aerobraking], [Imported GHG], heat->temp, [Import of Advanced GHG], [Asteroid], [Convoy From Europa], [Media Archives], heat->temp, pass,
+gen 4: buy, buy, pass, [Anti-Gravity Technology], [Giant Ice Asteroid], use[AI Central], [Big Asteroid], [Comet], [Restricted Area], plants->greenery, [Algae], heat->temp, heat->temp, heat->temp, [Bribed Committee], use[Restricted Area], [Invention Contest], [Bushes], plants->greenery, pass,
+gen 5: buy, pass, [Kelp Farming], heat->temp, use[AI Central], [Nitrogen-Rich Asteroid], plants->greenery, [Trees], use[Restricted Area], [Solar Wind Power], [Nitrophilic Moss], heat->temp, pass,
+gen 6: buy, pass, [Mangrove], [Farming], use[AI Central], [Strip Mine], [Insects], use[Restricted Area], [Ironworks], use[Ironworks], plants->greenery, plants->greenery, pass,
+gen 7: buy, buy, pass, use[Ironworks], [Beam From A Thorium Asteroid], [Satellites], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Mohole Area], [Viral Enhancers], use[Restricted Area], [Robotic Workforce: Mohole Area], [Large Convoy], [Open City], [Carbonate Processing], plants->greenery, use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 93

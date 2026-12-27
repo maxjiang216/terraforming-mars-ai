@@ -1,0 +1,13 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Lava Flows], [Mining Area], pass,
+gen 2: buy, buy, pass, [Aquifer Pumping], use[Aquifer Pumping], pass,
+gen 3: pass, use[Aquifer Pumping], [Nuclear Zone], plants->greenery, pass,
+gen 4: buy, pass, [Giant Ice Asteroid], use[Aquifer Pumping], pass,
+gen 5: buy, buy, pass, [Mohole Area], use[Aquifer Pumping], plants->greenery, [Algae], pass,
+gen 6: buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, [Nitrophilic Moss], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], use[Aquifer Pumping], plants->greenery, pass,
+gen 8: buy, buy, pass, [Deimos Down], [Technology Demonstration], [Heather], plants->greenery, plants->greenery, [Insects], pass,
+gen 9: buy, pass, plants->greenery, plants->greenery, asteroid, asteroid, heat->temp, [Trees], pass,
+gen 10: buy, pass, plants->greenery, plants->greenery, plants->greenery, asteroid, heat->temp, asteroid, [Farming], asteroid, pass,
+gen 11: buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Investment Loan], [Business Contacts], [Invention Contest], [Bushes], power-plant, [Lagrange Observatory], power-plant, [Restricted Area], use[Restricted Area], [Mangrove], [Noctis Farming], plants->greenery, power-plant, heat->temp, pass,
+terraformed in generation 11, VP 82

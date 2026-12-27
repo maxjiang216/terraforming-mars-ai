@@ -1,0 +1,18 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Convoy From Europa], [Technology Demonstration], [Investment Loan], [Nuclear Zone], plants->greenery, pass,
+gen 2: buy, pass, [Comet], pass,
+gen 3: buy, pass, [Ice Asteroid], asteroid, pass,
+gen 4: buy, pass, [Towing A Comet], plants->greenery, pass,
+gen 5: buy, pass, [Arctic Algae], aquifer, [Micro-Mills], pass,
+gen 6: buy, pass, [Mohole Area], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 7: buy, pass, [Steelworks], greenery, heat->temp, pass,
+gen 8: buy, pass, [Deimos Down], plants->greenery, heat->temp, asteroid, pass,
+gen 9: buy, pass, [Lava Flows], greenery, plants->greenery, pass,
+gen 10: pass, greenery, greenery, plants->greenery, greenery, heat->temp, pass,
+gen 11: buy, pass, [Mangrove], [Io Mining Industries], plants->greenery, pass,
+gen 12: buy, pass, [Farming], greenery, greenery, pass,
+gen 13: buy, pass, [Mining Area], plants->greenery, greenery, greenery, power-plant, power-plant, power-plant, power-plant, pass,
+gen 14: buy, pass, [Strip Mine], use[Steelworks], power-plant, power-plant, power-plant, plants->greenery, pass,
+gen 15: buy, pass, [Methane From Titan], power-plant, power-plant, use[Steelworks], power-plant, power-plant, city, plants->greenery, [Rad-Chem Factory], heat->temp, pass,
+gen 16: buy, pass, [Trees], heat->temp, plants->greenery, use[Steelworks], [Invention Contest], power-plant, [Lagrange Observatory], [Carbonate Processing], greenery, greenery, [Development Center], use[Development Center], [Imported GHG], pass,
+terraformed in generation 16, VP 93

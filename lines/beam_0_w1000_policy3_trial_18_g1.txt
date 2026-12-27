@@ -1,0 +1,12 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Aquifer Pumping], use[Aquifer Pumping], pass,
+gen 2: pass, [Giant Ice Asteroid], use[Aquifer Pumping], plants->greenery, pass,
+gen 3: buy, pass, use[Aquifer Pumping], [Nuclear Zone], pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Kelp Farming], plants->greenery, pass,
+gen 5: buy, pass, [Lava Flows], use[Aquifer Pumping], plants->greenery, [Algae], pass,
+gen 6: buy, pass, plants->greenery, [Deimos Down], use[Aquifer Pumping], [Moss], pass,
+gen 7: buy, buy, pass, [Nitrogen-Rich Asteroid], [Bushes], plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrophilic Moss], [Protected Valley], plants->greenery, [Insects], heat->temp, pass,
+gen 9: buy, pass, plants->greenery, plants->greenery, plants->greenery, asteroid, [Trees], asteroid, pass,
+gen 10: pass, plants->greenery, plants->greenery, plants->greenery, asteroid, asteroid, plants->greenery, asteroid, asteroid, asteroid, pass,
+terraformed in generation 10, VP 75

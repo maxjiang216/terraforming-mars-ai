@@ -1,0 +1,9 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Investment Loan], [Quantum Extractor], [Strip Mine], pass,
+gen 2: buy, buy, pass, [Mass Converter], [Lagrange Observatory], [Technology Demonstration], pass,
+gen 3: buy, buy, pass, [Optimal Aerobraking], [AI Central], use[AI Central], [Earth Office], [Media Group], [Imported GHG], [Cartel], heat->temp, [Invention Contest], [Import of Advanced GHG], [Convoy From Europa], [Business Contacts], [Imported Hydrogen], [Nuclear Zone], plants->greenery, heat->temp, pass,
+gen 4: buy, buy, buy, pass, [Anti-Gravity Technology], [Asteroid], [Big Asteroid], use[AI Central], [Ice Asteroid], [Flooding], [Lava Flows], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: pass, use[AI Central], [Giant Ice Asteroid], [Kelp Farming], heat->temp, heat->temp, [Algae], plants->greenery, [Heather], pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], use[AI Central], [Large Convoy], [Trees], plants->greenery, plants->greenery, [Hired Raiders], [Protected Valley], [Insects], pass,
+gen 7: buy, buy, pass, [Bushes], [Farming], use[AI Central], plants->greenery, [Towing A Comet], plants->greenery, heat->temp, plants->greenery, greenery, plants->greenery, [Restricted Area], use[Restricted Area], [Development Center], [Media Archives], use[Development Center], [Open City], use[Search For Life], heat->temp, pass,
+terraformed in generation 7, VP 91

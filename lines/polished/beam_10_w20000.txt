@@ -1,0 +1,10 @@
+corporation: Saturn Systems
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Business Network], use[Business Network], [Media Group], [Technology Demonstration], [Invention Contest], [Convoy From Europa], [Investment Loan], [Business Contacts], [Imported Hydrogen], [Nuclear Zone], [Cartel], plants->greenery, pass,
+gen 2: buy, buy, pass, use[Business Network], [Flooding], [Asteroid], [Miranda Resort], pass,
+gen 3: buy, buy, pass, use[Business Network], [Big Asteroid], [Optimal Aerobraking], [Import of Advanced GHG], pass,
+gen 4: buy, pass, use[Business Network], [Imported GHG], [Giant Ice Asteroid], heat->temp, heat->temp, pass,
+gen 5: buy, pass, [Large Convoy], [Restricted Area], use[Restricted Area], [Comet], use[Business Network], plants->greenery, [Bushes], heat->temp, plants->greenery, pass,
+gen 6: pass, use[Restricted Area], use[Business Network], [Mineral Deposit], [Deimos Down], [Mohole Area], heat->temp, [Trees], [Algae], plants->greenery, pass,
+gen 7: buy, pass, use[Restricted Area], use[Business Network], [Towing A Comet], heat->temp, heat->temp, [Mangrove], [Kelp Farming], [Insects], plants->greenery, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, use[Restricted Area], use[Business Network], [Biomass Combustors], [Imported Nitrogen], [Mining Expedition], [Strip Mine], [Sponsors], heat->temp, plants->greenery, plants->greenery, plants->greenery, pass,
+terraformed in generation 8, VP 71

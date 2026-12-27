@@ -1,0 +1,13 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Earth Office], [Nuclear Zone], [Technology Demonstration], [Investment Loan], [Invention Contest], [Sponsors], [Cartel], pass,
+gen 2: buy, buy, pass, [Search For Life], [Quantum Extractor], pass,
+gen 3: buy, pass, [Mass Converter], pass,
+gen 4: buy, pass, [Giant Ice Asteroid], pass,
+gen 5: buy, pass, [Optimal Aerobraking], [Big Asteroid], [Convoy From Europa], heat->temp, heat->temp, [Asteroid], heat->temp, unmi-tr, plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Deimos Down], [Imported Hydrogen], [Artificial Lake], heat->temp, heat->temp, unmi-tr, plants->greenery, pass,
+gen 7: buy, buy, buy, pass, [Ice Asteroid], [Kelp Farming], heat->temp, [Algae], [Media Archives], heat->temp, [Restricted Area], plants->greenery, use[Restricted Area], [Bushes], pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], [Viral Enhancers], [Trees], plants->greenery, plants->greenery, use[Restricted Area], [Miranda Resort], pass,
+gen 9: buy, buy, pass, [Farming], plants->greenery, [Insects], plants->greenery, use[Restricted Area], [Beam From A Thorium Asteroid], unmi-tr, pass,
+gen 10: buy, buy, buy, pass, [Mohole Area], [Methane From Titan], [Aerobraked Ammonia Asteroid], use[Restricted Area], [Robotic Workforce: Mohole Area], pass,
+gen 11: buy, buy, buy, buy, pass, [Mining Area], [Heather], [Nitrophilic Moss], [Biomass Combustors], power-plant, use[Restricted Area], use[Search For Life], [Solar Wind Power], [Business Network], use[Business Network], [Business Contacts], [Caretaker Contract], use[Caretaker Contract], [Lagrange Observatory], [Rad-Chem Factory], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, unmi-tr, pass,
+terraformed in generation 11, VP 95

@@ -1,0 +1,12 @@
+corporation: Helion
+gen 1: buy, buy, pass, [Olympus Conference], [Research], [Search For Life], [Nuclear Zone], pass,
+gen 2: pass, [Quantum Extractor], [Mass Converter], pass,
+gen 3: buy, buy, buy, buy, pass, [Technology Demonstration], pass,
+gen 4: pass, [Optimal Aerobraking], [Giant Ice Asteroid], [Flooding], pass,
+gen 5: pass, [Big Asteroid], [Ice Asteroid], [Convoy From Europa], [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Black Polar Dust], [Comet], [Algae], plants->greenery, [Lichen], pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], heat->temp, [Restricted Area], plants->greenery, [Imported Hydrogen], plants->greenery, heat->temp, use[Restricted Area], [Nitrophilic Moss], pass,
+gen 8: buy, buy, pass, [Bushes], [Deimos Down], plants->greenery, plants->greenery, use[Restricted Area], [Insects], heat->temp, pass,
+gen 9: buy, buy, buy, pass, [Trees], [Lava Flows], [Mohole Area], plants->greenery, plants->greenery, use[Restricted Area], [Mangrove], [Farming], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, buy, pass, [Anti-Gravity Technology], [Soletta], plants->greenery, plants->greenery, plants->greenery, use[Restricted Area], [Grass], [Robotic Workforce: Mohole Area], heat->temp, [Business Contacts], [Mining Area], [Invention Contest], [Lagrange Observatory], use[Search For Life], [Imported GHG], [Magnetic Field Dome], heat->temp, pass,
+terraformed in generation 10, VP 88

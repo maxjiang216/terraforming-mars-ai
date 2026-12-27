@@ -1,0 +1,10 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Media Group], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Optimal Aerobraking], [Cartel], [Investment Loan], [Technology Demonstration], [Comet], [Import of Advanced GHG], heat->temp, pass,
+gen 3: buy, buy, pass, [Release of Inert Gases], [Convoy From Europa], [Algae], heat->temp, pass,
+gen 4: buy, buy, pass, [Ice Asteroid], [Imported Hydrogen], [Restricted Area], plants->greenery, plants->greenery, heat->temp, [Kelp Farming], pass,
+gen 5: buy, buy, pass, plants->greenery, [Nitrophilic Moss], [Nitrogen-Rich Asteroid], use[Restricted Area], heat->temp, [Imported GHG], heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Bushes], [Lava Flows], [Asteroid], heat->temp, plants->greenery, plants->greenery, use[Restricted Area], [Trees], pass,
+gen 7: buy, buy, pass, [Heather], [Protected Valley], [Insects], plants->greenery, use[Restricted Area], plants->greenery, [Towing A Comet], heat->temp, plants->greenery, pass,
+gen 8: buy, buy, buy, pass, plants->greenery, plants->greenery, plants->greenery, [Aerobraked Ammonia Asteroid], [Farming], use[Restricted Area], [Mining Area], [Invention Contest], heat->temp, [Large Convoy], plants->greenery, [Hired Raiders], [Titanium Mine], asteroid, pass,
+terraformed in generation 8, VP 81

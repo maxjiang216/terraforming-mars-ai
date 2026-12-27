@@ -1,0 +1,11 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], use[Search For Life], pass,
+gen 2: buy, buy, pass, [Media Group], [Optimal Aerobraking], pass,
+gen 3: buy, buy, buy, buy, pass, [Earth Office], heat->temp, [Technology Demonstration], [Investment Loan], [Comet], heat->temp, [Solar Wind Power], [Invention Contest], [Asteroid], [Convoy From Europa], [Flooding], [Business Contacts], [Nuclear Zone], [Cartel], plants->greenery, pass,
+gen 4: buy, buy, buy, buy, pass, [Lava Flows], [Import of Advanced GHG], [Mining Area], heat->temp, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], heat->temp, heat->temp, heat->temp, [Kelp Farming], plants->greenery, pass,
+gen 6: buy, buy, buy, pass, [Towing A Comet], [Artificial Lake], [Imported Hydrogen], [Algae], heat->temp, plants->greenery, plants->greenery, heat->temp, heat->temp, [Trees], pass,
+gen 7: buy, buy, buy, buy, pass, [Nitrophilic Moss], [Protected Valley], [Bushes], plants->greenery, [Insects], pass,
+gen 8: buy, buy, buy, buy, pass, [Mohole Area], [Moss], [Miranda Resort], [Farming], pass,
+gen 9: buy, buy, buy, buy, pass, [Anti-Gravity Technology], [Lagrange Observatory], [Giant Space Mirror], [Power Grid], [Robotic Workforce: Mohole Area], [Restricted Area], [Satellites], use[Restricted Area], [Business Network], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, use[Business Network], [Mangrove], [Rad-Chem Factory], pass,
+terraformed in generation 9, VP 87

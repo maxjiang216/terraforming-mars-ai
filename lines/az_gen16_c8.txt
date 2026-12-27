@@ -1,0 +1,18 @@
+corporation: ThorGate
+gen 1: buy, buy, pass, [Giant Ice Asteroid], [Technology Demonstration], [Investment Loan], [Solar Power], pass,
+gen 2: buy, buy, pass, [Nuclear Zone], [Power Supply Consortium], pass,
+gen 3: buy, buy, pass, [Flooding], [Lichen], plants->greenery, power-plant, pass,
+gen 4: buy, pass, [Lava Flows], pass,
+gen 5: buy, buy, buy, pass, heat->temp, [Grass], plants->greenery, pass,
+gen 6: pass, [Water Splitting Plant], [Magnetic Field Dome], power-plant, use[Water Splitting Plant], heat->temp, pass,
+gen 7: buy, pass, [Strip Mine], use[Water Splitting Plant], pass,
+gen 8: buy, buy, pass, [Ice Asteroid], [Algae], plants->greenery, plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Convoy From Europa], [Kelp Farming], plants->greenery, [Nitrophilic Moss], pass,
+gen 10: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, asteroid, pass,
+gen 11: pass, asteroid, asteroid, asteroid, plants->greenery, asteroid, plants->greenery, heat->temp, pass,
+gen 12: buy, pass, [Mangrove], [CEO's Favorite Project], [Hired Raiders], greenery, plants->greenery, plants->greenery, asteroid, plants->greenery, asteroid, pass,
+gen 13: pass, plants->greenery, plants->greenery, power-plant, greenery, pass,
+gen 14: pass, plants->greenery, plants->greenery, greenery, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, power-plant, aquifer, [Rad-Chem Factory], pass,
+gen 15: pass, plants->greenery, use[Water Splitting Plant], power-plant, power-plant, pass,
+gen 16: pass, plants->greenery, plants->greenery, aquifer, power-plant, power-plant, use[Water Splitting Plant], power-plant, power-plant, power-plant, power-plant, city, city, [Deep Well Heating], pass,
+terraformed in generation 16, VP 93

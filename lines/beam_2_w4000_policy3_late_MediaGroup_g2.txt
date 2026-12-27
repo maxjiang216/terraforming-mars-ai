@@ -1,0 +1,11 @@
+corporation: Helion
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Lava Flows], [Mining Area], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Flooding], [Technology Demonstration], [Sponsors], [Investment Loan], [Convoy From Europa], [Business Contacts], [Media Archives], [Cartel], plants->greenery, pass,
+gen 3: buy, pass, [Giant Ice Asteroid], pass,
+gen 4: buy, buy, buy, pass, [Imported Hydrogen], [Ice Asteroid], [Restricted Area], use[Restricted Area], plants->greenery, plants->greenery, [Kelp Farming], pass,
+gen 5: buy, buy, buy, pass, [Algae], [Mohole Area], plants->greenery, [Nitrophilic Moss], use[Restricted Area], pass,
+gen 6: buy, pass, [Big Asteroid], [Nitrogen-Rich Asteroid], use[Restricted Area], [Moss], heat->temp, pass,
+gen 7: buy, pass, [Towing A Comet], [Bushes], plants->greenery, [Insects], plants->greenery, plants->greenery, use[Restricted Area], heat->temp, [Robotic Workforce: Mohole Area], pass,
+gen 8: buy, buy, pass, [Deimos Down], use[Restricted Area], plants->greenery, [Trees], heat->temp, [Research], [Olympus Conference], plants->greenery, [Mass Converter], plants->greenery, pass,
+gen 9: buy, buy, buy, pass, [Quantum Extractor], [Anti-Gravity Technology], heat->temp, plants->greenery, plants->greenery, [Mangrove], [Farming], [Miranda Resort], use[Restricted Area], [Invention Contest], [Mars University], [Imported GHG], heat->temp, plants->greenery, [Lagrange Observatory], [Trans-Neptune Probe], [Asteroid], pass,
+terraformed in generation 9, VP 86

@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, pass, [Nuclear Zone], [Mineral Deposit], [Mohole Area], pass,
+gen 2: buy, buy, buy, pass, [Nitrite Reducing Bacteria], [Mining Area], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, buy, buy, buy, pass, [Earth Office], [Media Group], heat->temp, [Investment Loan], [Flooding], use[Nitrite Reducing Bacteria], [Technology Demonstration], [Imported Hydrogen], [Business Contacts], [Sponsors], plants->greenery, [Cartel], pass,
+gen 4: buy, pass, [Lava Flows], use[Nitrite Reducing Bacteria], pass,
+gen 5: pass, [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], plants->greenery, pass,
+gen 6: buy, buy, pass, [Ice Asteroid], [Convoy From Europa], [Invention Contest], [Kelp Farming], heat->temp, plants->greenery, heat->temp, pass,
+gen 7: buy, buy, buy, pass, [Deimos Down], [Deep Well Heating], [Artificial Lake], [Bushes], plants->greenery, [Carbonate Processing], pass,
+gen 8: buy, buy, buy, pass, [Trees], [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Heather], heat->temp, pass,
+gen 9: buy, buy, pass, [Algae], plants->greenery, [Insects], plants->greenery, greenery, heat->temp, pass,
+gen 10: buy, buy, buy, pass, [Towing A Comet], plants->greenery, plants->greenery, plants->greenery, [Farming], plants->greenery, [Large Convoy], [Local Heat Trapping], plants->greenery, [Restricted Area], use[Restricted Area], [Research], use[Nitrite Reducing Bacteria], [Imported GHG], power-plant, heat->temp, [Immigrant City], pass,
+terraformed in generation 10, VP 84

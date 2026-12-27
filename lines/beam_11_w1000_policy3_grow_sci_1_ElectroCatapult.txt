@@ -1,0 +1,9 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Research], [Search For Life], [Olympus Conference], [Quantum Extractor], [Mass Converter], [Technology Demonstration], [Sponsors], [Nuclear Zone], [Invention Contest], [Cartel], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Optimal Aerobraking], [Lagrange Observatory], [Investment Loan], [Convoy From Europa], [Imported GHG], heat->temp, [Business Contacts], [Imported Hydrogen], [Ice Asteroid], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [AI Central], [Flooding], [Import of Advanced GHG], [Algae], use[AI Central], plants->greenery, heat->temp, heat->temp, [Bribed Committee], [Miranda Resort], pass,
+gen 4: buy, pass, [Anti-Gravity Technology], [Big Asteroid], use[AI Central], [Comet], [Kelp Farming], heat->temp, heat->temp, heat->temp, pass,
+gen 5: buy, pass, [Giant Ice Asteroid], [Bushes], [Trees], heat->temp, heat->temp, use[AI Central], [Heather], plants->greenery, [Satellites], plants->greenery, pass,
+gen 6: buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, use[AI Central], [Strip Mine], [Protected Valley], [Insects], heat->temp, pass,
+gen 7: buy, buy, pass, [Farming], [Nitrophilic Moss], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Fusion Power], plants->greenery, [Robotic Workforce: Fusion Power], greenery, greenery, use[Search For Life], [Interstellar Colony Ship], heat->temp, pass,
+terraformed in generation 7, VP 90

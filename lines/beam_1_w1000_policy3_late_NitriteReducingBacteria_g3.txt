@@ -1,0 +1,14 @@
+corporation: Ecoline
+gen 1: buy, buy, pass, [Investment Loan], [Giant Ice Asteroid], plants->greenery, pass,
+gen 2: buy, buy, pass, [Nuclear Zone], [Flooding], plants->greenery, pass,
+gen 3: buy, buy, buy, buy, pass, [Nitrite Reducing Bacteria], use[Nitrite Reducing Bacteria], pass,
+gen 4: pass, [Ice Asteroid], plants->greenery, [Algae], use[Nitrite Reducing Bacteria (b)], pass,
+gen 5: pass, [Convoy From Europa], plants->greenery, [Kelp Farming], use[Nitrite Reducing Bacteria (b)], pass,
+gen 6: buy, buy, pass, [Black Polar Dust], plants->greenery, plants->greenery, [Technology Demonstration], [Nitrophilic Moss], [Insects], use[Nitrite Reducing Bacteria (b)], pass,
+gen 7: buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], plants->greenery, use[Nitrite Reducing Bacteria], pass,
+gen 8: buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Lava Flows], [Deep Well Heating], use[Nitrite Reducing Bacteria (b)], pass,
+gen 9: buy, pass, [Deimos Down], heat->temp, asteroid, plants->greenery, plants->greenery, plants->greenery, [Trees], [Peroxide Power], use[Nitrite Reducing Bacteria (b)], pass,
+gen 10: buy, buy, buy, pass, [Bushes], heat->temp, [Mohole Area], [Robotic Workforce: Mohole Area], use[Nitrite Reducing Bacteria (b)], pass,
+gen 11: buy, buy, buy, pass, heat->temp, [Towing A Comet], [Farming], use[Nitrite Reducing Bacteria], heat->temp, [Power Supply Consortium], pass,
+gen 12: buy, buy, buy, buy, pass, [Soletta], [Mining Area], [Biomass Combustors], [Tundra Farming], plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, plants->greenery, [Invention Contest], [Heather], plants->greenery, [Media Archives], use[Nitrite Reducing Bacteria (b)], plants->greenery, [Business Contacts], plants->greenery, plants->greenery, [Mineral Deposit], [Immigrant City], heat->temp, pass,
+terraformed in generation 12, VP 98

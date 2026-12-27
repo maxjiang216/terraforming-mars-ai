@@ -1,0 +1,11 @@
+corporation: CrediCor
+gen 1: buy, buy, buy, buy, pass, [Giant Ice Asteroid], [Earth Office], [Flooding], [Technology Demonstration], [Investment Loan], [Nuclear Zone], plants->greenery, asteroid, pass,
+gen 2: buy, buy, buy, buy, pass, [Sponsors], [Media Group], [Invention Contest], [Business Contacts], [Hired Raiders], [Cartel], pass,
+gen 3: buy, pass, [Ice Asteroid], [Imported Hydrogen], pass,
+gen 4: buy, pass, [Convoy From Europa], [Subterranean Reservoir], [Mohole Area], plants->greenery, [Kelp Farming], pass,
+gen 5: buy, buy, pass, [Big Asteroid], plants->greenery, heat->temp, [Business Network], use[Business Network], [Restricted Area], use[Restricted Area], [Miranda Resort], pass,
+gen 6: buy, pass, [Deimos Down], use[Restricted Area], plants->greenery, [Bushes], heat->temp, use[Business Network], [Algae], pass,
+gen 7: buy, pass, [Lava Flows], heat->temp, use[Restricted Area], [Protected Valley], [Trees], plants->greenery, use[Business Network], [Insects], plants->greenery, pass,
+gen 8: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, [Farming], use[Business Network], [Nitrophilic Moss], use[Restricted Area], [Imported GHG], plants->greenery, heat->temp, pass,
+gen 9: buy, buy, pass, [Mining Expedition], [Methane From Titan], plants->greenery, greenery, plants->greenery, plants->greenery, use[Restricted Area], [Lunar Beam], use[Business Network], [Noctis City], heat->temp, pass,
+terraformed in generation 9, VP 84

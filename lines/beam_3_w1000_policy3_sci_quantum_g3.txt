@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, pass, [Research], [Search For Life], [Nuclear Zone], [Mining Rights], pass,
+gen 2: buy, buy, buy, pass, [Lagrange Observatory], [Investment Loan], [Quantum Extractor], [Strip Mine], pass,
+gen 3: buy, buy, buy, pass, [Mass Converter], [Optimal Aerobraking], [Technology Demonstration], [Imported GHG], [Flooding], heat->temp, pass,
+gen 4: buy, pass, [Convoy From Europa], [Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, pass, [Giant Ice Asteroid], [Nitrophilic Moss], heat->temp, use[Search For Life], heat->temp, heat->temp, pass,
+gen 6: buy, buy, buy, pass, [Big Asteroid], [Towing A Comet], heat->temp, heat->temp, [Artificial Lake], [Kelp Farming], plants->greenery, pass,
+gen 7: buy, buy, pass, [Algae], [Nitrogen-Rich Asteroid], [AI Central], use[AI Central], plants->greenery, heat->temp, [Local Heat Trapping], plants->greenery, [Trees], pass,
+gen 8: buy, pass, [Lava Flows], plants->greenery, plants->greenery, plants->greenery, use[AI Central], [Lichen], heat->temp, [Business Contacts], [Bushes], [Insects], pass,
+gen 9: buy, buy, buy, buy, pass, [Farming], [Mohole Area], [Robotic Workforce: Mohole Area], [Methane From Titan], plants->greenery, plants->greenery, plants->greenery, use[AI Central], plants->greenery, [Invention Contest], [Media Archives], [Tundra Farming], heat->temp, pass,
+terraformed in generation 9, VP 85

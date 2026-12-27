@@ -1,0 +1,11 @@
+corporation: Teractor
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Giant Ice Asteroid], [Nuclear Zone], [Business Contacts], [Flooding], plants->greenery, [Sponsors], pass,
+gen 2: buy, buy, buy, buy, pass, [Media Group], [Comet], [Media Archives], [Cartel], pass,
+gen 3: buy, buy, pass, [Black Polar Dust], [Convoy From Europa], [Technology Demonstration], [Investment Loan], [Kelp Farming], pass,
+gen 4: buy, buy, buy, pass, [Algae], [Nitrophilic Moss], plants->greenery, heat->temp, [Imported Hydrogen], pass,
+gen 5: buy, pass, [Ice Asteroid], [Mohole Area], plants->greenery, plants->greenery, [Lava Flows], pass,
+gen 6: buy, buy, pass, [Nitrogen-Rich Asteroid], plants->greenery, heat->temp, [Bushes], plants->greenery, pass,
+gen 7: buy, buy, pass, [Heather], [Protected Valley], [Insects], plants->greenery, heat->temp, plants->greenery, asteroid, pass,
+gen 8: buy, buy, buy, pass, [Trees], plants->greenery, plants->greenery, heat->temp, plants->greenery, heat->temp, [Olympus Conference], [Robotic Workforce: Mohole Area], [Research], [Quantum Extractor], [Mass Converter], [Import of Advanced GHG], pass,
+gen 9: buy, buy, buy, pass, [Miranda Resort], plants->greenery, plants->greenery, heat->temp, [Big Asteroid], [Farming], [Restricted Area], use[Restricted Area], [Invention Contest], [Mining Area], [Large Convoy], [Sabotage], plants->greenery, plants->greenery, [Lagrange Observatory], [Trans-Neptune Probe], [Imported GHG], heat->temp, pass,
+terraformed in generation 9, VP 85

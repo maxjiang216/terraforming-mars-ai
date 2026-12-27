@@ -1,0 +1,15 @@
+corporation: CrediCor
+gen 1: buy, buy, pass, [Space Mirrors], [Convoy From Europa], [Nuclear Zone], pass,
+gen 2: buy, pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], [Algae], pass,
+gen 4: buy, pass, [Flooding], plants->greenery, aquifer, pass,
+gen 5: pass, aquifer, [Nitrophilic Moss], [Energy Tapping], pass,
+gen 6: buy, pass, [Kelp Farming], plants->greenery, pass,
+gen 7: buy, pass, plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 8: buy, pass, plants->greenery, [Cartel], greenery, plants->greenery, aquifer, heat->temp, asteroid, pass,
+gen 9: buy, buy, pass, [Insects], [Lava Flows], plants->greenery, plants->greenery, pass,
+gen 10: buy, buy, pass, [Bushes], [Black Polar Dust], plants->greenery, plants->greenery, greenery, asteroid, pass,
+gen 11: buy, buy, pass, [Deimos Down], [Mining Area], plants->greenery, heat->temp, asteroid, plants->greenery, asteroid, plants->greenery, pass,
+gen 12: buy, buy, pass, [Towing A Comet], heat->temp, [Moss], plants->greenery, pass,
+gen 13: buy, pass, [Eos Chasma National Park], heat->temp, plants->greenery, plants->greenery, greenery, greenery, greenery, [CEO's Favorite Project], greenery, plants->greenery, [Investment Loan], [Technology Demonstration], [Big Asteroid], [Business Contacts], sell-card, [Lagrange Observatory], sell-card, pass,
+terraformed in generation 13, VP 83

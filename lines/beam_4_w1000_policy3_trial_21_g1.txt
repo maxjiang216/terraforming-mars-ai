@@ -1,0 +1,13 @@
+corporation: Inventrix
+gen 1: buy, pass, [Nitrite Reducing Bacteria], [Investment Loan], [Giant Ice Asteroid], use[Nitrite Reducing Bacteria], pass,
+gen 2: buy, pass, [Nuclear Zone], [Nitrophilic Moss], use[Nitrite Reducing Bacteria], pass,
+gen 3: buy, buy, buy, pass, [Flooding], plants->greenery, [Algae], use[Nitrite Reducing Bacteria], pass,
+gen 4: buy, buy, pass, [Black Polar Dust], plants->greenery, use[Nitrite Reducing Bacteria], pass,
+gen 5: buy, pass, [Kelp Farming], use[Nitrite Reducing Bacteria], pass,
+gen 6: buy, pass, [Ice Asteroid], [Moss], plants->greenery, plants->greenery, [Insects], heat->temp, use[Nitrite Reducing Bacteria], pass,
+gen 7: buy, buy, pass, plants->greenery, plants->greenery, [Nitrogen-Rich Asteroid], pass,
+gen 8: buy, pass, [Lava Flows], plants->greenery, plants->greenery, plants->greenery, [Technology Demonstration], [Bushes], heat->temp, pass,
+gen 9: buy, pass, [Deimos Down], [Artificial Lake], plants->greenery, heat->temp, asteroid, plants->greenery, plants->greenery, [Heather], pass,
+gen 10: buy, buy, pass, [Trees], [Mining Area], [Farming], plants->greenery, plants->greenery, asteroid, pass,
+gen 11: buy, buy, buy, pass, [Deep Well Heating], heat->temp, [Methane From Titan], [Business Contacts], [Mineral Deposit], [Invention Contest], [Carbonate Processing], plants->greenery, plants->greenery, plants->greenery, use[Nitrite Reducing Bacteria], plants->greenery, asteroid, pass,
+terraformed in generation 11, VP 84

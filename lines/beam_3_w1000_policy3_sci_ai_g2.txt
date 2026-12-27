@@ -1,0 +1,11 @@
+corporation: Interplanetary Cinematics
+gen 1: buy, buy, buy, pass, [Research], [Search For Life], [Technology Demonstration], [Investment Loan], [Nuclear Zone], [Mining Rights], [Deep Well Heating], pass,
+gen 2: buy, pass, [AI Central], use[AI Central], [Quantum Extractor], pass,
+gen 3: pass, [Mass Converter], use[AI Central], [Optimal Aerobraking], [Convoy From Europa], [Flooding], pass,
+gen 4: buy, pass, [Ice Asteroid], use[AI Central], plants->greenery, [Imported Hydrogen], [Algae], heat->temp, plants->greenery, heat->temp, pass,
+gen 5: pass, use[AI Central], [Comet], [Kelp Farming], plants->greenery, heat->temp, heat->temp, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], [Import of Advanced GHG], plants->greenery, [Nitrophilic Moss], use[AI Central], heat->temp, heat->temp, pass,
+gen 7: pass, [Nitrogen-Rich Asteroid], heat->temp, heat->temp, [Trees], use[AI Central], plants->greenery, [Bushes], pass,
+gen 8: pass, plants->greenery, [Insects], plants->greenery, use[AI Central], [Strip Mine], heat->temp, [Farming], heat->temp, pass,
+gen 9: buy, buy, pass, [Mangrove], plants->greenery, greenery, plants->greenery, [Mohole Area], [Robotic Workforce: Mohole Area], power-plant, use[AI Central], [Invention Contest], plants->greenery, [Earth Office], [Business Contacts], [Local Heat Trapping], use[Search For Life], [Miranda Resort], plants->greenery, heat->temp, pass,
+terraformed in generation 9, VP 83

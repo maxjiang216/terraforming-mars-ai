@@ -1,0 +1,18 @@
+corporation: United Nations Mars Initiative
+gen 1: buy, buy, pass, [Nuclear Zone], [Lava Flows], unmi-tr, pass,
+gen 2: buy, buy, buy, buy, pass, [Flooding], [Investment Loan], [Mining Area], [Technology Demonstration], unmi-tr, pass,
+gen 3: pass, [Ice Asteroid], [Business Network], plants->greenery, unmi-tr, pass,
+gen 4: buy, pass, [Lichen], use[Business Network], sell-card, pass,
+gen 5: buy, buy, pass, [Convoy From Europa], [Nitrophilic Moss], unmi-tr, [Moss], use[Business Network], pass,
+gen 6: pass, [Great Dam], plants->greenery, pass,
+gen 7: buy, pass, [Nitrogen-Rich Asteroid], use[Business Network], [Cartel], unmi-tr, pass,
+gen 8: buy, pass, plants->greenery, plants->greenery, [Giant Ice Asteroid], unmi-tr, heat->temp, pass,
+gen 9: buy, pass, [Kelp Farming], plants->greenery, unmi-tr, pass,
+gen 10: buy, pass, [Towing A Comet], use[Business Network], [Rad-Chem Factory], plants->greenery, plants->greenery, plants->greenery, heat->temp, asteroid, greenery, pass,
+gen 11: pass, use[Business Network], [Algae], asteroid, plants->greenery, asteroid, asteroid, asteroid, plants->greenery, [Insects], unmi-tr, pass,
+gen 12: pass, [Deimos Down], asteroid, plants->greenery, greenery, plants->greenery, use[Business Network], [Sponsors], pass,
+gen 13: buy, pass, [Birds], use[Business Network], [Optimal Aerobraking], plants->greenery, plants->greenery, greenery, greenery, plants->greenery, greenery, pass,
+gen 14: pass, use[Business Network], [Giant Space Mirror], greenery, [Big Asteroid], plants->greenery, [Deep Well Heating], plants->greenery, [Business Contacts], [Invention Contest], pass,
+gen 15: pass, [Trees], [Strip Mine], power-plant, plants->greenery, use[Business Network], plants->greenery, power-plant, [Bribed Committee], unmi-tr, pass,
+gen 16: buy, pass, [Artificial Lake], use[Business Network], [Release of Inert Gases], plants->greenery, plants->greenery, power-plant, power-plant, unmi-tr, plants->greenery, power-plant, power-plant, pass,
+terraformed in generation 16, VP 104

@@ -1,0 +1,13 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Inventors' Guild], [Earth Office], [Nuclear Zone], [Investment Loan], use[Inventors' Guild], [Deep Well Heating], pass,
+gen 2: buy, pass, [Lava Flows], pass,
+gen 3: buy, buy, pass, [Flooding], [Mining Area], pass,
+gen 4: buy, buy, pass, [Convoy From Europa], plants->greenery, [Mining Rights], [Technology Demonstration], [Sponsors], [Cartel], pass,
+gen 5: buy, pass, [Mohole Area], heat->temp, use[Inventors' Guild], [Imported Hydrogen], plants->greenery, pass,
+gen 6: buy, pass, [Giant Ice Asteroid], heat->temp, use[Inventors' Guild], pass,
+gen 7: buy, pass, [Deimos Down], [Artificial Lake], use[Inventors' Guild], [Kelp Farming], plants->greenery, heat->temp, pass,
+gen 8: buy, buy, buy, pass, [Ice Asteroid], [Trees], [Bushes], plants->greenery, use[Inventors' Guild], pass,
+gen 9: pass, plants->greenery, [Nitrogen-Rich Asteroid], [Algae], [Grass], plants->greenery, heat->temp, use[Inventors' Guild], [Insects], pass,
+gen 10: buy, buy, pass, [Biomass Combustors], [Strip Mine], use[Inventors' Guild], [Soletta], heat->temp, plants->greenery, pass,
+gen 11: buy, pass, [Farming], greenery, greenery, plants->greenery, plants->greenery, plants->greenery, heat->temp, use[Inventors' Guild], [Development Center], use[Development Center], [Business Contacts], [Moss], [Business Network], use[Business Network], plants->greenery, [Lagrange Observatory], [Rad-Chem Factory], heat->temp, pass,
+terraformed in generation 11, VP 79

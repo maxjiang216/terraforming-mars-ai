@@ -1,0 +1,12 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, pass, [Earth Office], [Nuclear Zone], [Sponsors], [Deep Well Heating], pass,
+gen 2: buy, buy, buy, pass, [Media Group], [Cartel], [Business Contacts], [Investment Loan], [Lava Flows], pass,
+gen 3: buy, buy, buy, buy, pass, [Flooding], [Mining Area], [Imported Hydrogen], [Technology Demonstration], plants->greenery, [Mining Rights], pass,
+gen 4: pass, [Giant Ice Asteroid], plants->greenery, pass,
+gen 5: buy, buy, pass, [Ice Asteroid], [Kelp Farming], heat->temp, pass,
+gen 6: buy, buy, pass, [Towing A Comet], [Convoy From Europa], [Mohole Area], plants->greenery, plants->greenery, [Comet], [Algae], pass,
+gen 7: buy, buy, pass, heat->temp, [Bushes], [Nitrogen-Rich Asteroid], plants->greenery, pass,
+gen 8: buy, buy, pass, [Deimos Down], plants->greenery, [Protected Valley], [Research], [Trees], [Insects], heat->temp, pass,
+gen 9: buy, buy, buy, buy, pass, heat->temp, plants->greenery, plants->greenery, plants->greenery, [Nitrophilic Moss], [Farming], plants->greenery, [Restricted Area], use[Restricted Area], [Biomass Combustors], [Strip Mine], pass,
+gen 10: buy, buy, buy, buy, pass, [Methane From Titan], heat->temp, [Medical Lab], use[Restricted Area], [Quantum Extractor], [Mass Converter], [Business Network], use[Business Network], [Invention Contest], [Lagrange Observatory], [Miranda Resort], plants->greenery, plants->greenery, plants->greenery, asteroid, pass,
+terraformed in generation 10, VP 81
