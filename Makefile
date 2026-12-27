@@ -1,0 +1,87 @@
+CXX := g++
+CXXFLAGS := -std=c++20 -O3 -Wall -Wextra
+
+all: build/solve build/bound
+
+build:
+	mkdir -p build
+
+build/solve: src/main.cpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/game.cpp src/board.cpp
+
+build/test: tests/test_game.cpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -o $@ tests/test_game.cpp src/game.cpp src/board.cpp
+
+build/test_properties: tests/test_properties.cpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_properties.cpp src/game.cpp src/board.cpp
+
+CARD_SRC := src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
+CARD_DEPS := $(CARD_SRC) src/cardgame.hpp src/game.hpp src/board.hpp
+
+src/cards_data.cpp: tools/gen_cards.py cards.html
+	python3 tools/gen_cards.py
+
+build/test_cards: tests/test_cards.cpp $(CARD_DEPS) | build
+	$(CXX) $(CXXFLAGS) -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_cards.cpp $(CARD_SRC)
+
+test: build/test build/test_properties build/test_cards build/test_tags build/test_tiles
+	./build/test
+	./build/test_properties
+	seq 0 7 | xargs -P 8 -I{} ./build/test_cards {} 8
+	./build/test_tags
+	./build/test_tiles
+
+clean:
+	rm -rf build
+
+.PHONY: all test clean
+
+build/bound: src/bound.cpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -o $@ src/bound.cpp src/game.cpp src/board.cpp
+
+build/az: src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp src/cardgame.hpp src/game.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -o $@ src/az.cpp src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
+
+build/trace: tools/trace.cpp $(CARD_DEPS) | build
+	$(CXX) $(CXXFLAGS) -o $@ tools/trace.cpp $(CARD_SRC)
+
+viewer: build/trace
+	python3 tools/make_viewer.py
+
+.PHONY: viewer
+
+build/test_tags: tests/test_tags.cpp $(CARD_DEPS) | build
+	$(CXX) $(CXXFLAGS) -o $@ tests/test_tags.cpp $(CARD_SRC)
+
+build/polish: tools/polish.cpp $(CARD_DEPS) | build
+	$(CXX) $(CXXFLAGS) -o $@ tools/polish.cpp $(CARD_SRC)
+
+build/test_need: tests/test_need.cpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ tests/test_need.cpp src/game.cpp src/board.cpp
+
+build/exact: src/exact.cpp src/exact_search.hpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ src/exact.cpp src/game.cpp src/board.cpp
+
+build/test_exact: tests/test_exact.cpp src/exact_search.hpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -D_GLIBCXX_ASSERTIONS -pthread -o $@ tests/test_exact.cpp src/game.cpp src/board.cpp
+
+build/test_need_lines: tests/test_need_lines.cpp src/exact_search.hpp src/need.hpp src/game.cpp src/board.cpp src/game.hpp src/board.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -flto -pthread -o $@ tests/test_need_lines.cpp src/game.cpp src/board.cpp
+
+build/test_tiles: tests/test_tiles.cpp $(CARD_DEPS) | build
+	$(CXX) $(CXXFLAGS) -o $@ tests/test_tiles.cpp $(CARD_SRC)
+
+LEAN := cd lean && LEAN_PATH=../build/lean $(HOME)/.elan/bin/lean
+
+lean/Board.lean: tools/lean_board.cpp src/need.hpp src/board.cpp | build
+	$(CXX) $(CXXFLAGS) -march=native -pthread -o build/lean_board tools/lean_board.cpp src/game.cpp src/board.cpp
+	./build/lean_board > $@
+
+# Checks the proofs; see HANDOFF.md. Only files that changed are checked again.
+lean: build/lean/Tharsis.olean
+build/lean/Tharsis.olean: build/lean/Mars.olean build/lean/Board.olean
+build/lean/%.olean: lean/%.lean
+	mkdir -p build/lean
+	$(LEAN) -o ../$@ $*.lean
+
+.PHONY: lean
