@@ -51,3 +51,6 @@
   - The net gives Earth Catapult a probability of about 0.0001. Limiting how much the net can hold against a move (`--floor`, default 0.0001) to 0.01 or 0.03: 8.33 both, and the card is still hardly played.
   - Audit: 47 of the 48 forced games OK. `runs/target/c0_lines/beam_1_w4000_policy3.txt` (Ecoline gen 7): VP 76 by the checker, 75 by the engine; same kind of 1 VP difference as the one in HANDOFF.md, unexplained.
   - `-ffast-math`: any edit to `src/az.cpp` can change rounding and so a few games (2 of 12 at width 300). To check that logic is unchanged, build both versions without it: here 12 of 12 identical.
+  Result: start slack Helion T13 2, T14 20 (bound 13, was 11); UNMI T13 -49, T14 -24, T15 0 (bound 15, was 10). Replays of the known games: 0 negative. Brute force: Helion 85,262, UNMI 16,742, Ecoline 18,072 endgames, 0 wrong. The job was stopped after an 8 GB test_exact run hit the memory limit; test_exact now has a work limit. UNMI's table is per target generation, so test_need is a weak check for it.
+  Fixed on the way: the exact search dropped Helion's heat once the temperature was full.
+  Quick search (width 1000-4000): nothing for Helion T14, but it also misses the known Helion T15 game, so that says nothing.

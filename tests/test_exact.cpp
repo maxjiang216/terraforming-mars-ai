@@ -51,11 +51,14 @@ int main(int argc, char** argv) {
         }
         if (s.terraformed()) continue;
         s.plants = rng() % 12;
-        s.heat = rng() % 12;
+        s.heat = rng() % (corp == Corp::Helion ? 40 : 12);  // heat is money for Helion
         s.energy = s.energy_prod = s.energy_prod + rng() % 3;
-        s.money = rng() % 60;
+        s.money = rng() % (corp == Corp::Helion ? 30 : 60);
+        if (corp == Corp::Helion && rng() % 2) s.temp = kTempSteps;  // heat still pays with the temperature full
         s.hand = 0;
         int left = rng() % 3;
+        s.generation = uint8_t(14 - left);
+        s.unmi_used = false;
         visited.clear();
         budget = 0;
         int truth = brute(brute, s, left);
@@ -63,14 +66,18 @@ int main(int argc, char** argv) {
         // The real search, layer by layer without thinning across parents.
         Searcher search{need, left + s.generation, 0};
         if (need.slack(s, left, search.credit(s, paid)) < 0) ++rejected;
+        search.budget = 2000000;  // reaching it counts as too big, not as an answer
         bool win = false, late = false;
         std::vector<Item> layer = {{s, paid, -1, 0}};
         for (int g = 0; g <= left && !win; ++g) {
             std::vector<Item> next;
-            for (const Item& x : layer)
+            for (const Item& x : layer) {
+                if (win || late) break;
                 search.expand(x.s, x.paid, seen, nullptr,
                               [&](const State& n, const Paid& p) { next.push_back({n, p, 0, 0}); return late = elapsed() > seconds; },
-                              [&](const State&) { return win = true; });
+                              [&](const State&) { return win = true; }),
+                    late |= seen.n >= search.budget;
+            }
             thin(next);
             layer = std::move(next);
         }

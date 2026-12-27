@@ -5,7 +5,10 @@
 // Relaxation: geometry is ignored and the first n land (ocean) tiles together
 // pay the most that any n such tiles could pay, per resource. A real position
 // that has collected less than that gets the difference as credit (see Credit).
-// Not for Helion (heat is money) or UNMI (TR action).
+// Helion: heat also pays, so converting it is a choice, and up to kHeats - 1 heat
+// is tracked; heat beyond that is generous (a temperature step and its money).
+// UNMI: the table is for one target generation (horizon). It tracks how often the
+// TR action was skipped, and ignores that TR must have risen first (generous).
 //
 // A position after converting plants and heat is (temp, oxygen, oceans, plants,
 // heat, power plants, cities); TR, income and heat production follow from it.
@@ -14,6 +17,7 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <thread>
 #include <vector>
@@ -93,8 +97,15 @@ public:
     // low cap is valid but weak: Tharsis would live on cities bought past 6 (and power plants past 6 also flattered others).
     const int kPower, kCities;
 
-    Need(Corp corp, bool loose, int power = 12, int cities = 0)
-        : kPower(power), kCities(cities ? cities : corp == Corp::TharsisRepublic ? 14 : 7), corp_(corp), tiles_(tile_limits(loose)) {
+    const int kHeats;   // 8, more for Helion
+    const int kMissed;  // UNMI: most skipped TR actions told apart
+    const int horizon;  // UNMI: the target generation
+    int threads = 4;
+
+    Need(Corp corp, bool loose, int power = 0, int cities = 0, int target = 14)
+        : kPower(power ? power : corp == Corp::Helion || corp == Corp::Unmi ? 9 : 12),
+          kCities(cities ? cities : corp == Corp::TharsisRepublic ? 14 : corp == Corp::Helion || corp == Corp::Unmi ? 3 : 7),
+          kHeats(corp == Corp::Helion ? 32 : 8), kMissed(corp == Corp::Unmi ? 3 : 0), horizon(target), corp_(corp), tiles_(tile_limits(loose)) {
         State s = new_game(corp);
         per_ = corp == Corp::Ecoline ? 7 : 8;
         plant_prod_ = s.plant_prod;
@@ -116,7 +127,14 @@ public:
             layers_.emplace_back(kSize, int16_t(kNever));
             int r = static_cast<int>(layers_.size()) - 1;
             std::vector<std::thread> crew;
-            for (int e = 0; e <= kPower; ++e) crew.emplace_back([this, r, e] { fill(r, e); });
+            std::atomic<int> job{0};
+            const int jobs = (kPower + 1) * (kMissed + 1);
+            for (int t = 0; t < threads; ++t)
+                crew.emplace_back([&, r] {
+                    for (int j; (j = job++) < jobs;)
+                        if (corp_ == Corp::Helion) fill_helion(r, j);
+                        else fill(r, j % (kPower + 1), j / (kPower + 1));
+                });
             for (auto& t : crew) t.join();
         }
     }
@@ -128,7 +146,8 @@ public:
         P p = position(s, left);
         p.plants += credit.plants;
         int got = settle(p);
-        return std::max(0, layers_[left][index(p)] - got) - credit.money - s.hand;
+        // UNMI: an action already used is undone, with its 3 M€ back.
+        return std::max(0, layers_[left][index(p)] - got) - credit.money - s.hand - (s.unmi_used ? 3 : 0);
     }
     bool covers(const State& s) const {
         return std::popcount(s.cities) <= kCities;
@@ -144,16 +163,21 @@ public:
     }
 
 private:
-    struct P { int temp, oxygen, oceans, plants, heat, power, cities; };
-    const size_t kSize = size_t(kPower + 1) * 20 * 15 * 10 * (kCities + 1) * 64;
+    struct P { int temp, oxygen, oceans, plants, heat, power, cities, missed = 0; };
+    const size_t kSize = size_t(kMissed + 1) * (kPower + 1) * 20 * 15 * 10 * (kCities + 1) * 8 * kHeats;
     size_t index(const P& p) const {
-        return (((((size_t(p.power) * 20 + p.temp) * 15 + p.oxygen) * 10 + p.oceans) * (kCities + 1) + p.cities) * 8 +
-                p.plants) * 8 + p.heat;
+        return ((((((size_t(p.missed) * (kPower + 1) + p.power) * 20 + p.temp) * 15 + p.oxygen) * 10 + p.oceans) *
+                     (kCities + 1) + p.cities) * 8 + p.plants) * kHeats + p.heat;
     }
     // Power plants past the cap give all their future heat now, which is generous.
     P position(const State& s, int left) const {
         int power = s.energy_prod - first_power_, over = std::max(0, power - kPower);
-        return {s.temp, s.oxygen, s.oceans, s.plants, s.heat + over * left, power - over, std::popcount(s.cities)};
+        int missed = 0;
+        if (corp_ == Corp::Unmi) {
+            int raised = s.tr - kSoloStartTr - s.temp - s.oxygen - s.oceans - s.unmi_used;
+            missed = std::clamp(horizon - left - 1 - raised, 0, kMissed);
+        }
+        return {s.temp, s.oxygen, s.oceans, s.plants, s.heat + over * left, power - over, std::popcount(s.cities), missed};
     }
 
     int place_ocean(P& p) const {
@@ -184,14 +208,27 @@ private:
     int settle(P& p) const {
         int got = 0;
         for (;;) {
-            if (p.temp == kTempSteps) p.heat = 0;
-            if (p.heat >= 8) p.heat -= 8, got += raise_temp(p);
-            else if (p.plants >= per_) p.plants -= per_, got += greenery(p);
+            if (corp_ == Corp::Helion) {
+                if (p.temp == kTempSteps) got += p.heat, p.heat = 0;
+                if (p.heat >= kHeats) {
+                    p.heat -= 8;
+                    got += 8 + raise_temp(p);
+                    continue;
+                }
+            } else {
+                if (p.temp == kTempSteps) p.heat = 0;
+                if (p.heat >= 8) {
+                    p.heat -= 8;
+                    got += raise_temp(p);
+                    continue;
+                }
+            }
+            if (p.plants >= per_) p.plants -= per_, got += greenery(p);
             else return got;
         }
     }
 
-    void fill(int r, int e) {
+    void fill(int r, int e, int missed) {
         std::vector<int16_t>& now = layers_[r];
         const int refund = corp_ == Corp::CrediCor ? 4 : 0;
         const int power_cost = corp_ == Corp::ThorGate ? 8 : 11;
@@ -206,7 +243,7 @@ private:
         changed = false;
         for (int pl = per_ - 1; pl >= 0; --pl)
         for (int h = t == kTempSteps ? 0 : 7; h >= 0; --h) {
-            const P at{t, o, w, pl, h, e, c};
+            const P at{t, o, w, pl, h, e, c, missed};
             int best = kNever;
             if (t == kTempSteps && o == kMaxOxygen && w == kMaxOceans) {
                 now[index(at)] = 0;
@@ -252,16 +289,111 @@ private:
                 p.heat += e + first_power_ + (t >= 3) + (t >= 5);
                 p.plants += plant_prod_;
                 income += settle(p);
+                const bool unmi = corp_ == Corp::Unmi;
+                if (unmi) income += horizon - r - 1 - missed;  // TR actions used before
                 // Power plants can as well be bought last: they pay nothing now.
                 for (int more = 0; e + more <= kPower; ++more) {
                     p.power = e + more;
                     int cost = more * power_cost;
-                    best = std::min(best, cost + std::max(0, layers_[r - 1][index(p)] - income));
+                    best = std::min(best, cost + 3 * unmi + std::max(0, layers_[r - 1][index(p)] - income - unmi));
+                    if (unmi) {  // skipping the TR action
+                        p.missed = std::min(missed + 1, kMissed);
+                        best = std::min(best, cost + std::max(0, layers_[r - 1][index(p)] - income));
+                        p.missed = missed;
+                    }
                     if (t == kTempSteps) break;
                 }
             }
             if (best < now[index(at)]) now[index(at)] = int16_t(best), changed = true;
         }
+        }
+    }
+
+    // Helion pays in money first, then in heat. A purchase is one of:
+    //  A: all in money; the heat stays;
+    //  B: all money spent and h > 0 heat. What is left must do with the money
+    //     gained, which needs some least heat `low`, whatever h was.
+    void fill_helion(int r, int e) {
+        std::vector<int16_t>& now = layers_[r];
+        for (int t = kTempSteps; t >= 0; --t)
+        for (int o = kMaxOxygen; o >= 0; --o)
+        for (int w = kMaxOceans; w >= 0; --w) {
+            if (t == kTempSteps && o == kMaxOxygen && w == kMaxOceans) {
+                for (int c = 0; c <= kCities; ++c)
+                    for (int pl = 0; pl < per_; ++pl) now[index({t, o, w, pl, 0, e, c})] = 0;
+                continue;
+            }
+            for (int c = kCities; c >= 0; --c)
+            for (bool changed = true; changed;) {
+                changed = false;
+                for (int pl = per_ - 1; pl >= 0; --pl) {
+                    const P at{t, o, w, pl, 0, e, c};
+                    const int heats = t == kTempSteps ? 1 : kHeats;
+                    int best[64];
+                    std::fill(best, best + heats, kNever);
+                    // `table` holds the position after the purchase.
+                    auto buy = [&](P p, int extra_heat, int cost, int got, const std::vector<int16_t>& table) {
+                        int need[64], gain[64], low = heats;
+                        for (int h = 0; h < heats; ++h) {
+                            P q = p;
+                            q.heat = h + extra_heat;
+                            gain[h] = got + settle(q);
+                            need[h] = table[index(q)];
+                            if (low == heats && need[h] <= gain[h]) low = h;
+                        }
+                        for (int h = 0; h < heats; ++h) {
+                            best[h] = std::min(best[h], std::max(cost, need[h] + cost - gain[h]));
+                            if (h > low) best[h] = std::min(best[h], std::max(0, cost - (h - low)));
+                        }
+                    };
+                    if (t < kTempSteps) {
+                        P p = at;
+                        int got = raise_temp(p);
+                        buy(p, 0, 14, got, now);
+                        for (int h = 8; h < heats; ++h) {  // convert 8 heat
+                            P q = p;
+                            q.heat = h - 8;
+                            int gain = got + settle(q);
+                            best[h] = std::min(best[h], std::max(0, now[index(q)] - gain));
+                        }
+                    }
+                    if (w < kMaxOceans) {
+                        P p = at;
+                        int got = place_ocean(p);
+                        buy(p, 0, 18, got, now);
+                    }
+                    {
+                        P p = at;
+                        int got = greenery(p);
+                        buy(p, 0, 23, got, now);
+                    }
+                    if (c < kCities) {
+                        P p = at;
+                        int got = place_land(p);
+                        ++p.cities;
+                        buy(p, 0, 25, got, now);
+                    } else {
+                        P p = at;
+                        p.plants += extra_plants_[o + c];
+                        buy(p, 0, 25, extra_money_[o + c] + r * city_income_, now);
+                    }
+                    if (e == kPower && r > 1) buy(at, r - 1, 11, 0, now);
+                    if (r > 0) {
+                        int income = kSoloStartTr + t + o + w + base_income_ + c * city_income_;
+                        P p = at;
+                        p.plants += plant_prod_;
+                        int warm = e + first_power_ + 3 + (t >= 3) + (t >= 5);
+                        for (int more = 0; e + more <= kPower; ++more) {
+                            p.power = e + more;
+                            buy(p, warm, 11 * more, income, layers_[r - 1]);
+                        }
+                    }
+                    for (int h = 0; h < heats; ++h) {
+                        int16_t& cell = now[index({t, o, w, pl, h, e, c})];
+                        if (best[h] < cell) cell = int16_t(best[h]), changed = true;
+                    }
+                }
+            }
         }
     }
 

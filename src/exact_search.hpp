@@ -2,7 +2,7 @@
 // Forward search for a cardless game that terraforms in generation T, pruned by
 // the backward DP (need.hpp) and by dominance. All spaces are tried, also for
 // the ocean at 0 C. If no layer is cut to the width, finding nothing is a proof
-// (with "all layouts", for every neutral setup). Not for Helion or UNMI.
+// (with "all layouts", for every neutral setup).
 // Usage: exact corp T [width] [threads] [alpha] [seconds] [layouts] [out file] [spaces]
 //   layouts: 0 the usual one, 1 every one, 2 a board without neutral tiles that
 //   allows whatever some setup allows (a proof covers all; a win may not be real)
@@ -38,7 +38,8 @@ uint64_t board_hash(const State& s) {
 }
 uint64_t full_hash(const State& s) {
     return mix(mix(board_hash(s), uint64_t(uint16_t(s.money)) | uint64_t(uint16_t(s.plants)) << 16 |
-                                      uint64_t(uint16_t(s.heat)) << 32 | uint64_t(s.energy_prod) << 48), s.energy);
+                                      uint64_t(uint16_t(s.heat)) << 32 | uint64_t(s.energy_prod) << 48),
+               uint64_t(uint16_t(s.energy)) | uint64_t(s.tr) << 16 | uint64_t(s.tr_raised) << 24 | uint64_t(s.unmi_used) << 25);
 }
 
 struct Set {  // of hashes; a clash (about 1 in 1e19 per pair) is ignored
@@ -163,15 +164,21 @@ struct Searcher {
     int T;
     double alpha;
     bool prune = true;
+    int early = 0;  // for ranking only
     // Quick mode: rank below which a position would be cut from the layer anyway.
     const std::atomic<float>* floor = nullptr;
+    size_t budget = 0;  // quick mode: most positions looked at per expansion, 0 for all
 
     Credit credit(const State& s, const Paid& p) const {
         return need.credit(s, p.land_money, p.land_plants, p.ocean_money, p.ocean_plants);
     }
     float rank(const State& s, const Paid& p) const {
         Credit c = credit(s, p);
-        return float(need.slack(s, T - s.generation, c) - alpha * (c.money + 2.5 * c.plants));
+        if (!need.covers(s)) return -1e6f;  // no table entry, so its slack means nothing
+        int left = T - s.generation;
+        // Slack for finishing `early` generations sooner: slack for the target
+        // itself also grows by hoarding money that comes too late to help.
+        return float(need.slack(s, std::max(left - early, 0), c) - alpha * (c.money + 2.5 * c.plants));
     }
     // Every position worth keeping at the end of this generation; f(state after
     // production, paid) and win(state) are called, moves on `path` lead there.
@@ -184,9 +191,34 @@ struct Searcher {
     }
     template <class F, class W>
     bool visit(const State& s, const Paid& paid, bool power, Set& seen, std::vector<Move>* path, F&& f, W&& win) const {
+        if (budget && seen.n >= budget) return false;
         if (!seen.insert(full_hash(s) + power)) return false;
         if (s.terraformed()) return win(s);
         int left = T - s.generation;
+        if (left == 0) {  // only a win counts now: try the most slack first
+            struct Child { int slack; State s; Paid paid; Move move; };
+            std::vector<Child> next;
+            // Converting heat costs nothing useful, unless heat is money.
+            const bool warm = s.heat >= 8 && s.temp < kTempSteps, only = warm && s.corp != Corp::Helion;
+            for (Action a : {Action::ConvertHeat, Action::UnmiRaiseTr, Action::ConvertPlants, Action::Aquifer,
+                             Action::Greenery, Action::Asteroid, Action::City}) {
+                if (a == Action::ConvertHeat ? !warm : only) continue;
+                results(s, a, [&](State c, Move m) {
+                    Paid p = paid;
+                    p.add(s, c);
+                    sell(c);
+                    int slack = need.slack(c, 0, credit(c, p));
+                    if (!prune || slack >= 0) next.push_back({slack, c, p, m});
+                });
+            }
+            std::stable_sort(next.begin(), next.end(), [](const Child& a, const Child& b) { return a.slack > b.slack; });
+            for (const Child& c : next) {
+                if (path) path->push_back(c.move);
+                if (visit(c.s, c.paid, false, seen, path, f, win)) return true;
+                if (path) path->pop_back();
+            }
+            return false;
+        }
         auto step = [&](Action a) {
             bool done = false;
             results(s, a, [&](State c, Move m) {
@@ -203,15 +235,19 @@ struct Searcher {
             return done;
         };
         if (!power) {  // power plants pay nothing this generation, so they come last
-            if (s.heat >= 8 && s.temp < kTempSteps) return step(Action::ConvertHeat);  // never hurts
-            for (Action a : {Action::ConvertPlants, Action::Aquifer, Action::Greenery, Action::Asteroid, Action::City})
+            if (s.heat >= 8 && s.temp < kTempSteps) {
+                // Never hurts, except that Helion may pay with heat and UNMI may
+                // keep it to raise TR (and then use its action) next generation.
+                if (s.corp != Corp::Helion && s.corp != Corp::Unmi) return step(Action::ConvertHeat);
+                if (step(Action::ConvertHeat)) return true;
+            }
+            for (Action a : {Action::UnmiRaiseTr, Action::ConvertPlants, Action::Aquifer, Action::Greenery, Action::Asteroid, Action::City})
                 if (step(a)) return true;
         }
-        if (left == 0) return false;
         if (s.temp < kTempSteps && step(Action::PowerPlant)) return true;
         State next = s;
         produce(next);
-        if (next.temp == kTempSteps) next.heat = 0;
+        if (next.temp == kTempSteps && next.corp != Corp::Helion) next.heat = 0;
         if (prune && need.slack(next, left - 1, credit(next, paid)) < 0) return false;
         return f(next, paid);
     }
@@ -227,7 +263,7 @@ inline void thin(std::vector<Item>& v) {
         for (size_t i = 1; i < list.size(); ++i)
             for (size_t j = 0; j < i && !dead[list[i]]; ++j) {
                 const State &a = v[list[j]].s, &b = v[list[i]].s;
-                if (!dead[list[j]] && a.plants >= b.plants && a.heat >= b.heat && a.energy_prod >= b.energy_prod)
+                if (!dead[list[j]] && a.plants >= b.plants && a.heat >= b.heat && a.energy_prod >= b.energy_prod && a.tr >= b.tr)
                     dead[list[i]] = 1;
             }
     }

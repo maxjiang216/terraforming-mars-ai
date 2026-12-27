@@ -107,15 +107,31 @@ alone: gen 9. Ranking by the value net was much worse.
 | Ecoline | 14 | 15 (**14 open**) |
 | Tharsis | 15 | 16 |
 | Teractor | 16 | 16 (matches bound) |
-| Helion | 11 | 15 (14 open, new method does not cover it) |
-| UNMI | 10 | 16 (14 open, new method does not cover it) |
+| Helion | 13 | 15 (14 open, start slack 20) |
+| UNMI | 15 | 16 (14 ruled out by the table, short by 24 M€) |
 
 Others, bound / found: Inventrix, Saturn 16 / 17; Interplanetary, Mining Guild 17 / 18; PhoboLog 18 / 19.
-Solo deadline is gen 14: only Ecoline, Helion and UNMI are still open.
+Solo deadline is gen 14: only Ecoline and Helion are still open.
+
+**Next: find out whether Helion or Ecoline can win in gen 14** (user wants to discuss this first).
+- The user's idea: use slack to *find* games, not only to tighten bounds. Not working yet for Helion.
+- Quick mode finds no Helion win at 14, but it also misses the known gen 15 game (`lines/cardless/2.txt`), so that says nothing about 14.
+  Control: `build/exact 2 15 1000 2 0.5 42 0 out.txt 4`. Slack of kept positions climbs to 60-70 and then falls; the known game mostly stays at 20-30.
+  Likely cause (not shown): ranking by slack favours money that comes too late. Ranking by slack for one or two generations sooner (last argument, `early`) was not enough.
+- Proposed first step: follow the known gen 15 game through the search and see in which generation it is cut, and by what.
+  Then the same control for Ecoline 15, and only then 14.
+- Other ideas: tile limits that depend on land tiles and oceans together (the DP pays Ecoline's early greeneries as if all 9 oceans were there);
+  value spaces by what they open up; let the DP's own plan guide the search.
+- Memory: a Helion or UNMI table for gen 14 takes about 0.9 GB. Put `ulimit -v` around searches and tests: one test used 8 GB and was killed.
+
 - `src/need.hpp`: backward DP, least money needed per position (flat arrays). Slack = money - need; negative
   slack is a proof of failure. Caps on power plants and cities matter a lot: too low is valid but weak.
-- `src/exact_search.hpp`, `build/exact corp T width threads alpha seconds layouts out spaces`: forward search with
-  slack and dominance pruning. `layouts 2` covers every neutral setup. `spaces 3` is quick mode, for finding wins only.
+- `src/exact_search.hpp`, `build/exact corp T width threads alpha seconds layouts out spaces early`: forward search with
+  slack and dominance pruning. `layouts 2` covers every neutral setup. `spaces` above 0 is quick mode, for finding wins only
+  (few spaces per tile, 20,000 positions per expansion). The first line printed is the start slack, so width 1 gives a bound.
+- Helion: the DP tracks up to 31 heat, since heat is money. UNMI: it counts skipped TR actions (up to 3) and ignores that TR must rise
+  first; its table is for one target generation only, so `test_need` is a weak check for it. Both: 3 cities at most in the table; positions
+  with more have no valid slack (`covers`), but the bound from the start holds, as further cities are paid generously.
 - **Proofs**: `lean/Mars.lean` (`make lean`, about 30 s, no mathlib). Map and corporation are parameters. Proved: dominance,
   selling cards at once, power plants last, a more generous board never loses a win (so the DP's board without geometry
   is a valid relaxation, given its limits), heat and plants at once on that board (not Helion, UNMI), and that a
@@ -123,9 +139,12 @@ Solo deadline is gen 14: only Ecoline, Helion and UNMI are still open.
   `lean/Tharsis.lean`: the tile limits hold on the real map, in any order and under any further placing rules
   (`limits_valid`). `lean/Board.lean` is generated from the engine's board by `tools/lean_board.cpp`.
 - **Not proved yet**, so the bounds above are tested, not proved: that the C++ table
-  passes the local check; the shortcut in `need.hpp` past the caps (12 power plants, 7 cities, Tharsis 14: further ones pay all future value at once). Forbidding them instead changes nothing at these caps, so the DP does not want them; only ThorGate wants more than 9 plants;
+  passes the local check; the shortcut in `need.hpp` past the caps (12 power plants, 7 cities, Tharsis 14; Helion and UNMI 9 and 3): further ones pay all future value at once.
+  For CrediCor, Ecoline, Tharsis, Teractor and ThorGate, forbidding them instead changes no bound, only ThorGate wants more than 9 plants; not tried for Helion and UNMI;
+  the DP rules for Helion and UNMI;
   in `exact_search.hpp` converting heat at once on the real map, `layouts 2`, and merging by 64-bit hash.
-- Tests: `build/test_need`, `build/test_need_lines <lines>`, `build/test_exact corp seed` (against brute force).
+- Tests: `build/test_need`, `build/test_need_lines <lines>`, `build/test_exact corp seed seconds` (against brute force).
+  Last run: about 120,000 endgames for Helion, UNMI and Ecoline, 0 wrong. The proof work left (caps, table checker) is on hold, the user chose Helion and UNMI first.
 - New games: `lines/cardless/deadline/`, certificates `certificates/cardless_{0,1,8}_gen15.txt`.
 - Ecoline 14: quick mode at width 12000 (spaces 4, alpha 0.2, 0.5, 0.8) found nothing; best slack 12 at gen 13.
 

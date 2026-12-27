@@ -10,13 +10,15 @@ int main(int argc, char** argv) {
     double alpha = arg(5, 0.5), seconds = arg(6, 45);
     bool all_layouts = arg(7, 0) == 1;
     g_any_layout = arg(7, 0) == 2;
-    if (corp == Corp::Helion || corp == Corp::Unmi) return 2;
     g_spaces = int(arg(9, 0));
     auto begin = std::chrono::steady_clock::now();
     auto elapsed = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count(); };
-    Need need(corp, false);
+    Need need(corp, false, 0, 0, T);
+    need.threads = threads;
     need.build(T - 1);
     Searcher search{need, T, alpha};
+    if (g_spaces) search.budget = 20000;
+    search.early = int(arg(10, 0));
     // One start per neutral layout (and per first city for Tharsis).
     std::vector<Item> starts;
     for (const NeutralLayout& layout : all_layouts ? layouts() : std::vector{g_any_layout ? NeutralLayout{} : best_neutral_layout()}) {

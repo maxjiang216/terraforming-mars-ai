@@ -12,8 +12,8 @@ int main(int argc, char** argv) {
     Corp corp = Corp(argc > 1 ? std::atoi(argv[1]) : 1);
     bool loose = argc > 2 && std::atoi(argv[2]);
     int games = argc > 3 ? std::atoi(argv[3]) : 2000, layers = argc > 4 ? std::atoi(argv[4]) : 24;
-    if (corp == Corp::Helion || corp == Corp::Unmi) return 2;
-    Need need(corp, loose);
+    // UNMI's table for a later target is also valid for games that end sooner.
+    Need need(corp, loose, 0, 0, layers);
     need.build(layers - 1);
     State start = new_game(corp);
     Paid first;

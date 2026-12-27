@@ -16,8 +16,7 @@ int main(int argc, char** argv) {
         std::getline(in, line);
         Corp corp = Corp(std::atoi(line.c_str()));
         int T = std::atoi(line.c_str() + line.find(" gen ") + 5);
-        if (corp == Corp::Helion || corp == Corp::Unmi) continue;
-        Need need(corp, false);
+        Need need(corp, false, 0, 0, T);
         need.build(T - 1);
         State s = new_game(corp);
         Paid paid;
