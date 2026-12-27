@@ -14,6 +14,55 @@ The user wants cards tried as complements to good things, not forced alone; stee
 (play matching cards after the metal arrives). The user approved
 retraining the net (2026-12-26): new files, keep `data/w40.bin`.
 
+## Real solo game (user, 2026-12-26): strongest agent on random deals, later for advice
+Rules agreed: 14 generations always played, 2 random corporations and 10 cards chosen together, random neutral tiles, no Prelude.
+Goal: points if won, 0 if lost (changed by the user, see below). No branching over luck: the net scores positions before cards are turned up.
+What the neutral tiles say about the deck is ignored.
+**The user wants to see results before any long run.**
+
+**Start here (state at handoff, 2026-12-26, night).** The user is playing an example game on the advisor page and will report issues and interesting things,
+in chat or with "Flag this advice" (`web/flags.jsonl`; replay one by sending its `game` line to `build/advise advise --weights NET --missing 0.003`).
+Work through those first. The 8-hour training run was offered and **not** approved: do not start it without a yes. Codex has finished; its files may be edited again.
+The page is running (`run-exp mars-advisor ...`, newest one in `runs`) with w5. Nothing of this section is committed.
+**Found from the user's game (2026-12-26, later):**
+- *Building Industries bought, sold a generation later.* Purchases were judged by the net alone, with no search. Now `--buy K` (`src/solo.cpp`) searches the turn after each of the K best sets
+  (user's idea too; 16 = every set of four cards). 2000 fixed deals, w5, `--full 30000`: **70.75% with `--buy 0`, 79.0% with `--buy 8`**; **79.80% with `--buy 16`**. Those runs predate the rule
+  that drops a set when the plan sells one of its cards before anything new is known (`sells_any`). About 15 times the CPU per game (CPU eval, 2.7 s against 0.17 s in the search). Off by default: **self-play and training do not use it yet**.
+- *Greenery not placed (first line of `web/flags.jsonl`).* The net guessed 47% for power plant and 44 to 47% for the greenery plans; played out 1500 times each: Comet + greenery 76.5%, greenery 69.5%, power plant 65.9%.
+  The page now plays every plan and set out on shuffled decks for 4 s (`test GAMES ` before the game, `kSeconds` in `src/advisor.hpp`; at least 20 decks) and ranks by that. Steps within a plan reuse its result (`followed()` in `web/app.js`), undo is cached, and a question overtaken by a newer one is dropped. Play-outs use the net with quick search and `--buy 0`.
+- **New goal (user, 2026-12-26): points if won, 0 if lost**, instead of win first and points only once Mars is terraformed (that gave points no worth until then, and a jump for finishing early).
+  `--vp 1 --missing 0.2` in `src/solo.cpp`. 2000 fixed deals, w5, `--buy 0`: 70.8% wins either way, VP when won 69.0 to 71.6, mean score 48.9 to 50.7 (+1.8 +- 0.5); small weights (0.0005 to 0.004) gain 0.5 to 1.2.
+  Together with `--buy 8`: `runs/vp-buy.log`. The page uses it. `train/solo.py` does not yet: it needs `--vp`, `--buy`, and noise and missing-step price on the new scale (about 70 times larger).
+- Open, second line of `web/flags.jsonl`: the page should say when a card is paid with steel or titanium.
+- Offered to the user, not yet approved: a rule never to pass with a greenery (or 8 heat for a temperature step) available unless a hand card needs the plants or low oxygen; measure on the 2000 fixed deals.
+- `tools/card_fate.py GAMES [show options]`: share of bought cards played or sold. `--buy 0`: 19% sold at once.
+- Ideas, not tested: play-out results as training targets; games without cards mixed into training (user asked; the warm net came from the ideal-luck card games, there is no net for play without cards).
+
+Found by the user so far, both fixed: no choice of bonus for Imported Hydrogen; the card box lost focus after each letter during a reveal (two boxes with one id; needs a page reload).
+- `src/deal.*` the game on a real deck (wraps the card engine; also all points and extra microbes/animals), `src/solo.cpp` self-play, eval, show, count,
+  `train/solo.py` the loop, `train/solo_net.py` the net (win, missing steps, VP, M€), `tests/test_deal.cpp`. Commands: `NOTES.md`.
+- Trial, 10 rounds of 15,000 games without search, one run each, 5 to 6 minutes: from scratch 15.1%, warm start from `data/alpha_net.bin` 24.7% (4000 fixed deals).
+- Same nets with search within the generation (`--width 30`), 2000 other deals: 52.1% and 57.2% (+- 1.1). Width 1000 gives 57.2% against 54.8% at 30 (scratch net, 600 deals, within noise).
+- Simplification left: tiles go to the top-ranked space.
+- **Full search** (user's idea; `--full L` in `src/solo.cpp`): every position up to the next draw or the end of the generation, transpositions merged,
+  dominated ones dropped (same cards and board, at least as much of everything; for Helion heat, and M€ + heat). Over L positions it falls back on `--width`.
+  About 15 searches, 23,500 positions and 11,800 scored end points per game; 0.4 searches per game over 30,000. Sizes per generation: `build/solo count`.
+  `build/solo check` compares with brute force: of 5.7 million end points 248 not covered; those looked at differ by 1 metal against 2 or 3 M€, or 1 M€ (how a payment is split).
+  With the present net it wins as often as width 30 (57.2% and 57.2%): the net is the limit, not the search.
+- **Advisor page** (user, 2026-12-26: to look for holes in the play): `run-exp mars-advisor python3 web/server.py`, then http://127.0.0.1:8765. `web/` is the page,
+  `src/advisor.hpp` the engine side (whole game as a list of events, so undo is dropping the last). Takes the newest net of `data/solo_full`. Positions flagged by the user, with notes:
+  `web/flags.jsonl`: **read it**. Tested in Node with a stub page, never seen in a browser. Clicking a plan plays tiles on the engine's top-ranked space; the user can move them.
+  `make build/advise` after engine changes, then restart the page.
+- **Choice of target** (user, 2026-12-26): Imported Hydrogen, Large Convoy, Local Heat Trapping, Imported Nitrogen, Ammonia Asteroid, Eos Chasma, CEO's Favorite Project and the
+  two fungi now offer every choice as its own (negative) move, `choosers()` in `deal.cpp`; before, a fixed rule chose. Nets w1 to w5 were trained before this; w5 scores the same with it
+  (70.65%). Tile placement is still fixed.
+- `solo check` exits 1 on larger samples (710 of 11.3 million end points, seeds 900050000+): those looked at are splits between metal and a few M€; none involve the new choices, and the old rules give the same misses.
+- **Codex's optimisation** (`SOLO_SEARCH_PERFORMANCE.md`, with the overnight command): self-play about 141 games/s against 95, half the memory, same wins on the 2000 fixed deals.
+- **GPU** (`build/solo_gpu --gpu 1 --threads 96`, `src/gpu_value.cpp`), before that optimisation: about 120 games/s with full search, start-up included; hidden 512 about 94, 1024 about 73 (GPU about half used).
+- **20 minutes of training with full search** (`data/solo_full`, w1 to w5): 58.6% before, then 63.5, 68.1, 68.6, 69.5, **70.7%** (+- 1.0, 2000 fixed deals, full search).
+  Win loss on held-out games 0.31 against 0.26 on training games: still some memorising. Best net: `data/solo_full/w5.bin`.
+- Next, **ask the user first**: a longer run (command in `SOLO_SEARCH_PERFORMANCE.md`; uses `build/solo_gpu`, which has the free choices), wider net (512), tile placement choices, flagged positions.
+
 ## Current direction (user, 2026-12-26): win solo whatever the luck, with a simple plan, using Prelude corporations and no cards
 **Goal**: a relatively simple strategy that wins by gen 14 no matter the luck. Without cards the only luck in play is the neutral setup (and which
 corporation is dealt). Robinson Industries interests the user most. Only the corporations are used, no Prelude cards: the rulebook allows that,
@@ -44,15 +93,16 @@ Next:
 4. Without one: a gen 15 plan plus a few cards; that needs testing on many random deals.
 
 ## State
-**Running: `alpha-gpu`** (log `runs/alpha-gpu-3.log`, started 2026-12-26 about 18:20), rounds 16 to 30, 4 to 5 minutes each, all 20 threads at low
-priority plus the GPU. To be told when it ends: `runs wait alpha-gpu-3` in the background. If it stopped, this resumes it after the last finished round:
-`ALPHA_GPU=1 ALPHA_BIN=build/alpha_gpu_run run-exp alpha-gpu nice -n 10 .venv/bin/python train/alpha.py --labels 40`
+**`alpha-gpu` has finished** (round 30 of 30, log `runs/alpha-gpu-3.log`): mean gen 4.92 at width 4000, the same as round 25, so it was flattening.
+The user runs the real solo mode on the night of 2026-12-26; the full-width run waits for another night (not both: memory).
+Next training run: do the steps under "Before the next run" and the time classes ("Next", 3), add the five new records to the pool and the opening
+Earth Catapult gen 1, Quantum Extractor gen 2, Anti-Gravity gen 3 to `make_jobs` (needs `--loose 1`: the strict mode only allows a card as the next move).
 
 Another chat works on the cardless solver at the same time (`need.hpp`, `exact*`, `layout_search.cpp`, `run_ecoline14.sh`, `lean/`, their tests) and shares
 this folder and branch (`main`); do not edit or commit its files, or stop its jobs (`curve*`, `exact`). Its jobs can take most of the CPU and memory: each
 step of our loop waits for 4.5 to 6 GB free. No remote: commits exist only on this machine.
-In git since this handoff: snapshots of the run after round 15 (`data/alpha_net.bin`, `alpha_pool.txt`, `alpha_seed.txt`), `data/w40.bin`, `cards.html`,
-our saved games, `viewer/`. The live files are in `data/alpha` (ignored). Left out: the PDFs, `IMG_5821.webp`, the cardless games.
+In git since this handoff: the pool and seed after round 30 (`data/alpha_pool.txt`, `alpha_seed.txt`), the net of round 30 converted for the freed setup cards (`data/alpha_net30.bin`) and of round 15 (`data/alpha_net.bin`), `data/w40.bin`, `cards.html`,
+our saved games, `viewer/`. The live files are in `data/alpha` (ignored). Left out: the PDFs, `IMG_5821.webp`.
 
 ## The training run
 Beam search and training in turn (Gumbeldore recipe; no MCTS, in spite of the names). `train/alpha.py` is the loop, `train/alpha_net.py` the net,
@@ -91,14 +141,24 @@ Later (user agreed it can wait): vary the setup layout between training searches
 
 Also read: AlphaDev has separate value heads for its two goals and reports a large gain (`alphadev.py` in google-deepmind/alphadev is readable pseudocode).
 
+**Undervalued cards (2026-12-26, `runs/holes`)**: every card forced by gen 1, 2 or 3 (`--loose 1`, 20 M€ bonus), then 37 leads at width 1000, 12 corporations, 3 settings, against
+the round 30 net unforced (`rank.py`, `rank2.py`). Best: **Earth Catapult gen 1, Quantum Extractor gen 2, Anti-Gravity gen 3**: 0.29 gen faster, 31 of 36 finish, 21 better, 3 worse.
+Then Olympus Conference gen 1 or 2 (0.17, 0.14; always finishes). Never-played cards (Inventors' Guild, Sponsors, Greenhouses...) do not help. Averages leave out searches that found no win.
+New records from it, audited: Ecoline, Mining Guild, PhoboLog gen 5; Tharsis, ThorGate gen 4 (`lines/alpha_c{1,5,6,7,8}_*`; not yet in the pool, viewer or artifact).
+
 ## Later
 0. **Gen 3 is possible**: Interplanetary, 85 VP, audited (`lines/alpha_c3_g3_vp85.txt`; 16 such games in the pool after round 26 or so).
    The same question for other corporations, or for gen 2, is on hold until the training searches are done (user, 2026-12-26). Plan: an optimistic model for an exact solver
    (OR-Tools, not installed; ask first): each card yes/no per generation, order within a generation ignored, tiles always fit, exact limits on
    buying, drawing, prices, tags and actions. Infeasible rules gen 3 out; feasible gives a card set to aim the beam at. Check: every saved
    game must be feasible in it. Start with Interplanetary and Teractor. Main weakness: upfront costs before rebates are ignored.
-1. **Full-width run, only when the user is leaving or taking a break**: `run-exp full train/full.sh`, then `runs wait full`. A restart skips
-   finished parts. The script does not use `--target` yet: add it as extra variants. Run time and memory at width 30000 not measured.
+1. **Full-width run, only when the user is leaving or taking a break, no other job running**: `run-exp full train/full.sh`, then `runs wait full`.
+   38 jobs on the GPU, one at a time (`train/full.py`): each waits for 6 GB free, a restart skips finished ones, a job counts only once its game passed
+   the audit. Program, net and job list are copied to `runs/full_w30000` at the first start. Results: `.venv/bin/python train/full.py --summary`.
+   Nothing above width 4000 has been run with it: the first job is the pilot, look at its peak memory. Projection only: 4 to 5 minutes and 1.5 GB plus overhead per job.
+   Done from `NO_LUCK_SEARCH_PERFORMANCE.md` (2026-12-26): move history only for survivors, reused activation rows, shared prefixes in `reorder`, candidate
+   filter in `legal_moves`, GPU request limits, `--gpu` refused outside `search`. Games are byte-identical to before (111 CPU jobs, 2 GPU jobs up to width 4000).
+   Not done: sharded hash tables, parallel work within a beam, `Terms` once per parent, async GPU requests.
 2. After any run: audit, `make viewer`, update the artifact (both files). Say "updated", not "published": it is private.
 3. Tile placement search that records the chosen space: `spot_value` (`src/game.cpp`) gives 0 for steel and titanium
    bonuses. Changing the ranking alone breaks replay of saved lines.

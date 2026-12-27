@@ -24,12 +24,13 @@ src/cards_data.cpp: tools/gen_cards.py cards.html
 build/test_cards: tests/test_cards.cpp $(CARD_DEPS) | build
 	$(CXX) $(CXXFLAGS) -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_cards.cpp $(CARD_SRC)
 
-test: build/test build/test_properties build/test_cards build/test_tags build/test_tiles
+test: build/test build/test_properties build/test_cards build/test_tags build/test_tiles build/test_deal
 	./build/test
 	./build/test_properties
 	seq 0 7 | xargs -P 8 -I{} ./build/test_cards {} 8
 	./build/test_tags
 	./build/test_tiles
+	./build/test_deal
 
 clean:
 	rm -rf build
@@ -101,3 +102,25 @@ build/lean/%.olean: lean/%.lean
 	$(LEAN) -o ../$@ $*.lean
 
 .PHONY: lean
+
+# The real solo game with a value net; see src/solo.cpp and train/solo.py.
+DEAL_DEPS := src/deal.cpp src/deal.hpp $(CARD_DEPS)
+build/solo: src/solo.cpp src/advisor.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/solo.cpp src/deal.cpp $(CARD_SRC)
+
+build/test_deal: tests/test_deal.cpp $(DEAL_DEPS) | build
+	$(CXX) $(CXXFLAGS) -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_deal.cpp src/deal.cpp $(CARD_SRC)
+
+build/gpu_value.o: src/gpu_value.cpp src/gpu_value.hpp | build
+	$(CXX) $(CXXFLAGS) -march=native -isystem $(TORCH)/torch/include -isystem $(TORCH)/torch/include/torch/csrc/api/include -c -o $@ $<
+build/solo_gpu: src/solo.cpp src/advisor.hpp build/gpu_value.o $(DEAL_DEPS)
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -DWITH_GPU -o $@ src/solo.cpp build/gpu_value.o src/deal.cpp $(CARD_SRC) \
+	  -L$(TORCH)/torch/lib -Wl,--no-as-needed -ltorch -ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -Wl,--as-needed -ldl \
+	  -Wl,-rpath,$(TORCH)/torch/lib -Wl,-rpath,$(TORCH)/nvidia/cu13/lib -Wl,--allow-shlib-undefined
+
+# Local page that advises during a game: http://127.0.0.1:8765 (web/server.py).
+build/advise: src/solo.cpp src/advisor.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/solo.cpp src/deal.cpp $(CARD_SRC)
+advise: build/advise
+	python3 web/server.py
+.PHONY: advise

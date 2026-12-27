@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <bit>
 #include <cstring>
+#include <memory>
 
 namespace mars {
 namespace {
@@ -12,7 +13,7 @@ using CardSet = std::bitset<kMaxCards>;
 // Sets of cards the inner loops need, so that they need not visit all cards.
 struct Index {
     const Card* card = cards().data();
-    CardSet discount, steel, titanium, slack, off_map_city, microbe, heat_capped;
+    CardSet discount, steel, titanium, slack, off_map_city, microbe, heat_capped, actions;
     Index() {
         for (int i = 0; i < kMaxCards; ++i) {
             const Card& c = card[i];
@@ -23,6 +24,7 @@ struct Index {
             off_map_city[i] = c.is_city && !c.city;
             microbe[i] = c.tags[Microbe];
             heat_capped[i] = c.max_temp < kTempSteps;
+            actions[i] = !c.actions.empty();
         }
     }
 };
@@ -540,7 +542,7 @@ bool can_use(const Game& g, const Terms& terms, int id, int option) {
     if (a.feed && feed_target(g) < 0) return false;
     if (a.reveal && (g.counter[id] || reveal_target(g) < 0)) return false;  // one find is enough
     // Collecting resources matters only if the card can spend them on something.
-    if (a.add_counter &&
+    if (!g.dealt && a.add_counter &&
         std::none_of(c.actions.begin(), c.actions.end(),
                      [](const CardAction& x) { return x.need_counter > 0; }))
         return false;
@@ -617,23 +619,93 @@ Game new_card_game(Corp corp) {
     return g;
 }
 
+namespace {
+// Cards that the planet and a generous budget do not rule out; can_play() decides. Saves
+// legal_moves() most of its calls.
+CardSet candidates(const Game& g, const Terms& terms) {
+    constexpr int kLevels = 64, kGroups = 8;  // groups: building, space and Earth tags
+    struct Table {
+        // Per parameter: cards whose minimum is at most a level, and whose maximum is at least it.
+        std::array<std::array<CardSet, kLevels>, 3> low, high;
+        std::array<std::array<CardSet, kLevels>, kGroups> cost;  // cards of the group costing at most that
+        std::array<CardSet, kGroups> group;
+    };
+    static const auto table = [] {
+        auto t = std::make_unique<Table>();
+        for (size_t i = 0; i < cards().size(); ++i) {
+            const Card& c = cards()[i];
+            const int least[] = {c.min_temp, c.min_oxygen, c.min_oceans}, most[] = {c.max_temp, c.max_oxygen, c.max_oceans};
+            const int group = !!c.tags[Building] + 2 * !!c.tags[Space_] + 4 * !!c.tags[Earth];
+            t->group[group].set(i);
+            for (int v = 0; v < kLevels; ++v) {
+                for (int p = 0; p < 3; ++p) t->low[p][v][i] = least[p] <= v, t->high[p][v][i] = most[p] >= v;
+                t->cost[group][v][i] = c.cost <= v;
+            }
+        }
+        return t;
+    }();
+    const State& s = g.s;
+    int budget = s.money + (s.corp == Corp::Helion ? s.heat : 0) + terms.discount;
+    for (int t = 0; t < kTags; ++t)
+        if (t != Earth && t != Space_ && t != Building) budget += terms.tag_discount[t];
+    CardSet fits;
+    for (int group = 0; group < kGroups; ++group) {
+        int most = budget;
+        if (group & 1) most += s.steel * terms.steel + terms.tag_discount[Building];
+        if (group & 2) most += s.titanium * terms.titanium + terms.tag_discount[Space_];
+        if (group & 4) most += terms.tag_discount[Earth];
+        fits |= most >= kLevels ? table->group[group] : table->cost[group][std::max(most, 0)];
+    }
+    const int level[] = {s.temp, s.oxygen, s.oceans};
+    for (int p = 0; p < 3; ++p)
+        fits &= table->low[p][std::min(level[p] + terms.slack, kLevels - 1)] &
+                table->high[p][std::max(level[p] - terms.slack, 0)];
+    return fits;
+}
+
+// False if a standard action lacks the means: apply() looks for a space first, which is slow.
+bool has_means(const State& s, Action a) {
+    const int money = s.money + (s.corp == Corp::Helion ? s.heat : 0);
+    switch (a) {
+        case Action::Aquifer: return s.oceans < kMaxOceans && money >= 18;
+        case Action::Greenery: return money >= 23;
+        case Action::City: return money >= 25;
+        case Action::ConvertPlants: return s.plants >= (s.corp == Corp::Ecoline ? 7 : 8);
+        default: return true;
+    }
+}
+}  // namespace
+
 std::vector<int> legal_moves(const Game& g) {
     std::vector<int> moves;
-    if (g.over) return moves;
+    legal_moves(g, moves);
+    return moves;
+}
+
+void legal_moves(const Game& g, std::vector<int>& moves) {
+    moves.clear();
+    if (g.over) return;
+    moves.reserve(g.research ? 2 : 48);
     moves.push_back(kPass);
     if (g.research) {
         int limit = g.s.generation == 1 ? 10 : 4;
         State copy = g.s;
         if (g.bought < limit && g.drawn < 190 && pay(copy, Terms(g), 3, false, false)) moves.push_back(kBuy);
-        return moves;
+        return;
     }
     for (int a = 0; a < static_cast<int>(Action::Count); ++a) {
+        if (!has_means(g.s, static_cast<Action>(a))) continue;
         State s = g.s;
         if (apply(s, static_cast<Action>(a))) moves.push_back(kStandard + a);
     }
     const Terms terms(g);
     // A card can be played while unused, copied or used once in play.
-    each(g.s.hand ? g.played | ~g.used : g.played, [&](int id) {
+    // Real hands are small. Check them directly and skip passive cards
+    // unless Robotic Workforce can copy a building.
+    CardSet visit = g.played;
+    if (g.used[triggers().robotic]) visit &= index().actions & ~g.acted;
+    if (g.s.hand) visit |= g.dealt ? ~g.used : (candidates(g, terms) & ~g.used);
+    each(visit, [&](int id) {
         if (!g.used[id]) {
             if (can_play(g, terms, id, 0)) moves.push_back(kPlay + id);
             if (options(cards()[id]) > 1 && can_play(g, terms, id, 1)) moves.push_back(kPlayAlt + id);
@@ -644,7 +716,6 @@ std::vector<int> legal_moves(const Game& g) {
                 if (can_use(g, terms, id, option)) moves.push_back(kUse + 2 * id + option);
         }
     });
-    return moves;
 }
 
 bool is_legal(const Game& g, int move) {
@@ -774,9 +845,9 @@ void play(Game& g, int move) {
 
 int score(const Game& g) {
     int vp = final_vp(g.s) + g.card_vp;
-    for (size_t i = 0; i < cards().size(); ++i) {
+    for (size_t i = g.played._Find_first(); i < kMaxCards; i = g.played._Find_next(i)) {
         const Card& c = cards()[i];
-        if (!g.played[i] || !g.counter[i]) continue;
+        if (!g.counter[i]) continue;
         if (c.counters_per_vp) vp += g.counter[i] / c.counters_per_vp;
         vp += c.counter_vp;
     }

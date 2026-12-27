@@ -1,0 +1,72 @@
+g1 asteroid                     M€ 28 st 0 ti 0 pl  0 he  0 | -28C O2  0 oc 0 TR 15 hand 0  
+g1 asteroid                     M€ 14 st 0 ti 0 pl  0 he  0 | -26C O2  0 oc 0 TR 16 hand 0  
+g1 asteroid                     M€  0 st 0 ti 0 pl  0 he  0 | -24C O2  0 oc 0 TR 17 hand 0  
+g2 pass                         M€ 18 st 0 ti 1 pl  0 he  1 | -24C O2  0 oc 0 TR 17 hand 0  
+g2 power-plant                  M€  7 st 0 ti 1 pl  0 he  1 | -24C O2  0 oc 0 TR 17 hand 0  
+g3 pass                         M€ 25 st 0 ti 2 pl  0 he  2 | -24C O2  0 oc 0 TR 17 hand 0  
+g3 asteroid                     M€ 11 st 0 ti 2 pl  0 he  2 | -22C O2  0 oc 0 TR 18 hand 0  
+g3 power-plant                  M€  0 st 0 ti 2 pl  0 he  2 | -22C O2  0 oc 0 TR 18 hand 0  
+g4 pass                         M€ 19 st 0 ti 3 pl  0 he  4 | -22C O2  0 oc 0 TR 18 hand 0  
+g4 asteroid                     M€  5 st 0 ti 3 pl  0 he  4 | -20C O2  0 oc 0 TR 19 hand 0  
+g5 pass                         M€ 25 st 0 ti 4 pl  0 he  8 | -20C O2  0 oc 0 TR 19 hand 0  
+g5 heat->temp                   M€ 25 st 0 ti 4 pl  0 he  0 | -18C O2  0 oc 0 TR 20 hand 0  
+g5 aquifer                      M€  7 st 0 ti 4 pl  2 he  0 | -18C O2  0 oc 1 TR 21 hand 0 ocean at 30 (wpp) 
+g6 pass                         M€ 29 st 0 ti 5 pl  2 he  4 | -18C O2  0 oc 1 TR 21 hand 0  
+g6 aquifer                      M€ 13 st 0 ti 5 pl  4 he  4 | -18C O2  0 oc 2 TR 22 hand 0 ocean at 31 (wpp) 
+g7 pass                         M€ 36 st 0 ti 6 pl  4 he  8 | -18C O2  0 oc 2 TR 22 hand 0  
+g7 heat->temp                   M€ 36 st 0 ti 6 pl  4 he  0 | -16C O2  0 oc 2 TR 23 hand 0  
+g7 aquifer                      M€ 18 st 0 ti 6 pl  6 he  0 | -16C O2  0 oc 3 TR 24 hand 0 ocean at 25 (wpp) 
+g7 aquifer                      M€  2 st 0 ti 6 pl  8 he  0 | -16C O2  0 oc 4 TR 25 hand 0 ocean at 29 (wpp) 
+g7 plants->greenery             M€  6 st 0 ti 6 pl  2 he  0 | -16C O2  1 oc 4 TR 26 hand 0 greenery at 22 (pp) 
+g8 pass                         M€ 33 st 0 ti 7 pl  2 he  4 | -16C O2  1 oc 4 TR 26 hand 0  
+g8 asteroid                     M€ 19 st 0 ti 7 pl  2 he  4 | -14C O2  1 oc 4 TR 27 hand 0  
+g8 asteroid                     M€  5 st 0 ti 7 pl  2 he  4 | -12C O2  1 oc 4 TR 28 hand 0  
+g9 pass                         M€ 34 st 0 ti 8 pl  2 he  8 | -12C O2  1 oc 4 TR 28 hand 0  
+g9 heat->temp                   M€ 34 st 0 ti 8 pl  2 he  0 | -10C O2  1 oc 4 TR 29 hand 0  
+g9 asteroid                     M€ 20 st 0 ti 8 pl  2 he  0 |  -8C O2  1 oc 4 TR 30 hand 0  
+g9 asteroid                     M€  6 st 0 ti 8 pl  2 he  0 |  -6C O2  1 oc 4 TR 31 hand 0  
+g10 pass                         M€ 38 st 0 ti 9 pl  2 he  4 |  -6C O2  1 oc 4 TR 31 hand 0  
+g10 asteroid                     M€ 24 st 0 ti 9 pl  2 he  4 |  -4C O2  1 oc 4 TR 32 hand 0  
+g10 asteroid                     M€ 10 st 0 ti 9 pl  2 he  4 |  -2C O2  1 oc 4 TR 33 hand 0  
+g11 pass                         M€ 44 st 0 ti10 pl  2 he  8 |  -2C O2  1 oc 4 TR 33 hand 0  
+g11 heat->temp                   M€ 46 st 0 ti10 pl  3 he  0 |  +0C O2  1 oc 5 TR 35 hand 0 ocean at 40 (wp) 
+g11 greenery                     M€ 25 st 0 ti10 pl  4 he  0 |  +0C O2  2 oc 5 TR 36 hand 0 greenery at 23 (p) 
+g11 aquifer                      M€  9 st 0 ti10 pl  5 he  0 |  +0C O2  2 oc 6 TR 37 hand 0 ocean at 41 (wp) 
+g12 pass                         M€ 47 st 0 ti11 pl  5 he  4 |  +0C O2  2 oc 6 TR 37 hand 0  
+g12 greenery                     M€ 30 st 0 ti11 pl  7 he  4 |  +0C O2  3 oc 6 TR 38 hand 0 greenery at 32 (pp) 
+g12 aquifer                      M€ 14 st 0 ti11 pl  8 he  4 |  +0C O2  3 oc 7 TR 39 hand 0 ocean at 42 (wp) 
+g12 plants->greenery             M€ 20 st 0 ti11 pl  2 he  4 |  +0C O2  4 oc 7 TR 40 hand 0 greenery at 33 (pp) 
+g13 pass                         M€ 61 st 0 ti12 pl  2 he  8 |  +0C O2  4 oc 7 TR 40 hand 0  
+g13 heat->temp                   M€ 61 st 0 ti12 pl  2 he  0 |  +2C O2  4 oc 7 TR 41 hand 0  
+g13 greenery                     M€ 42 st 0 ti12 pl  3 he  0 |  +2C O2  5 oc 7 TR 42 hand 0 greenery at 21 (p) 
+g13 greenery                     M€ 23 st 0 ti12 pl  5 he  0 |  +2C O2  6 oc 7 TR 43 hand 0 greenery at 34 (pp) 
+g13 greenery                     M€  2 st 0 ti12 pl  6 he  0 |  +2C O2  7 oc 7 TR 44 hand 0 greenery at 20 (p) 
+g14 pass                         M€ 47 st 0 ti13 pl  6 he  4 |  +2C O2  7 oc 7 TR 44 hand 0  
+g14 city                         M€ 28 st 0 ti13 pl  7 he  4 |  +2C O2  7 oc 7 TR 44 hand 0 city at 39 (p) 
+g14 greenery                     M€  9 st 0 ti13 pl  8 he  4 |  +4C O2  8 oc 7 TR 46 hand 0 greenery at 38 (p) 
+g14 plants->greenery             M€ 11 st 0 ti13 pl  1 he  4 |  +4C O2  9 oc 7 TR 47 hand 0 greenery at 37 (p) 
+g15 pass                         M€ 60 st 0 ti14 pl  1 he  8 |  +4C O2  9 oc 7 TR 47 hand 0  
+g15 heat->temp                   M€ 60 st 0 ti14 pl  1 he  0 |  +6C O2  9 oc 7 TR 48 hand 0  
+g15 greenery                     M€ 37 st 0 ti14 pl  3 he  0 |  +6C O2 10 oc 7 TR 49 hand 0 greenery at 36 (pp) 
+g15 aquifer                      M€ 19 st 0 ti14 pl  3 he  0 |  +6C O2 10 oc 8 TR 50 hand 2 ocean at 10 (wcc) 
+g15 aquifer                      M€  3 st 0 ti14 pl  3 he  0 |  +6C O2 10 oc 9 TR 51 hand 2 ocean at 4 (w) 
+g16 pass                         M€ 56 st 0 ti15 pl  3 he  4 |  +6C O2 10 oc 9 TR 51 hand 2  
+g16 greenery                     M€ 33 st 0 ti15 pl  5 he  4 |  +6C O2 11 oc 9 TR 52 hand 2 greenery at 27 (pp) 
+g16 greenery                     M€ 10 st 0 ti15 pl  7 he  4 |  +6C O2 12 oc 9 TR 53 hand 2 greenery at 26 (vpp) 
+g17 pass                         M€ 65 st 0 ti16 pl  7 he  8 |  +6C O2 12 oc 9 TR 53 hand 2  
+g17 sell-card                    M€ 66 st 0 ti16 pl  7 he  8 |  +6C O2 12 oc 9 TR 53 hand 1  
+g17 sell-card                    M€ 67 st 0 ti16 pl  7 he  8 |  +6C O2 12 oc 9 TR 53 hand 0  
+g17 heat->temp                   M€ 67 st 0 ti16 pl  7 he  0 |  +8C O2 12 oc 9 TR 54 hand 0  
+g17 city                         M€ 44 st 0 ti16 pl  8 he  0 |  +8C O2 12 oc 9 TR 54 hand 0 city at 24 (p) 
+g17 plants->greenery             M€ 46 st 0 ti16 pl  0 he  0 |  +8C O2 13 oc 9 TR 55 hand 0 greenery at 47 (-) 
+g17 greenery                     M€ 27 st 1 ti16 pl  0 he  0 |  +8C O2 14 oc 9 TR 56 hand 0 greenery at 17 (s) 
+g17 city                         M€  2 st 1 ti16 pl  1 he  0 |  +8C O2 14 oc 9 TR 56 hand 0 city at 35 (p) 
+g18 pass                         M€ 62 st 1 ti17 pl  1 he  4 |  +8C O2 14 oc 9 TR 56 hand 0  
+
+not in card list: none
+setup discards: Indentured Workers, Dust Seals, Fueled Generators, Micro-Mills
+deck used: 6 of 208 cards
+deck order after setup (- = any other card):
+  -, -
+
+RESULT: OK, terraformed in generation 17

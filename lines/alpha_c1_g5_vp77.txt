@@ -1,0 +1,7 @@
+corporation: Ecoline
+gen 1: buy, buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Indentured Workers], [Earth Catapult], [Investment Loan], [Optimal Aerobraking], [Business Contacts], [Imported GHG], [Convoy From Europa], [Technology Demonstration], [Imported Hydrogen], [Flooding], plants->greenery, plants->greenery, heat->temp, pass,
+gen 2: buy, buy, buy, buy, pass, [Ice Asteroid], [Nuclear Zone], [Olympus Conference], [Invention Contest], plants->greenery, heat->temp, [Hired Raiders], [Research], [Mineral Deposit], [Media Archives], [Restricted Area], use[Restricted Area], [Research Outpost], [Mass Converter], pass,
+gen 3: buy, buy, buy, pass, [Asteroid], [Import of Advanced GHG], [Big Asteroid], use[Restricted Area], plants->greenery, [Lagrange Observatory], [Comet], heat->temp, heat->temp, [Cartel], pass,
+gen 4: buy, buy, pass, [Towing A Comet], [Deimos Down], heat->temp, heat->temp, [Mining Expedition], use[Restricted Area], plants->greenery, [Special Design], [Ore Processor], use[Ore Processor], pass,
+gen 5: buy, buy, buy, pass, [Anti-Gravity Technology], [Lava Flows], use[Ore Processor], [Mangrove], [Large Convoy], plants->greenery, [Local Heat Trapping], plants->greenery, [Imported Nitrogen], plants->greenery, [Plantation], use[Restricted Area], heat->temp, [Magnetic Field Dome], pass,
+terraformed in generation 5, VP 77

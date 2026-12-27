@@ -1,0 +1,7 @@
+corporation: Mining Guild
+gen 1: buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Media Group], [Investment Loan], [Indentured Workers], [Earth Catapult], [Business Contacts], [Optimal Aerobraking], [Technology Demonstration], [Olympus Conference], [Invention Contest], [Imported GHG], heat->temp, [Research], [Dust Seals], [Nuclear Zone], [Cartel], pass,
+gen 2: buy, buy, pass, [Search For Life], [Quantum Extractor], pass,
+gen 3: buy, buy, buy, buy, pass, [Mass Converter], [Asteroid], [Imported Hydrogen], [Mineral Deposit], [Convoy From Europa], [AI Central], plants->greenery, [Import of Advanced GHG], heat->temp, heat->temp, use[AI Central], [Anti-Gravity Technology], [Lagrange Observatory], [Flooding], [Ore Processor], use[Ore Processor], pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Ice Asteroid], use[AI Central], [Media Archives], [Large Convoy], [Towing A Comet], [Restricted Area], plants->greenery, plants->greenery, use[Restricted Area], [Comet], [Mining Expedition], [Ironworks], use[Ironworks], heat->temp, heat->temp, use[Ore Processor], pass,
+gen 5: buy, buy, pass, [Deimos Down], [Lava Flows], heat->temp, use[AI Central], use[Ironworks], [Mangrove], plants->greenery, use[Ore Processor], [Imported Nitrogen], heat->temp, [Plantation], plants->greenery, use[Restricted Area], [Trans-Neptune Probe], use[Search For Life], [Noctis City], pass,
+terraformed in generation 5, VP 80

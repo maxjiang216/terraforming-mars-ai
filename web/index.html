@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mars solo advisor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#38130d;--deep:#260b07;--line:#7a3a2a;--ink:#fff1e8;--soft:#e5b8a4;--hot:#ffd23f;--sea:#3d9be0;--leaf:#58ad4b;--city:#c9ccd3;--own:#b06bd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100vh;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
+h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:15px;color:var(--soft);font-weight:600}
+header{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+header .gap{flex:1}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--hot)}button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--hot);color:#260b07;border-color:var(--hot);font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr);gap:14px;padding:12px 14px;min-height:0}
+section{display:flex;flex-direction:column;gap:10px;min-height:0}
+.scroll{overflow-y:auto;min-height:0;flex:1;display:grid;gap:8px;align-content:start}
+svg{width:100%;max-height:56vh;display:block}
+svg text{fill:var(--ink);font:600 12px system-ui;text-anchor:middle;pointer-events:none}svg .space{cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.row.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.box{background:var(--deep);border:1px solid transparent;border-radius:6px;padding:5px 8px;text-align:left}
+.box small{display:block;color:var(--soft);font-size:12px}.box b{font-size:19px}.box em{font-style:normal;color:var(--soft)}
+.box input{width:100%;padding:1px 4px}
+.edit{background:none;border:0;padding:0;border-radius:3px}.edit:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.card{background:#f6e3d4;color:#260b07;border:3px solid transparent;border-radius:7px;padding:6px 9px;text-align:left;display:block;width:100%}
+.card b{display:flex;justify-content:space-between;gap:6px}.card small{display:block;font-size:12px;line-height:1.3;color:#5c3427}
+.card.on{border-color:var(--hot);background:#fff6c9}.card.off{opacity:.62}
+.tag{color:var(--soft);font-size:13px}
+.plan{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:7px}.plan.best{border-color:var(--hot);background:var(--deep)}
+.plan .head{display:flex;gap:10px;align-items:baseline}.plan .head b{font-size:20px}.plan .head span{color:var(--soft);flex:1}
+.steps{display:flex;flex-wrap:wrap;gap:5px;counter-reset:n}.steps button{padding:3px 9px}.steps button::before{counter-increment:n;content:counter(n) ". ";color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{padding:3px 9px}
+.found{position:relative}.found input{width:100%}
+.list{position:absolute;z-index:3;left:0;right:0;top:100%;background:var(--deep);border:1px solid var(--hot);border-radius:6px;display:grid;max-height:260px;overflow:auto}
+.list button{border:0;text-align:left;border-radius:0}.list button.at,.list button:hover{background:var(--line)}
+.note{color:var(--soft)}.bad{color:var(--hot);min-height:21px}
+details summary{cursor:pointer;color:var(--soft)}
+</style></head><body>
+<header><h1>Mars solo advisor</h1><span id="where" class="note"></span><span class="gap"></span><span id="error" class="bad" role="status"></span>
+<button data-do="undo">Undo</button><button data-do="flag" title="Save this position with a note, to look at later">Flag this advice</button>
+<button data-do="deal">Deal me a game</button><button data-do="fresh">New game</button></header>
+<main><section id="left"></section><section id="middle"></section><section id="right"></section></main>
+<script src="app.js"></script></body></html>

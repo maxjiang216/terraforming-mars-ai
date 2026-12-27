@@ -1,0 +1,18 @@
+ 7 Tharsis Republic                 gen 16  vp 82
+  neutral setup card costs: 0 2 1 3
+  gen  1: asteroid asteroid asteroid
+  gen  2: asteroid
+  gen  3: asteroid power-plant
+  gen  4: aquifer@5,5
+  gen  5: aquifer@5,6 asteroid
+  gen  6: heat->temp aquifer@5,4 plants->greenery@4,4
+  gen  7: asteroid asteroid
+  gen  8: heat->temp asteroid asteroid asteroid
+  gen  9: asteroid asteroid
+  gen 10: greenery@4,6 aquifer@6,6
+  gen 11: heat->temp aquifer@6,7 greenery@5,7 plants->greenery@4,3
+  gen 12: aquifer@6,8 greenery@5,8 greenery@5,9
+  gen 13: city@6,5 greenery@6,4 plants->greenery@6,3 aquifer@2,6
+  gen 14: heat->temp greenery@6,2 greenery@5,2
+  gen 15: greenery@5,1 greenery@7,5 aquifer@1,5
+  gen 16: sell-card sell-card heat->temp city@4,7 plants->greenery@3,7 city@6,1 greenery@3,6

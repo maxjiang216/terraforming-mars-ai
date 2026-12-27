@@ -1,0 +1,7 @@
+corporation: PhoboLog
+gen 1: buy, buy, buy, buy, buy, pass, [Earth Office], [Optimal Aerobraking], [Media Group], [Technology Demonstration], [Giant Ice Asteroid], [Indentured Workers], [Convoy From Europa], [Business Contacts], [Investment Loan], heat->temp, [Earth Catapult], pass,
+gen 2: buy, buy, buy, buy, pass, [Imported Hydrogen], [Nuclear Zone], [Olympus Conference], [Invention Contest], [Imported GHG], plants->greenery, [Research], [Media Archives], [Flooding], [Restricted Area], plants->greenery, heat->temp, use[Restricted Area], [Cartel], pass,
+gen 3: buy, buy, buy, pass, [Quantum Extractor], [Mass Converter], [Asteroid], [Comet], use[Restricted Area], [Import of Advanced GHG], heat->temp, pass,
+gen 4: buy, buy, pass, [Big Asteroid], [Large Convoy], [Deimos Down], plants->greenery, heat->temp, [Mineral Deposit], [Mining Expedition], [Steelworks], use[Steelworks], use[Restricted Area], [Ore Processor], use[Ore Processor], heat->temp, pass,
+gen 5: buy, buy, buy, buy, pass, [Towing A Comet], use[Ore Processor], [Mangrove], use[Steelworks], [Plantation], heat->temp, [Solar Wind Power], [Imported Nitrogen], heat->temp, plants->greenery, [Lagrange Observatory], [Trans-Neptune Probe], [Hired Raiders], use[Restricted Area], [Strip Mine], pass,
+terraformed in generation 5, VP 68

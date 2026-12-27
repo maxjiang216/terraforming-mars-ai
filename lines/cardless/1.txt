@@ -1,0 +1,17 @@
+ 1 Ecoline                          gen 15  vp 78
+  neutral setup card costs: 0 2 1 3
+  gen  1: aquifer@5,5 aquifer@5,6 plants->greenery@4,5
+  gen  2: aquifer@5,4
+  gen  3: plants->greenery@4,4 asteroid asteroid
+  gen  4: asteroid
+  gen  5: aquifer@6,6 plants->greenery@4,6 asteroid
+  gen  6: asteroid
+  gen  7: aquifer@6,7 aquifer@4,8 plants->greenery@5,7
+  gen  8: aquifer@6,8 greenery@5,8 plants->greenery@5,9 power-plant
+  gen  9: heat->temp asteroid asteroid
+  gen 10: plants->greenery@4,3 greenery@4,2 asteroid
+  gen 11: asteroid asteroid asteroid
+  gen 12: heat->temp greenery@5,2 plants->greenery@6,2 asteroid
+  gen 13: greenery@6,3 greenery@6,4 plants->greenery@6,5 aquifer@1,5
+  gen 14: greenery@5,1 asteroid asteroid
+  gen 15: sell-card sell-card heat->temp city@4,7 plants->greenery@3,7 city@4,1 asteroid

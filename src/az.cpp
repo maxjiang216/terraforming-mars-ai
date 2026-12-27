@@ -293,12 +293,13 @@ void evaluate_all(const Net& net, int n, Position position, float* hidden, std::
     thread_local GpuRequest r;
     thread_local std::vector<float> out;
     thread_local Features x;
-    for (int from = 0; from < n; from += 4096) {
-        r.count = std::min(4096, n - from);
+    for (int from = 0; from < n; from += r.count) {
+        r.count = 0;
         r.at.clear(), r.value.clear();
-        for (int i = 0; i < r.count; ++i) {
-            features(position(from + i), x);
-            for (Feature f : x) r.at.push_back(i * kFeatures + f.index), r.value.push_back(f.value);
+        // Full rows only, and never more entries than the GPU's input buffer takes.
+        for (int most = std::min(4096, n - from); r.count < most && r.at.size() + kFeatures <= kMaxGpuEntries; ++r.count) {
+            features(position(from + r.count), x);
+            for (Feature f : x) r.at.push_back(r.count * kFeatures + f.index), r.value.push_back(f.value);
         }
         if (out.size() < 2u * r.count) out.resize(2 * r.count);
         r.hidden = hidden + static_cast<size_t>(from) * kHidden, r.finish = out.data();
@@ -603,8 +604,10 @@ bool write_line(const std::string& path, Corp corp, const std::vector<int>& move
     if (!g.won()) return false;
     text += "\nterraformed in generation " + std::to_string(g.s.generation - 1) + ", VP " +
             std::to_string(score(g)) + "\n";
-    std::ofstream(path) << text;
-    return true;
+    std::ofstream out(path);
+    out << text;
+    out.close();
+    return static_cast<bool>(out);
 }
 
 // ---------------------------------------------------------------- beam baseline
@@ -725,9 +728,23 @@ thread_local std::mt19937 t_rng;
 
 std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guide guide = {},
                            const Game* start = nullptr, int last_generation = 99) {
-    struct Entry { Game g; int trail; double rank; double logp; int root; int act = -1; };
+    // While `pending` is a move, `trail` is still the parent's: link() adds the move once the
+    // entry has survived, since most do not.
+    struct Entry { Game g; int trail; int pending; double rank; double logp; int root; int act = -1; };
     std::vector<std::pair<int, int>> trail = {{-1, 0}};  // (previous, move)
-    std::vector<Entry> frontier = {{start ? *start : new_card_game(corp), 0, 0, 0, 0}};
+    std::vector<Entry> frontier = {{start ? *start : new_card_game(corp), 0, -1, 0, 0, 0}};
+    auto link = [&](int from, int move) {
+        for (int m : {move, kPass}) {  // UNMI's raise is followed by the pass
+            trail.push_back({from, m});
+            from = static_cast<int>(trail.size()) - 1;
+            if (move != kRaise) break;
+        }
+        return from;
+    };
+    auto link_all = [&](std::vector<Entry>& v) {
+        for (Entry& e : v)
+            if (e.pending >= 0) e.trail = link(e.trail, e.pending), e.pending = -1;
+    };
     // Positions that can be compared at all share these.
     auto group_of = [](const Game& g) {
         uint64_t h = std::hash<std::bitset<kMaxCards>>()(g.played);
@@ -765,22 +782,34 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
     };
     // The net's last hidden layer for entries that trim() evaluated (Entry::act), used again
     // when they are expanded.
-    thread_local std::vector<float> acts, acts_next;
+    thread_local std::vector<float> acts, acts_next, fresh;
     thread_local std::vector<std::pair<float, float>> finishes;
     // Evaluates the entries of a layer that trim() did not, or that reorder() changed since.
     std::vector<int> missing;
+    std::vector<char> taken;
+    if (guide.net && !guide.use_value) {
+        const size_t rows = (guide.net->timed() && (guide.mu > 0 || guide.alone) ? 3 : 1) * width;
+        for (auto* buffer : {&acts, &acts_next}) buffer->reserve(rows * kHidden);
+    }
     auto complete = [&](std::vector<Entry>& v) {
         missing.clear();
-        int used = 0;
+        taken.assign(acts.size() / kHidden, 0);
         for (size_t i = 0; i < v.size(); ++i) {
             if (v[i].act < 0) missing.push_back(static_cast<int>(i));
-            used = std::max(used, v[i].act + 1);
+            else taken[v[i].act] = 1;
         }
         if (missing.empty()) return;
-        if (acts.size() < (used + missing.size()) * kHidden) acts.resize((used + missing.size()) * kHidden);
+        if (fresh.size() < missing.size() * kHidden) fresh.resize(missing.size() * kHidden);
         evaluate_all(*guide.net, static_cast<int>(missing.size()), [&](int i) -> const Game& { return v[missing[i]].g; },
-                     &acts[static_cast<size_t>(used) * kHidden], nullptr);
-        for (int i : missing) v[i].act = used++;
+                     fresh.data(), nullptr);
+        // They go where trim() left rows of entries that are gone.
+        size_t slot = 0;
+        for (size_t k = 0; k < missing.size(); ++k, ++slot) {
+            while (slot < taken.size() && taken[slot]) ++slot;
+            if (acts.size() < (slot + 1) * kHidden) acts.resize((slot + 1) * kHidden);
+            std::copy_n(&fresh[k * kHidden], kHidden, &acts[slot * kHidden]);
+            v[missing[k]].act = static_cast<int>(slot);
+        }
     };
     auto trim = [&](std::vector<Entry>& v, std::vector<float>& buffer) {
         if (g_dominance) prune(v);
@@ -813,23 +842,30 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
     // at least as good in every respect, e.g. a rebate card before what it rebates.
     std::vector<Game> roots;  // positions at the start of the generation
     std::vector<int> root_trails;
-    std::vector<int> line;
-    std::vector<Game> prefix;
+    std::vector<int> line, prefix_line;
+    std::vector<Game> prefix;  // the positions before each move of prefix_line, from root prefix_root
+    int prefix_root = -1;
     auto reorder = [&](Entry& e) {
-        if (e.g.research) return;
         int root_trail = root_trails[e.root];
+        if (e.g.research || e.trail == root_trail || trail[e.trail].second == kPass) return;
         line.clear();
         for (int at = e.trail; at != root_trail; at = trail[at].first) line.push_back(trail[at].second);
         std::reverse(line.begin(), line.end());
-        prefix.assign(1, roots[e.root]);
-        size_t start = 0;  // first play after research
-        for (size_t i = 0; i + 1 < line.size(); ++i) {
-            Game g = prefix.back();
-            play(g, line[i]);
-            if (prefix.back().research && line[i] == kPass) start = i + 1;
-            prefix.push_back(g);
+        // Neighbours often share the first moves of the generation.
+        size_t shared = 0;
+        if (prefix_root == e.root)
+            while (shared + 1 < std::min(line.size(), prefix_line.size()) && line[shared] == prefix_line[shared]) ++shared;
+        else
+            prefix.assign(1, roots[e.root]);
+        prefix.resize(shared + 1);
+        for (size_t i = shared; i + 1 < line.size(); ++i) {
+            prefix.push_back(prefix.back());
+            play(prefix.back(), line[i]);
         }
-        if (line.empty() || line.back() == kPass) return;
+        prefix_root = e.root, prefix_line = line;
+        size_t start = 0;  // first play after research
+        for (size_t i = 0; i + 1 < line.size(); ++i)
+            if (prefix[i].research && line[i] == kPass) start = i + 1;
         int last = line.back();
         for (size_t j = start; j + 1 < line.size(); ++j) {
             if (line[j] == last) continue;
@@ -861,6 +897,7 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
         seen.clear(), seen_next.clear();
         roots.clear();
         root_trails.clear();
+        prefix_root = -1;
         for (Entry& e : layer) {
             e.root = static_cast<int>(roots.size());
             roots.push_back(e.g);
@@ -891,26 +928,18 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                 if (guide.net && !guide.use_value)
                     guide.net->evaluate(&acts[static_cast<size_t>(e.act) * kHidden], legal, priors);
                 for (size_t m = 0; m < legal.size(); ++m) {
-                    int move = legal[m];
+                    const int move = legal[m];
                     double logp = priors.empty() ? 0 : e.logp + std::log(priors[m] + g_floor);
                     Game g = e.g;
                     bool ends = (move == kPass && !g.research) || move == kRaise;
                     play(g, move);
-                    int from = e.trail;
-                    if (move == kRaise) {
-                        trail.push_back({from, move});
-                        from = static_cast<int>(trail.size()) - 1;
-                        move = kPass;
-                        play(g, move);
-                    }
+                    if (move == kRaise) play(g, kPass);
                     if (!(ends ? seen_next : seen).insert(hash_game(g))) continue;
-                    trail.push_back({from, move});
-                    int at = static_cast<int>(trail.size()) - 1;
                     if (g.won()) {
                         // Ties on VP go to the most M€ left, as in the real game.
                         int vp = score(g), money = g.s.money;
                         if (std::pair(vp, money) > std::pair(best_vp, best_money))
-                            best_vp = vp, best_money = money, best_trail = at;
+                            best_vp = vp, best_money = money, best_trail = link(e.trail, move);
                     } else if (!g.over) {
                         double rank;
                         if (guide.net && guide.use_value) {
@@ -920,7 +949,7 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                             rank = heuristic(g, weights) + guide.lambda * logp;
                         }
                         auto& to = ends ? next : deeper;
-                        to.push_back({g, at, rank, logp, e.root});
+                        to.push_back({g, e.trail, move, rank, logp, e.root});
                         // Bounds memory: far more than survive trim() are kept.
                         if (to.size() >= 8 * width) {
                             std::nth_element(to.begin(), to.begin() + 4 * width, to.end(),
@@ -931,12 +960,14 @@ std::vector<int> beam_line(Corp corp, size_t width, const Weights& weights, Guid
                 }
             }
             trim(deeper, acts_next);
+            link_all(deeper);
             if (g_reorder)
                 for (Entry& e : deeper) reorder(e);
             layer = std::move(deeper);
             std::swap(acts, acts_next);
         }
         trim(next, acts);
+        link_all(next);
         frontier = std::move(next);
     }
     std::vector<int> moves;
@@ -1142,8 +1173,10 @@ int run_jobs(const std::string& path, const Net& net, Guide label, size_t label_
     }
     if (jobs.empty()) return std::printf("no jobs in '%s'\n", path.c_str()), 1;
     std::ofstream games(games_path);
+    if (!games) return std::printf("cannot write '%s'\n", games_path.c_str()), 1;
     Table table;
     std::mutex lock;
+    int failed = 0;  // lines that do not replay: a bug, unlike jobs that find no win
     std::atomic<size_t> todo{0};
     std::vector<std::thread> pool;
     for (int t = 0; t < threads; ++t)
@@ -1176,6 +1209,7 @@ int run_jobs(const std::string& path, const Net& net, Guide label, size_t label_
                     labels.push_back(end);
                 }
                 std::lock_guard<std::mutex> guard(lock);
+                if (!moves.empty() && !ok) ++failed, std::printf("REPLAY FAILED: job %d\n", static_cast<int>(i));
                 games << game_text(job.corp, ok ? f : Finish{}, static_cast<int>(i), ok ? moves : std::vector<int>{});
                 for (size_t k = 0; k < sampled.size(); ++k)
                     table.add(sampled[k], {}, -1, time_class(labels[k]),
@@ -1183,6 +1217,9 @@ int run_jobs(const std::string& path, const Net& net, Guide label, size_t label_
             }
         });
     for (auto& t : pool) t.join();
+    games.close();
+    if (!games) return std::printf("writing '%s' failed\n", games_path.c_str()), 1;
+    if (failed) return 1;
     return table_path.empty() || table.write(table_path) ? 0 : 1;
 }
 
@@ -1303,9 +1340,11 @@ int main(int argc, char** argv) {
         else if (k == "--per-game") per_game = std::atoll(v);
         else if (k == "--seed") seed = std::strtoul(v, nullptr, 10);
     }
+    if (gpu && mode != "search") return std::puts("--gpu works with search only"), 1;
     if (mode == "lines") {  // az lines --games-in games.txt --out folder: one line file per game, for the audit
         std::ifstream in(games_in);
         std::string text;
+        int failed = 0;
         for (int i = 0; std::getline(in, text); ++i) {
             std::istringstream words(text);
             std::vector<int> v;
@@ -1314,9 +1353,9 @@ int main(int argc, char** argv) {
             std::string path = out_path + "/c" + std::to_string(v[0]) + "_g" + std::to_string(v[1]) + "_vp" +
                                std::to_string(v[3]) + "_" + std::to_string(i) + ".txt";
             if (!write_line(path, static_cast<Corp>(v[0]), {v.begin() + 5, v.end()}))
-                std::printf("REPLAY FAILED: game %d\n", i);
+                ++failed, std::printf("REPLAY FAILED: game %d\n", i);
         }
-        return 0;
+        return failed ? 1 : 0;
     }
     if (mode == "export") return export_games(games_in, out_path);
     if (mode == "search") {

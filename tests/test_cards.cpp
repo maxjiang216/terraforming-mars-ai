@@ -59,9 +59,15 @@ void playout(unsigned seed) {
         if (rich && !g.research && rng() % 8 == 0) g.s.money += 60, g.s.titanium += 2, g.s.steel += 2;
         auto moves = legal_moves(g);
         CHECK(!moves.empty());
-        if (seed % 20 == 0)
-            for (int m = 0; m < kMoves; ++m)
-                CHECK(is_legal(g, m) == (std::find(moves.begin(), moves.end(), m) != moves.end()));
+        if (seed % 20 == 0 || step % 16 == 0) {  // the same moves in the same order as is_legal() one by one
+            std::vector<int> each;
+            for (int m = 0; m < kPlay; ++m)
+                if (is_legal(g, m)) each.push_back(m);
+            for (int id = 0; id < kMaxCards; ++id)
+                for (int m : {kPlay + id, kPlayAlt + id, kUse + 2 * id, kUse + 2 * id + 1})
+                    if (is_legal(g, m)) each.push_back(m);
+            CHECK(each == moves);
+        }
         CHECK(at_least(g, g));
         // Passing less often than chance makes longer generations.
         int move = moves[rng() % moves.size()];

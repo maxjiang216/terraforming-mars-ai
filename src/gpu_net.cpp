@@ -17,7 +17,7 @@
 #include <thread>
 
 namespace {
-constexpr int kMaxBatch = 8192, kMaxNonZero = 128 * kMaxBatch;
+constexpr int kMaxBatch = 8192, kMaxNonZero = kMaxGpuEntries;
 constexpr int kInferenceThreads = 2;  // one prepares a batch while the other's is on the GPU
 
 struct Pending {
@@ -138,7 +138,9 @@ GpuNet::~GpuNet() {
 }
 
 void GpuNet::run(GpuRequest& request) {
-    if (request.count > kMaxBatch) throw std::runtime_error("GPU request too large");
+    if (request.count > kMaxBatch || request.at.size() > static_cast<size_t>(kMaxNonZero))
+        throw std::runtime_error("GPU request too large");
+    if (request.at.size() != request.value.size()) throw std::runtime_error("GPU request with unequal lengths");
     Pending p{&request};
     {
         std::lock_guard<std::mutex> hold(impl->lock);

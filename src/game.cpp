@@ -163,16 +163,29 @@ Mask legal_spaces(const State& s, Tile tile) {
 }
 
 int ranked_space(const State& s, Tile tile, int choice) {
-    Mask legal = legal_spaces(s, tile);
-    if (choice >= std::popcount(legal)) return -1;
     if (choice == 0) {
+        // Many move orders, purchases and production phases share a board.
+        // Both legality and ranking depend only on these masks and the tile.
+        struct Layout {
+            Mask oceans, greens, cities, neutral_greens, neutral_cities, specials;
+            bool operator==(const Layout&) const = default;
+        };
+        struct Entry { Layout layout{}; int best = -2; };
+        thread_local Entry cache[3][128];
+        const Layout layout{s.ocean_tiles, s.greeneries, s.cities, s.neutral_greeneries, s.neutral_cities, s.special_tiles};
+        const Mask occupied = s.ocean_tiles | s.greeneries | s.cities | s.special_tiles;
+        Entry& entry = cache[static_cast<int>(tile)][(occupied * 0x9E3779B97F4A7C15ull) >> 57];
+        if (entry.best != -2 && entry.layout == layout) return entry.best;
         int best = -1, best_value = -1;
-        for (; legal; legal &= legal - 1) {
+        for (Mask legal = legal_spaces(s, tile); legal; legal &= legal - 1) {
             int i = std::countr_zero(legal), value = spot_value(s, tile, i);
             if (value > best_value) best = i, best_value = value;
         }
+        entry = {layout, best};
         return best;
     }
+    Mask legal = legal_spaces(s, tile);
+    if (choice >= std::popcount(legal)) return -1;
     std::array<int, kSpaces> order{};
     int n = 0;
     for (; legal; legal &= legal - 1) {

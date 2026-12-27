@@ -1,0 +1,6 @@
+corporation: Tharsis Republic
+gen 1: buy, buy, buy, buy, buy, buy, buy, pass, [Earth Office], [Earth Catapult], [Media Group], [Investment Loan], [Optimal Aerobraking], [Business Contacts], [Indentured Workers], [Convoy From Europa], [Olympus Conference], [Invention Contest], [Flooding], [Technology Demonstration], [Dust Seals], [Research], [Mineral Deposit], [Hired Raiders], [Research Outpost], plants->greenery, [Restricted Area], use[Restricted Area], [Mass Converter], [Imported GHG], heat->temp, pass,
+gen 2: buy, buy, buy, pass, [Quantum Extractor], [Imported Hydrogen], [Anti-Gravity Technology], [Import of Advanced GHG], use[Restricted Area], [Asteroid], heat->temp, pass,
+gen 3: buy, buy, pass, [Ice Asteroid], [Large Convoy], [Nuclear Zone], [Comet], plants->greenery, plants->greenery, use[Restricted Area], [Towing A Comet], heat->temp, plants->greenery, heat->temp, heat->temp, [Media Archives], [Lagrange Observatory], [AI Central], [Mining Expedition], use[AI Central], [Steelworks], use[Steelworks], [Ore Processor], use[Ore Processor], pass,
+gen 4: buy, buy, buy, pass, [Shuttles], [Big Asteroid], [Deimos Down], use[AI Central], [Lava Flows], [Mangrove], use[Ore Processor], heat->temp, heat->temp, [Imported Nitrogen], use[Restricted Area], plants->greenery, use[Steelworks], [Strip Mine], pass,
+terraformed in generation 4, VP 75

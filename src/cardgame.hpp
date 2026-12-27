@@ -99,6 +99,7 @@ struct Game {
 bool copies(int id);
 Game new_card_game(Corp corp);
 std::vector<int> legal_moves(const Game& g);
+void legal_moves(const Game& g, std::vector<int>& moves);
 // Same answer as looking for the move in legal_moves(), but much cheaper.
 bool is_legal(const Game& g, int move);
 // True if a is never worse to be in than b: same cards, tiles and parameters,

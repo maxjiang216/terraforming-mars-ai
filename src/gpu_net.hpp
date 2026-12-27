@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+constexpr int kMaxGpuEntries = 1 << 20;  // non-zero features in one request
+
 struct GpuRequest {
     std::vector<int32_t> at;    // position in the request * features + feature, of the non-zero ones
     std::vector<float> value;
