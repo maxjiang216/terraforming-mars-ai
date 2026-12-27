@@ -14,6 +14,24 @@ The user wants cards tried as complements to good things, not forced alone; stee
 (play matching cards after the metal arrives). The user approved
 retraining the net (2026-12-26): new files, keep `data/w40.bin`.
 
+## New direction (user, 2026-12-26): corporations of the Prelude expansion
+Not started. First settle with the user:
+- Only the corporations, or the prelude cards too? In that expansion every player also starts with 2 prelude cards out of 4, so with "ideal luck" they would
+  speed things up a lot, and results would not compare with those below. Valley Trust needs prelude cards in any case.
+- With project cards, without, or both? And the solo rules: the deadline is gen 12 with preludes, not 14 (from memory, check the rulebook).
+
+The five corporations, **from memory, to be checked against the user's app before coding**: Cheung Shing MARS (44 M€, 3 M€ production, building tags cost 2 less),
+Point Luna (38 M€, 1 titanium production, a card per Earth tag played, its own included), Robinson Industries (47 M€, action: 4 M€ raises one of the lowest productions by 1),
+Valley Trust (37 M€, science tags cost 2 less, first action: draw 3 preludes, play one), Vitor (45 M€, first action: fund an award for free, which solo has not;
+3 M€ per card played with VP that are not negative). `cards.html` has none of them.
+
+What it touches:
+- `Corp` in `src/game.hpp`, `new_game`, `corp_name`, starting tags and effects in `src/cardgame.cpp`, `tools/check_line.py` (own rules), `src/bound.cpp`, `src/need.hpp`.
+- **Trap**: the nets take one input per corporation (`src/az.cpp:77`, loop to `Corp::Count`), so new entries shift every input after it and break
+  `data/w40.bin` and `data/alpha_net.bin`. Keep 12 inputs for those nets, or train new ones. Append new corporations after Teractor, before `Count`; saved lines store the number.
+- Do not rebuild `build/` programs that a running training job uses, and coordinate with the other chat, which works on `src/az.cpp` and `train/`.
+- Without cards most of them are simple: Robinson Industries needs a real change (action once per generation, any production), the others are close to a money and production start.
+
 ## State
 **Running: `alpha-gpu`** (log `runs/alpha-gpu-3.log`, started 2026-12-26 about 18:20), rounds 16 to 30, 4 to 5 minutes each, all 20 threads at low
 priority plus the GPU. To be told when it ends: `runs wait alpha-gpu-3` in the background. If it stopped, this resumes it after the last finished round:
@@ -113,24 +131,33 @@ alone: gen 9. Ranking by the value net was much worse.
 |---|---|---|
 | CrediCor | 15 | 15 (matches bound) |
 | ThorGate | 15 | 15 (matches bound) |
-| Ecoline | 14 | 15 (**14 open**) |
+| Ecoline | 14 | 15 (**14 open**, start slack 10) |
 | Tharsis | 15 | 16 |
 | Teractor | 16 | 16 (matches bound) |
-| Helion | 13 | 15 (14 open, start slack 20) |
+| Helion | 15 with raised limits (13 in the repo) | 15 (14 ruled out, short by 4 M€; tested, limits not in the repo yet) |
 | UNMI | 15 | 16 (14 ruled out by the table, short by 24 M€) |
 
 Others, bound / found: Inventrix, Saturn 16 / 17; Interplanetary, Mining Guild 17 / 18; PhoboLog 18 / 19.
-Solo deadline is gen 14: only Ecoline and Helion are still open.
+Solo deadline is gen 14: only Ecoline is still open.
 
-**Next: find out whether Helion or Ecoline can win in gen 14** (user wants to discuss this first).
-- The user's idea: use slack to *find* games, not only to tighten bounds. Not working yet for Helion.
-- Quick mode finds no Helion win at 14, but it also misses the known gen 15 game (`lines/cardless/2.txt`), so that says nothing about 14.
-  Control: `build/exact 2 15 1000 2 0.5 42 0 out.txt 4`. Slack of kept positions climbs to 60-70 and then falls; the known game mostly stays at 20-30.
-  Likely cause (not shown): ranking by slack favours money that comes too late. Ranking by slack for one or two generations sooner (last argument, `early`) was not enough.
-- Proposed first step: follow the known gen 15 game through the search and see in which generation it is cut, and by what.
-  Then the same control for Ecoline 15, and only then 14.
-- Other ideas: tile limits that depend on land tiles and oceans together (the DP pays Ecoline's early greeneries as if all 9 oceans were there);
-  value spaces by what they open up; let the DP's own plan guide the search.
+**Next here (paused, the user moved on to the Prelude corporations):**
+1. `run-exp ecoline14 ./run_ecoline14.sh`, **only when the user leaves**: one gen 14 search for each of the 220 final ocean layouts. Not started.
+   At most 9-10 hours expected, up to 6.5 GB, 16 threads: not beside a training run. Memory at width 100,000 is untested. See `NOTES.md` for what to check.
+2. If every layout runs dry: cities (`-DCITIES=3`, a larger table), more than 1 power plant (`E`), other neutral setups. Only then is gen 14 ruled out.
+3. Helion: in the `Need` constructor of `src/need.hpp` raise `kPower` 9 to 14 and `kHeats` 32 to 64 (2.5 GB instead of 0.9 for gen 14).
+
+- **Helion**: past 31 heat the table paid for a temperature step and 8 M€ as well, and power plants past the cap paid all their heat at once.
+  Slack at gen 14 with (plants, heat tracked): (9, 31) 20, (14, 31) 15, (9, 47) 9, (14, 63) **-4**. Checks at (14, 63): known gen 15 game never negative,
+  84,864 positions of random games 0 bad, 110,478 endgames 0 wrong. Measured before the joint tile money below, which can only lower the slack.
+- **Joint tile money** (user's idea, in `need.hpp`): `Tiles::money[w][k]`, the most w oceans and k land tiles can pay together; a tile pays the increase.
+  Ecoline's slack 14 to 10; no other bound that was run again changed. All saved games, 440,231 random positions and 70,716 endgames clean. Not covered by the Lean proofs (`limits_valid` is about separate limits).
+- **Plant/money curve** (user's idea): the same per number of plants collected, with that number in the state. 10 to 7 (exact value between 7 and 13). The curve agrees with a second method on all 11,520 entries.
+  Not letting oceans pay for older greeneries: only about 1 more, not worth it.
+- **`src/layout_search.cpp`**: fixes the final nine oceans, uses the curve for that layout, and credits a position only with what the free spaces can still pay (`owed`).
+  Every cut is safe within its limits: no cities, at most 1 power plant, usual neutral setup. "RAN DRY (nothing cut)" is an answer; `FEW` above 0 is for finding wins only.
+  Modes `find` (depth first), `beam` (by generation; `RANKS`: 0 slack, 1 time-aware as in `az.cpp`, 2 both, 3 as in `main.cpp`), `replay`, `check`.
+- Results: gen 15 control found at width 400 by all four rankings in seconds (`lines/cardless/deadline/1_gen15_nocity_*.txt`). Gen 14: nothing on the 28 layouts with
+  slack 4 to 7 (best one at width 4000, the others 1000, choices cut). Three low-slack layouts tried ran dry in seconds. 139 of 220 layouts have negative slack in a cut-down table; the script checks all again.
 - Memory: a Helion or UNMI table for gen 14 takes about 0.9 GB. Put `ulimit -v` around searches and tests: one test used 8 GB and was killed.
 
 - `src/need.hpp`: backward DP, least money needed per position (flat arrays). Slack = money - need; negative

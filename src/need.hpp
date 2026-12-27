@@ -3,7 +3,8 @@
 // that is never harder than the real game, so money < need is a proof of failure.
 //
 // Relaxation: geometry is ignored and the first n land (ocean) tiles together
-// pay the most that any n such tiles could pay, per resource. A real position
+// pay the most that any such tiles could pay: plants and money apart, plants per
+// kind of tile, money for the oceans and land tiles together. A real position
 // that has collected less than that gets the difference as credit (see Credit).
 // Helion: heat also pays, so converting it is a choice, and up to kHeats - 1 heat
 // is tracked; heat beyond that is generous (a temperature step and its money).
@@ -28,6 +29,10 @@ namespace mars {
 
 struct Tiles {  // most that the first n tiles can pay in total
     std::array<int, 60> land_plants{}, land_money{}, ocean_plants{}, ocean_money{};
+    // money[w][k]: the most that w oceans and k land tiles can pay together, on
+    // one choice of ocean spaces. A tile pays the increase, so the payments add
+    // up to this in any order, and no real game has collected more.
+    std::array<std::array<int, 60>, 10> money{};
 };
 
 // loose: the scheme of bound.cpp (every ocean area counts as an ocean).
@@ -67,6 +72,8 @@ inline Tiles tile_limits(bool loose) {
             best(v, money);
             for (int n = 0; n < 60; ++n) (*out)[n] = cards[n] + money[n];
         }
+        for (int w = 0; w <= kMaxOceans; ++w)
+            for (int k = 0; k < 60; ++k) t.money[w][k] = t.ocean_money[w] + t.land_money[k];
         return t;
     }
     for (int pick = 0; pick < 1 << sea.size(); ++pick) {
@@ -79,10 +86,12 @@ inline Tiles tile_limits(bool loose) {
         for (size_t k = 0; k < sea.size(); ++k)
             if (pick >> k & 1) twice += std::popcount(board()[sea[k]].neighbours & oceans);
         t.ocean_money[n] = std::max(t.ocean_money[n], cards + twice);  // 2 M€ per pair
-        if (n < kMaxOceans) continue;
         v.clear();
         for (int i : land) v.push_back(board()[i].cards + 2 * std::popcount(board()[i].neighbours & oceans));
-        best(v, t.land_money);
+        std::array<int, 60> paid{};
+        best(v, paid);
+        for (int k = 0; k < 60; ++k) t.money[n][k] = std::max(t.money[n][k], cards + twice + paid[k]);
+        if (n == kMaxOceans) best(v, t.land_money);
     }
     return t;
 }
@@ -116,7 +125,7 @@ public:
             extra_plants_[k] = extra_money_[k] = 0;
             for (int j = k; j < 58; ++j) {
                 extra_plants_[k] = std::max(extra_plants_[k], tiles_.land_plants[j + 1] - tiles_.land_plants[j]);
-                extra_money_[k] = std::max(extra_money_[k], tiles_.land_money[j + 1] - tiles_.land_money[j]);
+                for (const auto& m : tiles_.money) extra_money_[k] = std::max(extra_money_[k], m[j + 1] - m[j]);
             }
         }
     }
@@ -157,7 +166,7 @@ public:
     // The most that the tiles on the board could have paid, minus what they did.
     Credit credit(const State& s, int land_money, int land_plants, int ocean_money, int ocean_plants) const {
         int k = s.oxygen + std::popcount(s.cities), more = std::popcount(s.greeneries) - s.oxygen;
-        return {tiles_.land_money[k] + more * extra_money_[k] - land_money + tiles_.ocean_money[s.oceans] - ocean_money,
+        return {tiles_.money[s.oceans][k] + more * extra_money_[k] - land_money - ocean_money,
                 tiles_.land_plants[k] + more * extra_plants_[k] - land_plants + tiles_.ocean_plants[s.oceans] -
                     ocean_plants};
     }
@@ -184,7 +193,8 @@ private:
         if (p.oceans == kMaxOceans) return 0;
         int n = p.oceans++;
         p.plants += tiles_.ocean_plants[n + 1] - tiles_.ocean_plants[n];
-        return tiles_.ocean_money[n + 1] - tiles_.ocean_money[n];
+        int k = p.oxygen + p.cities;
+        return tiles_.money[n + 1][k] - tiles_.money[n][k];
     }
     int raise_temp(P& p) const {
         if (p.temp == kTempSteps) return 0;
@@ -193,7 +203,7 @@ private:
     int place_land(P& p) const {  // call before counting the tile
         int k = p.oxygen + p.cities;
         p.plants += tiles_.land_plants[k + 1] - tiles_.land_plants[k];
-        return tiles_.land_money[k + 1] - tiles_.land_money[k];
+        return tiles_.money[p.oceans][k + 1] - tiles_.money[p.oceans][k];
     }
     int greenery(P& p) const {
         int k = p.oxygen + p.cities;
