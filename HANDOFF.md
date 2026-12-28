@@ -3,12 +3,12 @@
 ## START HERE: state and next steps (details in the sections below)
 **Next, in the user's order (2026-12-27, evening)**
 1. **Ideal luck, most points in 14 generations:** the user wants to see whether a chosen deck can reach an absurd score. Our cards only (208, base and Corporate Era, no expansions). Before, ideal luck was only searched for the earliest generation. For comparison: the best of 10,000 real games is 131. Someone on BoardGameGeek claims 300 to 490, but with all promos, Venus and Colonies and stacked discounts.
-2. **Two-player version, training overnight (user):** NOTHING IS BUILT YET, only the design is agreed: one net for base and Corporate Era with a flag, no draft, chance of winning, every turn of 1 or 2 actions tried and the net picks (memory: `project-two-player-goal`). Rules engine for two players, inputs, self-play and a test must come before a night of training.
+2. **Two-player version:** the user does this in another chat (2026-12-27); do nothing for it here.
 3. **Real Prelude games** (solo, random deals): original Prelude proposed (35 preludes, its corporations and project cards), not confirmed. Put the cure for undervalued cards into that training: random gifts, or twin games (a position with and without a card on the same deck, training on the difference).
 
 **Running**
 - Page `mars-advisor-14`, http://127.0.0.1:8765, net w33 (`python3 web/server.py --net data/solo_lock_usual/w33.bin`). w35 and w36 of `data/solo_improved` are 0.5 points better; switch after the user's game.
-- `blank-parts` (parts of `--blank` apart), then results in `runs/blank-parts.log`; `gift-bias` (`runs/gift-bias.log`): do nets trained with forced random cards (`data/solo_gift` w25) misjudge a gift less than their control?
+- Nothing else.
 - No training runs.
 
 **Measured this evening**
@@ -17,7 +17,8 @@
   1 free draw -1.09 / +0.84 +- 0.13; 2 draws -0.71 / +1.93 +- 0.14; a known random card in hand -0.19 / +0.88 +- 0.14; 10 M€ +2.22 / +3.24 +- 0.15; AI Central in play +2.95 / +7.79 +- 0.25 (generations 2 to 5: +3.2 / +14.0; there the net has hardly seen it, it needs 3 science tags).
   Draws are not rare: 2.2 per game. In positions the bot chose itself the net is not too low after a draw (rather high), so training on its own games never shows the error. Likely cause, not proven: in those games cards in hand go with other things (cards that could not be played), and the net learns that link, not what a card gives.
   **Proposed for the Prelude training:** random gifts in self-play (a card, a draw, M€, a card in play, at a random moment), so that they go with nothing else; this test again afterwards as the check.
-- **`--blank` (user's argument: a card is worth at least the 1 M€ it sells for), 6000 paired deals, w36, both parts on (now `--blank 3`):** score +0.14 +- 0.14, wins -0.17 +- 0.16%, VP both won +0.27 +- 0.065; 4% more evaluations. (60 games had said +1.8: luck.) Part 1 (before the last generation) and part 2 (last generation searched through draws) apart: `runs/blank-parts.log`.
+- **`gift-bias` DONE: forced random purchases (`--gift 0.3`, last night, w25) hardly cure this.** 1200 positions, net / real: known card control -1.29 / +1.18, gift net -1.16 / +0.93; 1 draw -2.36 / +1.06 and -2.10 / +0.72; AI Central -8.7 / +4.4 and -8.2 / +3.3. The gap shrinks by 0.3 to 1.6 points of 2.5 to 13, much of it within the noise. w36 is far less wrong (known card gap 1.1, AI Central 4.8), after more rounds and with locks. So prefer **twin games**: one position with and without a gift, same deck, training on the difference; check with this test and with strength.
+- **`--blank` (user's argument: a card is worth at least the 1 M€ it sells for), 6000 paired deals, w36, both parts on (now `--blank 3`):** score +0.14 +- 0.14, wins -0.17 +- 0.16%, VP both won +0.27 +- 0.065; 4% more evaluations. (60 games had said +1.8: luck.) Apart: **part 2 (last generation searched through draws) +0.21 +- 0.05**, wins -0.03 +- 0.05%, VP both won +0.24 +- 0.03, no slower: use `--blank 2`, also on the page (not done yet: `web/server.py` must pass it, play-outs take it from the options). Part 1 (floor before that) -0.16 +- 0.15, wins -0.40 +- 0.17%: leave off.
 - **w37 (`data/solo_tiles`, one round of `train/tiles.py`, stopped by the user) on the same 10,000 deals:** spots 1 91.69, spots 4 91.68 (w36: 92.39 and 87.93). The tile training closed the gap of the grouped spaces, but normal play lost 0.7.
 - `--width 0` hung since the rule on sales (a lone sale was taken back for ever): fixed, that rule now needs a searched plan.
 - **Checks on the committed code:** `make test` and `tests/test_solo.py` pass (the latter needs `PYTHONPATH=.`); `solo check --convert 0`, 21 games: 110 of 896,369 end points missing (known kind and rate). It cannot judge `--bundle 2`: brute force counts sales for nothing, which bundling leaves out. New options are off by default, and 60 whole games are then the same as before.
