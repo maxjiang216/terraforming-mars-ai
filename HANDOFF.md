@@ -3,7 +3,7 @@
 ## START HERE: state and next steps (details in the sections below)
 **Next, in the user's order (2026-12-27, evening)**
 1. **Ideal luck, most points in 14 generations:** the user wants to see whether a chosen deck can reach an absurd score. Our cards only (208, base and Corporate Era, no expansions). Before, ideal luck was only searched for the earliest generation. For comparison: the best of 10,000 real games is 131. Someone on BoardGameGeek claims 300 to 490, but with all promos, Venus and Colonies and stacked discounts.
-2. **Two-player version:** the user does this in another chat (2026-12-27); do nothing for it here.
+2. **Two-player version:** has its own handoff, top of `DUEL.md` (branch `duel`). The user is playing the phone AI with its adviser (port 8767); do nothing for it in a solo chat.
 3. **Real Prelude games** (solo, random deals): original Prelude proposed (35 preludes, its corporations and project cards), not confirmed. Put the cure for undervalued cards into that training: random gifts, or twin games (a position with and without a card on the same deck, training on the difference).
 
 **Running**

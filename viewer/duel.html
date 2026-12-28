@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mars duel replays</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#38130d;--deep:#260b07;--line:#7a3a2a;--ink:#fff1e8;--soft:#e5b8a4;--hot:#ffd23f;--sea:#2f6f9f;--p0:#3987e5;--p1:#d95926}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:15px}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+button,select{font:inherit;color:inherit;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+#chart{padding:8px 14px 0}#chart svg{display:block;width:100%;height:auto;cursor:crosshair}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;padding:10px 14px 30px;align-items:start}
+section{display:grid;gap:10px}
+svg text{fill:var(--ink);font:600 12px system-ui;text-anchor:middle;pointer-events:none}
+#chart text{font-weight:400;fill:var(--soft);text-anchor:start}
+.note{color:var(--soft);font-size:13px}.hot{color:var(--hot)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.k0{background:var(--p0)}.k1{background:var(--p1)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{background:var(--deep);border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:6px;align-content:start}
+.side.on{border-color:var(--hot)}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-variant-numeric:tabular-nums}.stores small{display:block;color:var(--soft);font-size:12px}
+.cards{display:flex;flex-wrap:wrap;gap:4px}.cards span{background:#f6e3d4;color:#260b07;border-radius:4px;padding:1px 7px;font-size:13px}
+.cards .old{background:none;color:var(--ink);border:1px solid var(--line)}.cards .got{outline:2px solid var(--hot)}
+.now{background:var(--deep);border-radius:8px;padding:10px 12px;display:grid;gap:5px}
+.now .what{font-size:17px;font-weight:600}
+.scroll{overflow-x:auto;max-height:62vh;overflow-y:auto;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--deep);font-weight:400;color:var(--soft);font-size:13px;text-align:right;padding:5px 8px}
+td{border-top:1px solid var(--line);padding:4px 8px;text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal;width:60%}
+tr.best td{background:#4d1d13}
+.jumps{display:flex;flex-wrap:wrap;gap:5px}.jumps button{padding:3px 9px;font-size:13px}
+details summary{cursor:pointer;color:var(--soft)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>Two-player games</h1><a href="duel_player.html" style="color:var(--hot)">one player's view</a><select id="game" aria-label="Game"></select>
+<button id="pg">◀◀ generation</button><button id="ps">◀ back</button><button id="ns">next ▶</button><button id="ng">generation ▶▶</button>
+<label><input type="checkbox" id="skip" checked> skip forced passes</label><span id="where" class="note"></span></header>
+<div id="chart"></div>
+<main><section id="left"></section><section id="right"></section></main>
+<script src="duel_cards.js"></script><script src="duel_games.js"></script><script src="duel.js"></script></body></html>

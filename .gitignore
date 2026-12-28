@@ -12,3 +12,5 @@ data/*
 !data/alpha_seed.txt
 # Rulebook (copyrighted, large)
 TMRULESFINAL.pdf
+viewer/duel_games.js*
+viewer/duel_cards.js

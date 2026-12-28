@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Local page that advises during a solo game: python3 web/server.py [--net FILE] [--port 8765]
+With --duel: during a two-player game (web/duel.html, src/duel_advisor.hpp, port 8767, flags in web/duel_flags.jsonl).
 
 Serves web/index.html and web/app.js on this machine only, and passes each question to
 `build/advise advise` (src/advisor.hpp). Advice you flag on the page goes to web/flags.jsonl.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -16,6 +18,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript')}
+DUEL_FILES = {'/': ('duel.html', 'text/html'), '/duel.js': ('duel.js', 'text/javascript')}
+
+
+def newest_duel_net():
+    """The last round of the two-player training folder that was written to last."""
+    nets = list((ROOT / 'data').glob('duel*/w[0-9]*.bin'))
+    if not nets:
+        raise SystemExit('no two-player net in data/duel*; give one with --net')
+    return max(nets, key=lambda p: p.stat().st_mtime)
 
 
 def newest_net():
@@ -30,8 +41,8 @@ def newest_net():
 class Engine:
     """One search process; it is started again if it dies."""
 
-    def __init__(self, net):
-        self.net, self.lock, self.process, self.latest = net, threading.Lock(), None, 0
+    def __init__(self, net, duel=False):
+        self.duel, self.net, self.lock, self.process, self.latest = duel, net, threading.Lock(), None, 0
 
     def ask(self, line):
         self.latest = mine = self.latest + 1
@@ -39,9 +50,10 @@ class Engine:
             if mine != self.latest:  # the page was reloaded or went on while this waited
                 return json.dumps({'error': 'replaced by a newer question'})
             if self.process is None or self.process.poll() is not None:
-                self.process = subprocess.Popen([ROOT / 'build/advise', 'advise', '--weights', self.net, '--missing', '0.2', '--vp', '1', '--spots', '1',
-                                                 '--threads', str(os.cpu_count())],
-                                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                command = [ROOT / 'build/advise', 'advise', '--weights', self.net, '--missing', '0.2', '--vp', '1', '--spots', '1', '--threads', str(os.cpu_count())]
+                if self.duel:  # nearly every turn in full, and more sets of cards played on than in training
+                    command = [ROOT / 'build/duel', 'advise', '--weights', self.net, '--limit', '30000', '--sets', '16']
+                self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
             try:
                 self.process.stdin.write(line + '\n')
                 self.process.stdin.flush()
@@ -55,12 +67,22 @@ def card_info(engine):
     info = json.loads(engine.ask('cards'))
     known = {c['name']: c for c in json.loads(re.search(r'const CARDS = (\[.*?\]);\n', (ROOT / 'cards.html').read_text(), re.S).group(1))}
     pick = lambda name: {'name': name, **{k: known[name][k] for k in ('cost', 'type', 'tags', 'text')}}
-    return json.dumps({'cards': [pick(n) for n in info['cards']], 'corps': [pick(n) for n in info['corps']],
+    return json.dumps({**info, 'cards': [pick(n) for n in info['cards']], 'corps': [pick(n) for n in info['corps']],
                        'board': info['board'], 'net': f'{engine.net.parent.name}/{engine.net.name}'})
 
 
+def keep_game(events):
+    """Saves the game on the page, one file per deal, for tools/duel_flag.py --live."""
+    start = events.split(';')[:2]
+    if len(start) < 2 or not start[1].startswith('mine'):
+        return
+    folder = ROOT / 'data/duel_live'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{hashlib.md5(';'.join(start).encode()).hexdigest()[:10]}.txt").write_text(events + '\n')
+
+
 def make_handler(engine, port):
-    cards = card_info(engine)
+    cards, files, flags = card_info(engine), DUEL_FILES if engine.duel else FILES, 'web/duel_flags.jsonl' if engine.duel else 'web/flags.jsonl'
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, body, kind='application/json', code=200):
@@ -84,8 +106,8 @@ def make_handler(engine, port):
         def do_GET(self):
             if not self.local():
                 return
-            if self.path in FILES:
-                name, kind = FILES[self.path]
+            if self.path in files:
+                name, kind = files[self.path]
                 self.reply((ROOT / 'web' / name).read_text(), kind)
             elif self.path == '/cards':
                 self.reply(cards)
@@ -102,10 +124,13 @@ def make_handler(engine, port):
             if self.path == '/ask':
                 if not re.fullmatch(r'[a-z0-9 ;_-]*', body):
                     return self.reply('{"error":"bad question"}', code=400)
-                self.reply(engine.ask(body))
+                answer = engine.ask(body)
+                if engine.duel and '"error"' not in answer[:9]:
+                    keep_game(body)
+                self.reply(answer)
             elif self.path == '/flag':
                 entry = {'time': time.strftime('%Y-%m-%d %H:%M:%S'), 'net': str(engine.net.relative_to(ROOT)), **json.loads(body)}
-                with open(ROOT / 'web/flags.jsonl', 'a') as f:
+                with open(ROOT / flags, 'a') as f:
                     f.write(json.dumps(entry, ensure_ascii=False) + '\n')
                 self.reply('{"ok":true}')
             else:
@@ -120,9 +145,11 @@ def make_handler(engine, port):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--net', type=Path)
-    ap.add_argument('--port', type=int, default=8765)
+    ap.add_argument('--duel', action='store_true')
+    ap.add_argument('--port', type=int)
     args = ap.parse_args()
-    engine = Engine((args.net or newest_net()).resolve())
+    args.port = args.port or (8767 if args.duel else 8765)
+    engine = Engine((args.net or (newest_duel_net() if args.duel else newest_net())).resolve(), args.duel)
     server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(engine, args.port))
     print(f'net {engine.net.relative_to(ROOT)}\nopen http://127.0.0.1:{args.port}', flush=True)
     server.serve_forever()
