@@ -1,11 +1,27 @@
 # Two players
 
-## START HERE (handoff, 2026-12-28, about 08:20)
-**What the user is doing:** playing the phone app's AI with the adviser page and giving feedback on the net's choices as the game goes. The next session takes that feedback.
+## START HERE (handoff, 2026-12-28, about 11:55)
+**Goal now:** one net for 2 to 5 players, made from the two-player net. The user finds two-player play good enough for now (details under "Three to five players" below).
 
-**Where it stands:** the overnight run `duel-2` is done, its last net `data/duel_2/w27.bin` beats every net before it that was tested and is on the adviser page. It has levelled off. No training is running.
-**Next, proposed to the user, not answered:** (1) smaller learning steps, starting from `data/duel_2/model27.pt`; (2) a bigger net trained on the saved games (`data/duel_2/games24..27.bin`) to see if it predicts better; (3) search in self-play.
-Another phone game with the new net is the best outside test. The two-player work is committed on branch `duel` (2026-12-28), not pushed; nets and games in `data/` are not in git.
+**Running: `table-pilot`** (4 rounds, about 16 minutes each, started 11:29, should end about 12:35). Round 1 is done, one seat with w1 against w0 (the copied two-player net) in all others, 600 games each, base / Corporate Era, +- 1.6 to 1.9:
+
+| players | w1 wins | even |
+|---|---|---|
+| 2 | **29.2% / 21.2%** | 50% |
+| 3 | 50.9% / 48.4% | 33.3% |
+| 4 | 43.7% / 35.8% | 25% |
+| 5 | 36.3% / 33.7% | 20% |
+
+So one round helped a lot with 3 to 5 players and cost a lot with 2. Not known yet whether later rounds win that back.
+
+**Next**
+1. Read `runs/table-pilot.log` when it is done (`runs`; to be woken once: `runs wait table-pilot` in the background). Look at 2 players first, then the gain over the round before with 3 to 5.
+2. Check whether the chance to win is still too hopeful halfway through the game (numbers for the start net are below).
+3. If 2 players stays worse: ideas, untested: a smaller learning rate than 1e-3 for a net that is already good, more games before the first training, or simply keeping `data/duel_2/w27.bin` for two players.
+4. Tell the user the results and ask before any longer run. Then the adviser page for more opponents (`src/duel_advisor.hpp` and `web/duel.*` are for two players; events need whom a move hits).
+
+Committed on branch `duel`, nothing pushed. Nets and games in `data/` are not in git. Left out on purpose: the user's two PDFs and `IMG_5821.webp`.
+Left from two players, offered and not taken up: planning the whole ending instead of two actions at a time (a point can be missed), and checking how often the margin disagrees with the predicted parts (the net spent heat it needed for Thermalist though its own award forecast fell).
 
 **Running** (all light; leave the user's page `mars-advisor-14` on port 8765 alone)
 - `mars-duel-advisor-9`: adviser, http://127.0.0.1:8767, net `data/duel_2/w27.bin`. It keeps the engine it started with: after `make build/duel` restart it. The game is
@@ -28,7 +44,9 @@ Another phone game with the new net is the best outside test. The two-player wor
 - Net: 3469 inputs, a block for each opponent in turn order, their strength divided by the number of opponents, tiles not divided. `train/widen.py` makes it from a two-player net: `data/table/start.bin` from w27.
 - `start.bin` without any training, one seat against the hand-made score in all others, 240 games a mode, base / Corporate Era: 3 players 99.6% / 99.6% (even is 33%), 4 players 96.7% / 96.3% (25%), 5 players 94.6% / 90.0% (20%).
 - With this net in every seat it is too hopeful: halfway it says 42-44%, 40-43%, 36-40% for 3, 4, 5 players, where the truth is 33%, 25%, 20%; late in the game it is right. Games last 9.0 / 11.8, 7.6 / 10.3, 6.7 / 9.2 generations.
-- Next: self-play and the extra targets for more than two players (`selfplay` and `train/duel_net.py` still have two), then a short pilot. Then the adviser page. No long run without the user's yes.
+- Self-play and training for 2 to 5 players work: `train/duel.py --table --start w0.bin model.pt` (`selfplay --players 0`: 2, 3, 4, 5 in turn, as many positions from each). The extra targets take the best of the others as "theirs"; on the map any of them. Held-out games are now 16 in every 320.
+- Pilot `table-pilot`: `train/duel.py --dir data/table_pilot --table --start data/table/start.bin data/table/start.pt --rounds 5 --games 36000 --aux 2 --limit 1000 --threads 64 --pairs 300 --keep 0.25`. Log `runs/table-pilot.log`, nets `data/table_pilot/w1..w4.bin`. Results at the top.
+- Then: the adviser page for more opponents. No long run without the user's yes.
 
 **Phone game of 2026-12-28 with w27** (base, Inventrix against ThorGate, won 118:77, `data/duel_live/b92e7b5204.txt`)
 - Fixed: Search For Life can be entered without the card, which the phone does not show (event `searched HIT`).
@@ -62,7 +80,6 @@ no history or guessing of the other hand; no ad hoc rules; first training withou
    Note: `duel replay` needs `--a` and `--b`; `--weights` is ignored there.
    `--passes 0.6` with the extra targets: no memorising left (see the win loss above).
 2. Draft games in that training (half of them; one more input, so old nets no longer load), or a first run without. The adviser already has a draft choice, but the net never played one.
-3. Commit: nothing of the two-player work is committed (branch `duel`). Leave out the user's two PDFs and `IMG_5821.webp`.
 
 **Known gaps**
 - The pages were never seen in a real browser by the assistant, only run through stand-ins (`tests/test_duel_page.js`, `tests/test_page_names.js`); a reserved name (`top`) once broke the page that way.

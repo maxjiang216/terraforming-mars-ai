@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two-player net: chance to win, margin, generations left.
+"""The net for two or more players: chance to win, margin, generations left.
 
 duel_net.py --data a.bin b.bin ... --out w.bin --model m.pt [--steps N]
 The data files come from `build/duel selfplay`. Batches are drawn evenly from base and Corporate Era games.
@@ -39,7 +39,7 @@ class Table:
                 assert rows == n and size == END and future == FUTURE, f'{path}.aux does not fit'
                 self.player = get('u1', n).long()
                 self.future = get('<f2', n * future).view(n, future)
-                self.ends = get('i1', games * 2 * size).view(games, 2, size)
+                self.ends = get('i1', -1).view(games, -1, size)  # game, seat
 
     def extra(self, rows):
         end = self.ends[self.game[rows].long(), self.player[rows]]
@@ -129,8 +129,8 @@ def main():
     net = Net(tables[-1].inputs, args.hidden, args.aux > 0).to(device)
     if os.path.exists(args.model):
         net.load_state_dict(torch.load(args.model, weights_only=True, map_location=device))
-    # Whole games are held out; game numbers alternate between the modes, so 20 and 21 keep both.
-    held = lambda t: t.game % 40 < 2
+    # Whole games are held out: 16 in a row have both modes and every number of players.
+    held = lambda t: t.game % 320 < 16
     train = [(t, r) for t in tables for m in (0, 1) if len(r := torch.nonzero(~held(t) & (t.mode == m))[:, 0])]
     share = torch.tensor([1 / sum(int(u.mode[s[0]]) == int(t.mode[r[0]]) for u, s in train) for t, r in train])
     decay = [p for p in net.parameters() if p.dim() > 1]

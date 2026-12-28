@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Self-play and training in turn for two players (DUEL.md). Restarting resumes.
+"""Self-play and training in turn (DUEL.md). Restarting resumes.
 
 duel.py --dir data/duel_x [--rounds 20] [--games 20000] [--minutes 480]
+With --table 2 to 5 players in turn, from a net made by train/widen.py (--start w0.bin model.pt), tested for each number.
 Round 0 plays with the hand-made score; round r with net r-1, a share of the games against older nets.
 The program and the trainer are copied into the folder at the start, so rebuilding does not disturb a run.
 """
@@ -38,6 +39,8 @@ def main():
     ap.add_argument('--big', type=int, default=2000, help='the same every 5 rounds, against the net 5 rounds back')
     ap.add_argument('--plateau', type=float, default=0, help='if a net wins less than this %% against the one 5 rounds back: first 1.5 times the games '
                     '(same number of positions saved, for GPU memory), next time --limit 3000; 0: never')
+    ap.add_argument('--table', action='store_true', help='2 to 5 players: build/table')
+    ap.add_argument('--start', nargs=2, metavar=('NET', 'MODEL'), help='stand for round 0')
     args = ap.parse_args()
     if not (0 < args.games <= SEED_BLOCK and args.rounds < TEST_SEED // SEED_BLOCK):
         ap.error('too many games or rounds to keep decks separate')
@@ -45,7 +48,10 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     binary = folder / 'duel'
     if not binary.exists():
-        shutil.copy2('build/duel', binary)
+        shutil.copy2('build/table' if args.table else 'build/duel', binary)
+    if args.start and not (folder / 'w0.bin').exists():
+        shutil.copy2(args.start[1], folder / 'model.pt')
+        shutil.copy2(args.start[0], folder / 'w0.bin')
     if not (folder / 'duel_net.py').exists():
         shutil.copy2('train/duel_net.py', folder / 'duel_net.py')
 
@@ -72,7 +78,7 @@ def main():
         data = folder / f'games{r}.bin'
         if not data.exists():
             command = [binary, 'selfplay', '--games', games if r else args.first or args.games, '--seed', 1 + r * SEED_BLOCK, '--threads', args.threads,
-                       '--out', data, '--keep', keep, '--limit', limit, '--any-corp', 0.1]
+                       '--out', data, '--keep', keep, '--limit', limit, '--any-corp', 0.1, '--players', 0 if args.table else 2]
             if r:
                 command += ['--weights', net(r - 1), '--noise', args.noise, '--random', 0.01, '--lambda', args.decay if r >= 3 else 1]
                 old = [net(k) for k in sorted({r - 2, r - 4, r - 8}) if k >= 0]
@@ -89,8 +95,14 @@ def main():
             '--steps', max(300, int(args.passes * rows / 4096)))
         trained = time.monotonic()
         test = [binary, 'match', '--a', net(r), '--seed', TEST_SEED, '--threads', args.threads, '--limit', args.limit]
-        run(*test, '--b', net(r - 1) if r else 'none', '--pairs', args.pairs)
-        if r and r % 5 == 0:
+        if args.table:  # the first net is the yardstick; about as many games for every number of players
+            for n in (2, 3, 4, 5):
+                for other in sorted({0, r - 1}):
+                    print(f'-- {n} players, w{r} against w{other} in all other seats', flush=True)
+                    run(*test, '--players', n, '--b', net(other), '--pairs', args.pairs * 2 // n)
+        else:
+            run(*test, '--b', net(r - 1) if r else 'none', '--pairs', args.pairs)
+        if not args.table and r and r % 5 == 0:
             print(f'-- against w{r - 5}', flush=True)
             text = subprocess.run([str(c) for c in test + ['--b', net(r - 5), '--pairs', args.big]], check=True, stdout=subprocess.PIPE, text=True).stdout
             print(text, flush=True)

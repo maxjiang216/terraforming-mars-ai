@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turns a two-player net into one for 2 to 5 players (build/table): widen.py w27.bin OUT.bin
+"""Turns a two-player net into one for 2 to 5 players (build/table): widen.py w27.bin OUT.bin, or model27.pt OUT.pt
 
 Every opponent starts as a copy of the one opponent the net knows. src/duel_play.cpp divides the inputs on their
 strength by their number, so two-player games come out the same. Inputs the old net did not have start at zero.
@@ -24,6 +24,12 @@ def mapping():
 
 def main():
     source, target = sys.argv[1:]
+    if source.endswith('.pt'):
+        import torch
+        net, at = torch.load(source, weights_only=True, map_location='cpu'), torch.from_numpy(mapping())
+        assert len(net['body1']) == 1613, 'not a two-player net'
+        net['body1'] = torch.where(at[:, None] >= 0, net['body1'][at], 0)
+        return torch.save(net, target)
     data = open(source, 'rb').read()
     kind, inputs, hidden, outputs = struct.unpack('<4i', data[:16])
     assert (kind, inputs) == (-5, 1613), 'not a two-player net'

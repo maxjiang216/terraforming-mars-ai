@@ -6,6 +6,7 @@
 //   duel show --a W --b W --seed S             one game in words
 //   duel replay --a W --b W --out FILE [--games N] games with all scores, for viewer/duel.html
 //   duel advise --weights W                   answers questions on stdin for web/duel.html, see duel_advisor.hpp
+//   With more than two players (build/table): --players N; selfplay --players 0 plays 2 to 5 in turn.
 //   duel test [--weights W]                    checks of the inputs, the filter and the net
 #include <immintrin.h>
 
@@ -704,25 +705,33 @@ struct Chooser {
 // Extra targets for training (train/duel_net.py, --aux), in a file beside the games.
 constexpr int kAhead = 3, kFuture = 14;  // generations; production and TR of both sides
 struct Snapshot {
-    std::array<std::array<float, kFuture / 2>, 2> side{};
+    std::array<std::array<float, kFuture / 2>, kSeats> side{};
     explicit Snapshot(const Duel& d) {
-        for (int q = 0; q < 2; ++q) { for (int r = 0; r < kResources; ++r) side[q][r] = d.p[q].prod[r]; side[q][kResources] = d.p[q].tr; }
+        for (int q = 0; q < d.n(); ++q) { for (int r = 0; r < kResources; ++r) side[q][r] = d.p[q].prod[r]; side[q][kResources] = d.p[q].tr; }
     }
 };
+// With more than two players "theirs" is the best of the others, but on the map any of them.
 // A finished game as player q sees it: point parts, awards and milestones (ours, then theirs), each award funded or not:
 // 2 we are ahead, 1 level, 0 behind, and by how much (user's idea: what is worth funding); what is on each space
 // (0 nothing, 1 ocean, 2 3 greenery, 4 5 city, 6 7 special; ours, theirs), points of the city there (theirs negative), cards q played.
 constexpr int kEndSize = 12 + 10 + 10 + 10 + 2 * kSpaces + kMaxCards;
 void end_targets(const Duel& d, int q, std::vector<int8_t>& out) {
     const size_t from = out.size();
-    for (int s : {q, 1 - q}) for (int v : point_parts(d, s)) out.push_back(static_cast<int8_t>(std::min(v, 127)));
-    for (int s : {q, 1 - q}) for (int k = 0; k < 5; ++k) out.push_back(d.award[k] && award_standing(d, s, k) >= award_standing(d, 1 - s, k));
-    for (int s : {q, 1 - q}) for (int k = 0; k < 5; ++k) out.push_back(d.milestone[k] == s + 1);
+    const int best = rival(d, q);
+    for (int s : {q, best}) for (int v : point_parts(d, s)) out.push_back(static_cast<int8_t>(std::min(v, 127)));
+    for (int s : {q, best}) for (int k = 0; k < 5; ++k) out.push_back(d.award[k] && award_points(d, s, k) == 5);
+    for (int s : {q, best}) for (int k = 0; k < 5; ++k) out.push_back(d.milestone[k] == s + 1);
     std::array<int, 5> lead;
-    for (int k = 0; k < 5; ++k) lead[k] = award_standing(d, q, k) - award_standing(d, 1 - q, k);
+    for (int k = 0; k < 5; ++k) {
+        int most = -1000;
+        for (int s = 0; s < d.n(); ++s) if (s != q) most = std::max(most, award_standing(d, s, k));
+        lead[k] = award_standing(d, q, k) - most;
+    }
     for (int v : lead) out.push_back(static_cast<int8_t>((v > 0) - (v < 0) + 1));
     for (int v : lead) out.push_back(static_cast<int8_t>(std::clamp(v, -127, 127)));
-    const Side &m = d.p[q], &o = d.p[1 - q];
+    const Side& m = d.p[q];
+    Side o;  // the tiles of all others
+    for (int s = 0; s < d.n(); ++s) if (s != q) o.green |= d.p[s].green, o.city |= d.p[s].city, o.special |= d.p[s].special;
     const Mask green = m.green | o.green;
     for (int i = 0; i < kSpaces; ++i) {
         int kind = d.ocean >> i & 1, k = 2;
@@ -1072,34 +1081,39 @@ int selfplay(const Options& o) {
     std::mutex lock;
     std::vector<int64_t> end;
     std::vector<int32_t> game_of;
-    std::vector<float> win, margin, left, final_win, final_margin;
+    std::vector<float> win, margins, left, final_win, final_margin;
     std::vector<uint8_t> mode;
     std::vector<int16_t> at;
     std::vector<uint16_t> value;
     std::vector<uint8_t> player;
     std::vector<uint16_t> future;                                 // a row each
-    std::vector<int8_t> ends(size_t(o.games) * 2 * kEndSize);  // game, player
-    std::array<std::atomic<long>, 2> games{}, generations{}, points_sum{}, first_wins{};
+    std::vector<int8_t> ends(size_t(o.games) * kSeats * kEndSize);  // game, player
+    std::array<std::atomic<long>, 2 * (kSeats + 1)> games{}, generations{}, points_sum{}, first_wins{};  // mode + 2 * players
     std::atomic<long> positions{0}, turns{0}, cut{0}, capped{0}, decisions{0};
     const Brain mine{net.get(), o.bonus, o.noise, o.random, o.any_corp, o.limit, o.sets};
     parallel(o.games, o.threads, [&](int g, int) {
         std::mt19937_64 rng((o.seed + g) * 0x9E3779B97F4A7C15ull + 99);
-        Chooser a{mine, nullptr, std::mt19937_64(rng()), 0, 0, 0, {}, {}}, b{mine, nullptr, std::mt19937_64(rng()), 0, 0, 0, {}, {}};
+        const int n = o.players ? o.players : 2 + g / 2 % (kSeats - 1);
+        std::vector<Chooser> choosers;
+        for (int q = 0; q < n; ++q) choosers.push_back({mine, nullptr, std::mt19937_64(rng()), 0, 0, 0, {}, {}});
         const bool corporate = o.corporate < 0 ? g & 1 : o.corporate;
         int stranger = -1;
         if (!old.empty() && std::uniform_real_distribution<>()(rng) < o.pool_share) {
-            stranger = static_cast<int>(rng() % 2);
-            (stranger ? b : a).brain.net = old[rng() % old.size()].get();
+            stranger = static_cast<int>(rng() % n);
+            choosers[stranger].brain.net = old[rng() % old.size()].get();
         }
         Seats who{};
-        who[0] = &a, who[1] = &b;
-        Played p = game(o.seed + g, corporate, who, o.keep, &rng);
-        ++games[corporate], generations[corporate] += p.end.generation - 1, points_sum[corporate] += points(p.end, 0) + points(p.end, 1);
-        first_wins[corporate] += result(p.end, 0) > 0.5;
-        capped += !p.end.terraformed(), positions += a.positions + b.positions, turns += a.turns + b.turns, cut += a.cut + b.cut, decisions += static_cast<long>(p.records.size());
+        for (int q = 0; q < n; ++q) who[q] = &choosers[q];
+        Played p = game(o.seed + g, corporate, who, o.keep * 2 / n, &rng, n);  // as many positions from every number of players
+        const int kind = corporate + 2 * n;
+        ++games[kind], generations[kind] += p.end.generation - 1;
+        for (int q = 0; q < n; ++q) points_sum[kind] += points(p.end, q);
+        first_wins[kind] += result(p.end, 0) > 0.5;
+        capped += !p.end.terraformed(), decisions += static_cast<long>(p.records.size());
+        for (const Chooser& c : choosers) positions += c.positions, turns += c.turns, cut += c.cut;
         // Targets from the end backwards: lambda 1 is the final result alone.
-        std::array<std::array<float, 2>, 2> later;
-        for (int q = 0; q < 2; ++q) later[q] = {static_cast<float>(result(p.end, q)), static_cast<float>(points(p.end, q) - points(p.end, 1 - q))};
+        std::array<std::array<float, 2>, kSeats> later{};
+        for (int q = 0; q < n; ++q) later[q] = {static_cast<float>(result(p.end, q)), static_cast<float>(margin(p.end, q))};
         const auto last = later;
         std::vector<std::array<float, 2>> target(p.records.size());
         const float l = static_cast<float>(o.lambda);
@@ -1110,8 +1124,9 @@ int selfplay(const Options& o) {
             next = {l * next[0] + (1 - l) * r.guess.win, l * next[1] + (1 - l) * r.guess.margin};
         }
         std::vector<int8_t> seen;
-        for (int q = 0; q < 2; ++q) end_targets(p.end, q, seen);
-        std::copy(seen.begin(), seen.end(), ends.begin() + static_cast<long>(size_t(g) * 2 * kEndSize));
+        std::array<int, kSeats> best{};
+        for (int q = 0; q < n; ++q) end_targets(p.end, q, seen), best[q] = rival(p.end, q);
+        std::copy(seen.begin(), seen.end(), ends.begin() + static_cast<long>(size_t(g) * kSeats * kEndSize));
         const Snapshot final(p.end);
         std::lock_guard<std::mutex> hold(lock);
         for (size_t i = 0; i < p.records.size(); ++i) {
@@ -1119,12 +1134,12 @@ int selfplay(const Options& o) {
             if (r.at.empty() || r.player == stranger) continue;  // an old net's choices are not learned from
             at.insert(at.end(), r.at.begin(), r.at.end()), value.insert(value.end(), r.value.begin(), r.value.end());
             end.push_back(static_cast<int64_t>(at.size())), game_of.push_back(g);
-            win.push_back(target[i][0]), margin.push_back(target[i][1]), left.push_back(static_cast<float>(p.end.generation - r.generation));
+            win.push_back(target[i][0]), margins.push_back(target[i][1]), left.push_back(static_cast<float>(p.end.generation - r.generation));
             final_win.push_back(last[r.player][0]), final_margin.push_back(last[r.player][1]), mode.push_back(corporate);
             player.push_back(r.player);
             const size_t ahead = size_t(r.generation) - 1 + kAhead;
             const Snapshot& then = ahead < p.starts.size() ? p.starts[ahead] : final;
-            for (int q : {int(r.player), 1 - r.player}) for (float v : then.side[q]) future.push_back(_cvtss_sh(v, 0));
+            for (int q : {int(r.player), best[r.player]}) for (float v : then.side[q]) future.push_back(_cvtss_sh(v, 0));
         }
     });
     {  // first the extra targets, so that games are never there without them
@@ -1141,12 +1156,12 @@ int selfplay(const Options& o) {
     const int64_t head[] = {static_cast<int64_t>(end.size()), static_cast<int64_t>(at.size()), input_count()};
     f.write(reinterpret_cast<const char*>(head), sizeof head);
     auto write = [&](const auto& v) { f.write(reinterpret_cast<const char*>(v.data()), static_cast<std::streamsize>(v.size() * sizeof v[0])); };
-    write(end), write(game_of), write(win), write(margin), write(left), write(final_win), write(final_margin), write(mode), write(at), write(value);
+    write(end), write(game_of), write(win), write(margins), write(left), write(final_win), write(final_margin), write(mode), write(at), write(value);
     f.close();
     if (!f || std::rename((o.out + ".tmp").c_str(), o.out.c_str())) return std::fprintf(stderr, "cannot write %s\n", o.out.c_str()), 1;
-    for (int m = 0; m < 2; ++m) if (games[m])
-        std::printf("selfplay %s: %ld games, %.1f generations, %.1f points a player, first player wins %.1f%%\n", m ? "corporate" : "base", games[m].load(), double(generations[m]) / games[m],
-                    double(points_sum[m]) / 2 / games[m], 100. * first_wins[m] / games[m]);
+    for (size_t m = 0; m < games.size(); ++m) if (games[m])
+        std::printf("selfplay %s: %ld games of %zu, %.1f generations, %.1f points a player, first player wins %.1f%%\n", m % 2 ? "corporate" : "base", games[m].load(), m / 2, double(generations[m]) / games[m],
+                    double(points_sum[m]) / (m / 2) / games[m], 100. * first_wins[m] / games[m]);
     std::printf("  %zu positions saved of %ld decisions, %.0f scored a game, %.0f a turn, %.1f%% of turns cut, %ld games stopped at the limit\n", end.size(), decisions.load(), double(positions) / o.games,
                 double(positions) / turns, 100. * cut / turns, capped.load());
     report(net.get());
@@ -1432,8 +1447,7 @@ int main(int argc, char** argv) {
     }
     const std::string mode = argv[1];
     if ((mode == "selfplay" || mode == "replay") && o.out.empty()) return std::fprintf(stderr, "--out is missing\n"), 1;
-    if (o.players < 2 || o.players > kSeats) return std::fprintf(stderr, "built for up to %d players\n", kSeats), 1;
-    if (mode == "selfplay" && o.players != 2) return std::fprintf(stderr, "self-play has two players so far\n"), 1;
+    if (o.players > kSeats || (o.players < 2 && (o.players || mode != "selfplay"))) return std::fprintf(stderr, "built for up to %d players\n", kSeats), 1;
     if (mode == "inputs") return std::printf("%d\n", input_count()), 0;
     return mode == "selfplay" ? selfplay(o) : mode == "match" ? match(o) : mode == "show" ? show(o) : mode == "replay" ? replay(o) : mode == "advise" ? advise(o) : mode == "test" ? test(o) : 1;
 }
