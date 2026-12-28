@@ -9,6 +9,7 @@
 // phase() says what comes next. A step that turns up cards stops at Phase::Reveal.
 #pragma once
 #include <array>
+#include <span>
 #include <bit>
 #include <cstdint>
 #include <cstring>
@@ -75,9 +76,15 @@ enum class Phase : uint8_t { Research, Place, Discard, Reveal, Choose, Act, Over
 enum Milestone { Terraformer, Mayor, Gardener, Builder, Planner };
 enum Award { Landlord, Banker, Scientist, Thermalist, Miner };
 
+// Seats at the table, fixed when built: 2 for two-player games (build/duel), 5 for 2 to 5 players (build/table).
+#ifndef SEATS
+#define SEATS 2
+#endif
+constexpr int kSeats = SEATS;
+
 struct Duel {
-    std::array<Side, 2> p;
-    std::array<Bits, 2> gone;    // cards this player saw go to the discard pile since it was last shuffled
+    std::array<Side, kSeats> p;       // those past n() stay empty
+    std::array<Bits, kSeats> gone;    // cards this player saw go to the discard pile since it was last shuffled
     Bits offer;                  // turned up for the player to move, who may take some
     Mask ocean = 0;
     uint8_t temp = 0, oxygen = 0, oceans = 0, generation = 1;
@@ -86,7 +93,13 @@ struct Duel {
     uint8_t to_buy = 3, over = 0;                            // to_buy: players who have not bought yet, as bits
     uint8_t draw = 0, look = 0, keep = 0, price = 0, search = 0, university = 0;
     std::array<uint8_t, 6> spots{};                          // tiles still to be placed, in order (Spot)
-    std::array<uint8_t, 8> spare{};
+    uint8_t players = 2;
+    std::array<uint8_t, 7> spare{};
+    int n() const { return kSeats == 2 ? 2 : players; }
+    int after(int player) const { return player + 1 == n() ? 0 : player + 1; }  // to the left
+    std::span<Side> sides() { return {p.data(), static_cast<size_t>(n())}; }
+    std::span<const Side> sides() const { return {p.data(), static_cast<size_t>(n())}; }
+    bool others_passed(int me) const { for (int q = 0; q < n(); ++q) if (q != me && !p[q].passed) return false; return true; }
     bool terraformed() const { return temp == kTempSteps && oxygen == kMaxOxygen && oceans == kMaxOceans; }
     int steps_left() const { return (kTempSteps - temp) + (kMaxOxygen - oxygen) + (kMaxOceans - oceans); }
     bool operator==(const Duel&) const = default;
@@ -105,6 +118,7 @@ struct Move {
     uint8_t option = 0;   // of a card or an action
     uint8_t a = kNoCard;  // card that gets the microbes, is copied, or is robbed
     uint8_t b = kNoCard;  // card that gets the animals or other resources
+    uint8_t target = kNoCard;  // with three or more players: whom it hits
     bool operator==(const Move&) const = default;
 };
 
@@ -129,7 +143,10 @@ int funded(const Duel& d);
 // Where they come from: TR, greeneries, cities, cards (and special tiles), milestones, awards.
 std::array<int, 6> point_parts(const Duel& d, int player);
 int points(const Duel& d, int player);  // as if the game ended now (plants stay plants)
-// Of a finished game: points ahead of the other player; money decides ties: result() is 1, 0 or 0.5.
+// The best of the others, by points and then money; and points ahead of them.
+int rival(const Duel& d, int player);
+int margin(const Duel& d, int player);
+// Of a finished game: 1 for the first place, 0 for any other, shared where points and money are the same.
 double result(const Duel& d, int player);
 int cities_in_play(const Duel& d, bool on_mars);
 
@@ -138,19 +155,20 @@ int titanium_value(const Side& s);
 int slack(const Side& s);
 int price(const Side& s, int card);
 bool requirements(const Duel& d, int player, int card, int slack);  // the printed ones
-int plants_removed(int card);  // by the event, from the other player
+int award_points(const Duel& d, int player, int which);  // funded or not: 5 for the first, 2 for the second if there are more than two players
+int plants_removed(int card);  // by the event, from another player
 
 // The deck, which no player sees.
 struct Table {
     std::vector<uint8_t> deck, discard;
     std::mt19937_64 rng;
-    std::array<std::array<uint8_t, 2>, 2> corps;
+    std::array<std::array<uint8_t, 2>, kSeats> corps;
     int shuffles = 0;
     Table(uint64_t seed, bool corporate);
     int next(Duel& d);  // -1: no card left anywhere
 };
 // Before the first generation: nobody has a corporation yet.
-Duel new_duel(bool corporate);
+Duel new_duel(bool corporate, int players = 2);
 void take_corporation(Duel& d, int player, int corp);
 // Research: the player keeps `take` of `offered` for 3 M€ each; the rest is discarded.
 void buy(Duel& d, int player, const Bits& offered, const Bits& take);

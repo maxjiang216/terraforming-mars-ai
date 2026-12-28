@@ -21,6 +21,15 @@ Another phone game with the new net is the best outside test. The two-player wor
   Against the hand-made score 48.8% +- 2.2 base, 49.8% +- 2.4 Corporate Era (400 games each); against w3 10.3% +- 1.7 and 14.7% +- 1.9 (300 each). It plays 14 to 16 cards, no more than w3.
 - CFR (user's question): not now. The fault is wrong values, not being exploited through hidden cards. Worth trying from it: targets with less luck in them (lower `--decay`), a softer choice in self-play.
 
+**Three to five players (started 2026-12-28; the user finds two-player play good enough for now)**
+- Decided by the user: aim for first place only, 100 x P(first) + margin over (or under) the best opponent. Placing does not count. The margin also keeps play sensible when there is no chance left.
+- Same source, seats fixed when built: `build/duel` (2, unchanged, the adviser uses it) and `build/table` (`-DSEATS=5`, `--players 2..5`). Two-player games come out alike in both builds of the engine, and net play of `build/duel` is byte-identical to before.
+- Rules added: second place in awards (2 points, none after a tie for first), turn order past those who passed, first player moves on a seat, a move for each player an attack can hit (`Move::target`; also Flooding), effects that count all others. Tests: `build/test_table GAMES SEED PLAYERS`.
+- Net: 3469 inputs, a block for each opponent in turn order, their strength divided by the number of opponents, tiles not divided. `train/widen.py` makes it from a two-player net: `data/table/start.bin` from w27.
+- `start.bin` without any training, one seat against the hand-made score in all others, 240 games a mode, base / Corporate Era: 3 players 99.6% / 99.6% (even is 33%), 4 players 96.7% / 96.3% (25%), 5 players 94.6% / 90.0% (20%).
+- With this net in every seat it is too hopeful: halfway it says 42-44%, 40-43%, 36-40% for 3, 4, 5 players, where the truth is 33%, 25%, 20%; late in the game it is right. Games last 9.0 / 11.8, 7.6 / 10.3, 6.7 / 9.2 generations.
+- Next: self-play and the extra targets for more than two players (`selfplay` and `train/duel_net.py` still have two), then a short pilot. Then the adviser page. No long run without the user's yes.
+
 **Phone game of 2026-12-28 with w27** (base, Inventrix against ThorGate, won 118:77, `data/duel_live/b92e7b5204.txt`)
 - Fixed: Search For Life can be entered without the card, which the phone does not show (event `searched HIT`).
 - Fixed (flag 3, a free point not taken): in the last generation with the other player passed, passing had its exact score but a turn of two actions only the net's guess, too low. Now such a turn is worth at least what passing after it gives (`Chooser::floor`). Of equal endings the one with more M€ is preferred, so left-over cards are sold.

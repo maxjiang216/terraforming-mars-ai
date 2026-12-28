@@ -130,6 +130,13 @@ DUEL_SRC := src/duel.cpp $(CARD_SRC)
 DUEL_DEPS := src/duel.hpp src/card_sets.hpp $(DUEL_SRC) $(CARD_DEPS)
 build/test_duel: tests/test_duel.cpp $(DUEL_DEPS) | build
 	$(CXX) $(CXXFLAGS) -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_duel.cpp $(DUEL_SRC)
+# The same for up to five players: SEATS=5. Two-player games come out alike in both.
+build/test_table: tests/test_duel.cpp $(DUEL_DEPS) | build
+	$(CXX) $(CXXFLAGS) -DSEATS=5 -g -fsanitize=undefined -D_GLIBCXX_ASSERTIONS -fno-sanitize-recover -o $@ tests/test_duel.cpp $(DUEL_SRC)
+build/table: src/duel_play.cpp src/duel_advisor.hpp src/duel_solo.hpp src/duel_net.hpp build/duel_net.o $(DUEL_DEPS)
+	$(CXX) $(CXXFLAGS) -DSEATS=5 -march=native -ffast-math -pthread -flto=4 -DWITH_GPU -o $@ src/duel_play.cpp build/duel_net.o $(DUEL_SRC) \
+	  -L$(TORCH)/torch/lib -Wl,--no-as-needed -ltorch -ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -Wl,--as-needed -ldl \
+	  -Wl,-rpath,$(TORCH)/torch/lib -Wl,-rpath,$(TORCH)/nvidia/cu13/lib -Wl,--allow-shlib-undefined
 build/duel_cpu: src/duel_play.cpp src/duel_advisor.hpp src/duel_solo.hpp $(DUEL_DEPS) | build
 	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/duel_play.cpp $(DUEL_SRC)
 build/duel_net.o: src/duel_net.cpp src/duel_net.hpp | build

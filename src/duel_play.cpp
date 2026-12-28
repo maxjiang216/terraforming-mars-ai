@@ -41,7 +41,7 @@ constexpr float kMarginScale = 20, kLeftScale = 10;  // real value = output * sc
 // ---------------------------------------------------------------- inputs
 
 struct Sparse {
-    static constexpr int kMost = 1700;  // more than there are inputs
+    static constexpr int kMost = kSeats == 2 ? 1700 : 3600;  // more than there are inputs
     int count = 0;
     std::array<int32_t, kMost> at;
     std::array<float, kMost> value;
@@ -65,13 +65,19 @@ const CardKinds& kinds() {
 }
 
 Bits unseen_cards(const Duel& d, int me) {
-    const Side &mine = d.p[me], &other = d.p[1 - me];
-    const Bits seen = mine.hand | mine.played | mine.events | other.played | other.events | d.gone[me];
+    Bits seen = d.p[me].hand | d.gone[me];
+    for (const Side& s : d.sides()) seen = seen | s.played | s.events;
     return (d.corporate ? all_cards() : base_cards()).minus(seen);
 }
 
+// More than two seats: a block of inputs for each opponent, in turn order, empty where nobody sits, then some
+// that only matter with several opponents. Their strength is divided by the number of opponents, so that a
+// two-player net can be taken over (train/widen.py); tiles are not, the map being shared by all.
+constexpr int kSideNumbers = 54, kExtra = kSeats == 2 ? 0 : 86;
+float share(const Duel& d, int seat) { return seat ? 1.f / (d.n() - 1) : 1.f; }
+
 struct Prefix {
-    static constexpr int size = 272;
+    static constexpr int size = 272 + (kSeats - 2) * kSideNumbers + kExtra;
     alignas(32) float value[size]{};
     Bits unseen;
     void add(int i, float v) { value[i] = v; }
@@ -82,7 +88,8 @@ struct Prefix {
 // ends just before the first card bit. Everything after it is a bit set or counter.
 template <class Row>
 int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
-    const Side &mine = d.p[me], &other = d.p[1 - me];
+    const int best = rival(d, me);
+    const Side &mine = d.p[me], &other = d.p[best];  // the strongest of the others
     int i = 0;
     auto num = [&](float v) { x.add(i++, v); };
     auto one = [&](int at, int size) { if (at >= 0 && at < size) x.add(i + at, 1); i += size; };
@@ -91,10 +98,10 @@ int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
     one(d.generation, 20), one(d.temp, 20), one(d.oxygen, 15), one(d.oceans, 10);
     const bool act = d.turn == me;
     num(act), num(act && d.left == 2), num(act && d.left == 1), num(act && d.left == 0), num(d.starter == me);
-    num(d.to_buy >> me & 1), num(d.to_buy >> (1 - me) & 1);
+    num(d.to_buy >> me & 1), num((d.to_buy & ~(1 << me)) != 0);
     num(act ? d.draw / 3.f : 0), num(act && d.price ? d.look / 1.f : 0), num(act && !d.price ? d.look / 4.f : 0), num(act && d.search);
     num(act ? 0 : (d.draw + d.look) / 3.f);
-    const int mine_now = points(d, me), other_now = points(d, 1 - me);
+    const int mine_now = points(d, me), other_now = points(d, best);
     num((mine_now - other_now) / 20.f), num(mine_now / 60.f), num(other_now / 60.f);
     const int money_diff = mine.stock[MC] - other.stock[MC];
     num(std::clamp(money_diff / 50.f, -2.f, 2.f));
@@ -104,11 +111,13 @@ int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
     for (int k = 0; k < 5; ++k) {
         const bool open = !d.milestone[k] && n_claimed < 3;
         const float goal = static_cast<float>(milestone_goal(k));
-        const int a = milestone_progress(d, me, k), b = milestone_progress(d, 1 - me, k);
-        num(d.milestone[k] == me + 1), num(d.milestone[k] == 2 - me);
+        const int a = milestone_progress(d, me, k);
+        int b = 0, most = -1000;  // of the others
+        for (int q = d.after(me); q != me; q = d.after(q)) b = std::max(b, milestone_progress(d, q, k)), most = std::max(most, award_standing(d, q, k));
+        num(d.milestone[k] == me + 1), num(d.milestone[k] && d.milestone[k] != me + 1);
         num(open ? std::min(1.f, a / goal) : 0), num(open ? std::min(1.f, b / goal) : 0), num(open && a >= goal), num(open && b >= goal);
         const bool on = d.award[k], may = !on && n_funded < 3;
-        const int lead = award_standing(d, me, k) - award_standing(d, 1 - me, k);
+        const int lead = award_standing(d, me, k) - most;
         const float by = std::clamp(lead / (k == Thermalist || k == Miner || k == Banker ? 10.f : 4.f), -1.5f, 1.5f);
         num(on), num(on ? by : 0), num(on && lead > 0), num(on && lead < 0), num(may ? by : 0);
     }
@@ -122,7 +131,14 @@ int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
         for (int t = 0; t < kTags; ++t) num((unseen & k.tag[t]).count() / 30.f);
     }
     const Mask land = spaces(d, me, Spot::Land);
-    for (const Side* s : {&mine, &other}) {
+    Mask green = 0;
+    for (const Side& s : d.sides()) green |= s.green;
+    for (int seat = 0; seat < kSeats; ++seat) {
+        if (seat >= d.n()) { i += kSideNumbers; continue; }
+        const Side* s = &d.p[(me + seat) % d.n()];
+        const float part = share(d, seat);
+        auto num = [&](float v) { x.add(i++, v * part); };
+        auto one = [&](int at, int size) { if (at >= 0 && at < size) x.add(i + at, part); i += size; };
         const float scale[] = {50, 10, 10, 10, 8, 16}, made[] = {20, 5, 5, 8, 8, 10};
         for (int r = 0; r < kResources; ++r) num(s->stock[r] / scale[r]);
         for (int r = 0; r < kResources; ++r) num(s->prod[r] / made[r]);
@@ -133,7 +149,6 @@ int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
         num(std::popcount(s->green) / 8.f), num(s->n_cities() / 4.f), num(std::popcount(s->special) / 4.f);
         num(s->passed), num(s->tr_raised), num(s->corp_used), num(s->indentured), num(s->special_design), num(s->first_action);
         num((steel_value(*s) - 2) / 2.f), num((titanium_value(*s) - 3) / 2.f), num(slack(*s) / 4.f);
-        const Mask green = mine.green | other.green;
         int beside = 0;
         Mask room = 0;
         for (Mask m = s->city; m; m &= m - 1) beside += std::popcount(board()[std::countr_zero(m)].neighbours & green), room |= board()[std::countr_zero(m)].neighbours;
@@ -151,38 +166,61 @@ int numbers(const Duel& d, int me, Row& x, const Prefix* reuse = nullptr) {
         else soon += requirements(d, me, c, give + 2);
     });
     num(now / 10.f), num(soon / 10.f), num(late / 10.f), num(cost / 100.f);
+    if constexpr (kSeats > 2) {
+        one(d.n() - 2, 4);
+        for (int k = 0; k < 5; ++k) {  // what each award gives us, and would give
+            const float vp = award_points(d, me, k) / 5.f;
+            num(d.award[k] ? vp : 0), num(!d.award[k] && n_funded < 3 ? vp : 0);
+        }
+        for (int seat = 1; seat < kSeats; ++seat) {
+            if (seat >= d.n()) { i += 18; continue; }
+            const int q = (me + seat) % d.n();
+            num(d.turn == q), num(d.starter == q), num((mine_now - points(d, q)) / 20.f);
+            for (int k = 0; k < 5; ++k) num(d.milestone[k] == q + 1);
+            for (int k = 0; k < 5; ++k) num(!d.milestone[k] && n_claimed < 3 ? std::min(1.f, milestone_progress(d, q, k) / static_cast<float>(milestone_goal(k))) : 0);
+            for (int k = 0; k < 5; ++k)
+                num(d.award[k] || n_funded < 3 ? std::clamp((award_standing(d, me, k) - award_standing(d, q, k)) / (k == Thermalist || k == Miner || k == Banker ? 10.f : 4.f), -1.5f, 1.5f) : 0);
+        }
+    }
     return i;
 }
 
 // Visit just the differing bits, in input order. An empty reference yields a full row.
 template <class Emit>
 int card_and_map_inputs(int i, const Duel& d, const Duel& root, int me, Emit emit) {
+    float part = 1;
     auto bits = [&](const Bits& now, const Bits& old) {
         for (int k = 0; k < 4; ++k)
             for (uint64_t m = now.w[k] ^ old.w[k]; m; m &= m - 1) {
                 const int c = k * 64 + std::countr_zero(m);
-                emit(i + c, now[c], old[c]);
+                emit(i + c, now[c] * part, old[c] * part);
             }
         i += kMaxCards;
     };
     auto layer = [&](Mask now, Mask old, int width) {
         for (Mask m = now ^ old; m; m &= m - 1) {
             const int k = std::countr_zero(m);
-            emit(i + k, now >> k & 1, old >> k & 1);
+            emit(i + k, static_cast<float>(now >> k & 1) * part, static_cast<float>(old >> k & 1) * part);
         }
         i += width;
     };
     bits(d.p[me].hand, root.p[me].hand);
-    for (int q : {me, 1 - me}) {
+    for (int seat = 0; seat < kSeats; ++seat) {
+        if (seat >= d.n()) { i += kMaxCards + kHolders + kActionCards; continue; }
+        const int q = (me + seat) % d.n();
         const Side &s = d.p[q], &r = root.p[q];
+        part = share(d, seat);
         bits(s.played, r.played);
         if (s.counter != r.counter)
             for (int h = 0; h < kHolders; ++h)
-                if (s.counter[h] != r.counter[h]) emit(i + h, s.counter[h] / 4.f, r.counter[h] / 4.f);
+                if (s.counter[h] != r.counter[h]) emit(i + h, s.counter[h] / 4.f * part, r.counter[h] / 4.f * part);
         i += kHolders;
         layer(s.acted, r.acted, kActionCards);
     }
-    for (int q : {me, 1 - me}) {
+    part = 1;
+    for (int seat = 0; seat < kSeats; ++seat) {
+        if (seat >= d.n()) { i += 4 * kSpaces; continue; }
+        const int q = (me + seat) % d.n();
         const Side &s = d.p[q], &r = root.p[q];
         layer(s.green, r.green, kSpaces), layer(s.city, r.city, kSpaces);
         layer(s.special, r.special, kSpaces), layer(s.claim, r.claim, kSpaces);
@@ -255,14 +293,14 @@ bool same_differences(const Sparse& base, const Sparse& row, const DuelRequest& 
 int hand_input() {
     static const int n = [] {
         Sparse x;
-        return numbers(new_duel(true), 0, x);
+        return numbers(new_duel(true, kSeats), 0, x);
     }();
     return n;
 }
 int input_count() {
     static const int n = [] {
         Sparse x;
-        const int all = inputs(new_duel(true), 0, x);
+        const int all = inputs(new_duel(true, kSeats), 0, x);
         if (hand_input() != Prefix::size || all >= Sparse::kMost) std::abort();
         return all;
     }();
@@ -326,7 +364,9 @@ Value rough(const Duel& d, int me) {
         for (int slot = 0; slot < kActionCards && action_card(slot) >= 0; ++slot) money += s.played[action_card(slot)] ? 2 * left : 0;
         return points(d, q) + money / 7;
     };
-    const float margin = worth(me) - worth(1 - me);
+    float most = -1e9f;
+    for (int q = d.after(me); q != me; q = d.after(q)) most = std::max(most, worth(q));
+    const float margin = worth(me) - most;
     return {1 / (1 + std::exp(-margin / 10)), margin, left};
 }
 
@@ -335,7 +375,7 @@ Value rough(const Duel& d, int me) {
 // ---------------------------------------------------------------- choosing
 
 struct Options {
-    int games = 1000, pairs = 500, threads = 128, limit = 3000, sets = 5, corporate = -1, gpu = 1, finish_a = 1, limit_b = 0, sets_b = 0;
+    int games = 1000, pairs = 500, threads = 128, limit = 3000, sets = 5, corporate = -1, gpu = 1, finish_a = 1, limit_b = 0, sets_b = 0, players = 2;
     uint64_t seed = 1;
     double bonus = 100, noise = 0, random = 0, any_corp = 0, keep = 0.2, lambda = 1, pool_share = 0.2;
     double bonus_a = -1, bonus_b = -1;
@@ -385,7 +425,7 @@ void amounts(Side& s, int16_t* to, bool take) {
 }
 bool no_worse(const Duel& a, const Duel& b, int me) {  // a dominates b, the rest being equal
     std::array<int16_t, kAmounts> x, y;
-    for (int q = 0; q < 2; ++q) {
+    for (int q = 0; q < a.n(); ++q) {
         Side s = a.p[q], t = b.p[q];
         amounts(s, x.data(), false), amounts(t, y.data(), false);
         for (int k = 0; k < kAmounts; ++k) if (q == me ? x[k] < y[k] : x[k] > y[k]) return false;
@@ -397,7 +437,7 @@ bool no_worse(const Duel& a, const Duel& b, int me) {  // a dominates b, the res
 uint64_t rest_of(Duel d, int me) {  // everything but the amounts, and whether an event was played or sold
     d.gone[me] = d.gone[me] | d.p[me].events, d.p[me].events = {};
     std::array<int16_t, kAmounts> x;
-    amounts(d.p[0], x.data(), true), amounts(d.p[1], x.data(), true);
+    for (Side& s : d.sides()) amounts(s, x.data(), true);
     return hash_of(d);
 }
 void drop_dominated(std::vector<Candidate>& all, int me, size_t first = 0) {
@@ -445,16 +485,16 @@ struct Chooser {
 
     // Values on the scale of the score: bonus * P(win) + margin; exact once the game is over.
     double score(const Value& v) const { return brain.bonus * v.win + v.margin; }
-    Value exact(const Duel& d, int me) const { return {static_cast<float>(result(d, me)), static_cast<float>(points(d, me) - points(d, 1 - me)), 0}; }
+    Value exact(const Duel& d, int me) const { return {static_cast<float>(result(d, me)), static_cast<float>(margin(d, me)), 0}; }
     // M€ break a tie of points, so of two equal endings the richer one is better. Too small to outweigh a point.
     double score(const Value& v, const Duel& d, int me) const {
-        return score(v) + (d.over ? 1e-4 * std::clamp(d.p[me].stock[MC] - d.p[1 - me].stock[MC], -1000, 1000) : 0);
+        return score(v) + (d.over ? 1e-4 * std::clamp(d.p[me].stock[MC] - d.p[rival(d, me)].stock[MC], -1000, 1000) : 0);
     }
-    // In the last generation, once the other player has passed, we may pass after this turn too: what that gives is known
+    // In the last generation, once all others have passed, we may pass after this turn too: what that gives is known
     // exactly, and the position is worth at least as much. We are asked again before passing, so more can still be done.
     double floor(Value& v, const Duel& d, int me) const {
         const double s = score(v, d, me);
-        if (!brain.finish || d.over || !d.terraformed() || d.turn != me || !d.p[1 - me].passed || d.to_buy || phase(d) != Phase::Act || d.p[me].first_action) return s;
+        if (!brain.finish || d.over || !d.terraformed() || d.turn != me || !d.others_passed(me) || d.to_buy || phase(d) != Phase::Act || d.p[me].first_action) return s;
         Duel e = d;
         duel::play(e, {Kind::Pass});
         if (!e.over) return s;
@@ -504,12 +544,12 @@ struct Chooser {
         }
     }
 
-    // Ends the turn. If the other player has passed we would only move again, so stopping then means that the
+    // Ends the turn. If all others have passed we would only move again, so stopping then means that the
     // generation is over for us: anything else we want could have been the second action.
     void stop(Candidate& c) const {
         const int me = c.d.turn;
         c.path[c.steps++] = {Kind::EndTurn}, duel::play(c.d, {Kind::EndTurn});
-        if (brain.finish && c.d.turn == me && c.d.p[1 - me].passed) c.path[c.steps++] = {Kind::Pass}, duel::play(c.d, {Kind::Pass});
+        if (brain.finish && c.d.turn == me && c.d.others_passed(me)) c.path[c.steps++] = {Kind::Pass}, duel::play(c.d, {Kind::Pass});
     }
 
     // Adds the position after each whole action from `from` (its tiles and discards settled) to `out`.
@@ -694,12 +734,13 @@ void end_targets(const Duel& d, int q, std::vector<int8_t>& out) {
     if (out.size() - from != kEndSize) std::abort();
 }
 
+using Seats = std::array<Chooser*, kSeats>;  // who plays which seat
 struct Played {
     Duel end;
     std::vector<Snapshot> starts;  // of each generation, after production
     std::vector<Record> records;
-    std::array<int, 2> bought{}, sold{};
-    std::array<int, 2> corp{};
+    std::array<int, kSeats> bought{}, sold{};
+    std::array<int, kSeats> corp{};
 };
 
 // One game as a line of JSON for viewer/duel.html: every choice with its scores, and the position after it.
@@ -763,7 +804,7 @@ struct Story {
         tiles("ocean", d.ocean), text += ',';
         list("milestone", d.milestone, [&](int v) { add("%d", v); }), text += ',';
         list("award", d.award, [&](int v) { add("%d", v); }), text += ",\"p\":[";
-        for (int q = 0; q < 2; ++q) {
+        for (int q = 0; q < d.n(); ++q) {
             const Side& s = d.p[q];
             add("%s{\"corp\":\"%s\",\"tr\":%d,\"points\":%d,\"passed\":%d,\"off\":%d,", q ? "," : "", s.corp == kNoCorp ? "" : corp_name(static_cast<Corp>(s.corp)), s.tr, points(d, q), s.passed, s.off_cities);
             list("stock", s.stock, [&](int v) { add("%d", v); }), text += ',';
@@ -793,16 +834,20 @@ struct Story {
         }
         text += "],";
     }
-    void raw(const Move& m) { add("[%d,%d,%d,%d,%d]", static_cast<int>(m.kind), m.id, m.option, m.a, m.b); }
+    void raw(const Move& m) {
+        add("[%d,%d,%d,%d,%d", static_cast<int>(m.kind), m.id, m.option, m.a, m.b);
+        if (m.target != kNoCard) add(",%d", m.target);
+        text += ']';
+    }
     void raw(const char* key, const Candidate& c) {
         list(key, std::vector<Move>(c.path.begin(), c.path.begin() + c.steps), [&](const Move& m) { raw(m); });
     }
     // `views`: what each player's net thinks of the position afterwards.
     void open(const char* kind, int me) { add("%s{\"kind\":\"%s\",\"p\":%d,", first ? "" : ",\n", kind, me), first = false; }
-    void close(const Duel& d, const std::array<Chooser*, 2>& who) {
-        std::array<Value, 2> v;
+    void close(const Duel& d, const Seats& who) {
+        std::vector<Value> v(d.n());
         std::vector<Value> out;
-        for (int q = 0; q < 2; ++q) who[q]->evaluate(1, [&](int) -> const Duel& { return d; }, d, q, out), v[q] = out[0];
+        for (int q = 0; q < d.n(); ++q) who[q]->evaluate(1, [&](int) -> const Duel& { return d; }, d, q, out), v[q] = out[0];
         list("views", v, [&](const Value& x) { add("[%.4f,%.2f,%.1f]", x.win, x.margin, x.left); });
         text += ',', state(d), text += '}';
     }
@@ -866,10 +911,10 @@ thread_local Story* g_story = nullptr;
 struct Log { bool on = false; } g_log;
 #define SAY(...) do { if (g_log.on) std::printf(__VA_ARGS__); } while (0)
 
-Played game(uint64_t seed, bool corporate, std::array<Chooser*, 2> who, double keep, std::mt19937_64* sample) {
+Played game(uint64_t seed, bool corporate, const Seats& who, double keep, std::mt19937_64* sample, int players = 2) {
     Table t(seed, corporate);
     Played out;
-    Duel d = new_duel(corporate);
+    Duel d = new_duel(corporate, players);
     auto record = [&](const Duel& at, int me, const Value& guess) {
         if (!keep || at.over) return;
         Record r;
@@ -898,14 +943,15 @@ Played game(uint64_t seed, bool corporate, std::array<Chooser*, 2> who, double k
     };
     std::vector<Candidate> list;
     std::vector<Bits> sets;
-    // Both players choose without seeing what the other takes.
+    // The players choose without seeing what the other takes.
     auto research = [&](bool first) {
-        const std::array<Bits, 2> offered{deal(first ? 10 : 4), deal(first ? 10 : 4)};
+        std::array<Bits, kSeats> offered;
+        for (int p = 0; p < players; ++p) offered[p] = deal(first ? 10 : 4);
         const Duel before = d;
-        std::array<Side, 2> side;
-        std::array<Bits, 2> gone;
-        std::array<Trace, 2> trace;
-        for (int p = 0; p < 2; ++p) {
+        std::array<Side, kSeats> side{};
+        std::array<Bits, kSeats> gone{};
+        std::array<Trace, kSeats> trace;
+        for (int p = 0; p < players; ++p) {
             list.clear();
             Chooser& c = *who[p];
             if (g_story) c.trace = &trace[p];
@@ -936,7 +982,7 @@ Played game(uint64_t seed, bool corporate, std::array<Chooser*, 2> who, double k
         }
         d.p = side, d.gone = gone, d.to_buy = 0;
         if (g_story)
-            for (int p = 0; p < 2; ++p) {
+            for (int p = 0; p < players; ++p) {
                 g_story->open(first ? "start" : "buy", p), g_story->cards_of("offered", offered[p]), g_story->text += ',', g_story->cards_of("took", side[p].hand & offered[p]), g_story->text += ',';
                 g_story->options(trace[p], p, &offered[p]), g_story->close(d, who);
             }
@@ -948,7 +994,9 @@ Played game(uint64_t seed, bool corporate, std::array<Chooser*, 2> who, double k
         const int me = d.turn;
         switch (phase(d)) {
             case Phase::Research:
-                SAY("generation %d: temperature %d, oxygen %d, oceans %d, points %d : %d\n", d.generation, -30 + 2 * d.temp, d.oxygen, d.oceans, points(d, 0), points(d, 1));
+                SAY("generation %d: temperature %d, oxygen %d, oceans %d, points", d.generation, -30 + 2 * d.temp, d.oxygen, d.oceans);
+                for (int p = 0; p < players; ++p) SAY("%s %d", p ? " :" : "", points(d, p));
+                SAY("\n");
                 research(false);
                 out.starts.emplace_back(d);
                 break;
@@ -987,7 +1035,8 @@ Played game(uint64_t seed, bool corporate, std::array<Chooser*, 2> who, double k
             }
         }
     }
-    out.end = d, out.corp = {d.p[0].corp, d.p[1].corp};
+    out.end = d;
+    for (int p = 0; p < players; ++p) out.corp[p] = d.p[p].corp;
     return out;
 }
 
@@ -1042,7 +1091,9 @@ int selfplay(const Options& o) {
             stranger = static_cast<int>(rng() % 2);
             (stranger ? b : a).brain.net = old[rng() % old.size()].get();
         }
-        Played p = game(o.seed + g, corporate, {&a, &b}, o.keep, &rng);
+        Seats who{};
+        who[0] = &a, who[1] = &b;
+        Played p = game(o.seed + g, corporate, who, o.keep, &rng);
         ++games[corporate], generations[corporate] += p.end.generation - 1, points_sum[corporate] += points(p.end, 0) + points(p.end, 1);
         first_wins[corporate] += result(p.end, 0) > 0.5;
         capped += !p.end.terraformed(), positions += a.positions + b.positions, turns += a.turns + b.turns, cut += a.cut + b.cut, decisions += static_cast<long>(p.records.size());
@@ -1104,52 +1155,61 @@ int selfplay(const Options& o) {
 
 int match(const Options& o) {
     const auto a = load(o.a, o), b = load(o.b, o);
-    struct Sum { std::mutex lock; double wins = 0, squares = 0, margin = 0, margins = 0; long pairs = 0, generations = 0, seat[2] = {}; std::map<int, std::array<double, 2>> corp; long bought[2] = {}, sold[2] = {}, left[2] = {}, played[2] = {}; };
+    struct Sum { std::mutex lock; double wins = 0, squares = 0, margin = 0, margins = 0; long pairs = 0, generations = 0;
+        double seat[kSeats] = {}; std::map<int, std::array<double, 2>> corp; long bought[2] = {}, sold[2] = {}, left[2] = {}, played[2] = {}, points[2] = {}; };
     std::array<Sum, 2> sums;
     const auto solo_a = load_solo(o.a), solo_b = load_solo(o.b);
     const Brain x{a.get(), o.bonus_a < 0 ? o.bonus : o.bonus_a, 0, 0, 0, o.limit, o.sets, solo_a.get(), o.finish_a != 0}, y{b.get(), o.bonus_b < 0 ? o.bonus : o.bonus_b, 0, 0, 0, o.limit_b ? o.limit_b : o.limit, o.sets_b ? o.sets_b : o.sets, solo_b.get()};
-    const int modes = o.corporate < 0 ? 2 : 1;
-    parallel(o.pairs * modes * 2, o.threads, [&](int k, int) {
-        thread_local std::unordered_map<int, int> unused;
+    const int modes = o.corporate < 0 ? 2 : 1, n_seats = o.players;
+    if (n_seats > 2 && (solo_a || solo_b)) return std::fprintf(stderr, "the solo net plays two-player games only\n"), 1;
+    // A set: the same deck with A in each seat in turn, and B in all others.
+    parallel(o.pairs * modes * n_seats, o.threads, [&](int k, int) {
+        struct Part { int games = 0; double won = 0, by = 0; };
         static std::mutex lock;
-        static std::map<int, std::array<double, 2>> half;  // first game of a pair, until the other is done
-        const int seat = k & 1, corporate = o.corporate < 0 ? k >> 1 & 1 : o.corporate, pair = k / 2 / modes;
+        static std::map<int, Part> half;  // sets not finished yet
+        const int seat = k % n_seats, id = k / n_seats, corporate = o.corporate < 0 ? id & 1 : o.corporate, deck = id / modes;
         Chooser ca{x, nullptr, std::mt19937_64(k), 0, 0, 0, {}, {}}, cb{y, nullptr, std::mt19937_64(k + 1), 0, 0, 0, {}, {}};
-        std::array<Chooser*, 2> who = seat ? std::array{&cb, &ca} : std::array{&ca, &cb};
-        const Played p = game(o.seed + pair, corporate, who, 0, nullptr);  // the same deck for both seats
-        const double won = result(p.end, seat), by = points(p.end, seat) - points(p.end, 1 - seat);
+        Seats who;
+        who.fill(&cb), who[seat] = &ca;
+        const Played p = game(o.seed + deck, corporate, who, 0, nullptr, n_seats);
+        const double won = result(p.end, seat), by = margin(p.end, seat);
         Sum& s = sums[corporate];
         {
             std::lock_guard<std::mutex> hold(s.lock);
-            s.generations += p.end.generation - 1, s.seat[seat] += won > 0.5;
-            for (int q = 0; q < 2; ++q) {
+            s.generations += p.end.generation - 1, s.seat[seat] += won;
+            for (int q = 0; q < n_seats; ++q) {
                 const int side = q == seat ? 0 : 1;
                 s.bought[side] += p.bought[q], s.sold[side] += p.sold[q], s.left[side] += p.end.p[q].hand.count();
-                s.played[side] += p.end.p[q].played.count() + p.end.p[q].events.count();
+                s.played[side] += p.end.p[q].played.count() + p.end.p[q].events.count(), s.points[side] += points(p.end, q);
             }
             auto& c = s.corp[p.corp[seat]];
             c[0] += won, ++c[1];
         }
-        std::array<double, 2> other{-1, 0};
+        Part whole;
         {
             std::lock_guard<std::mutex> hold(lock);
-            const int id = k >> 1;
-            if (const auto at = half.find(id); at != half.end()) other = at->second, half.erase(at);
-            else half[id] = {won, by};
+            Part& at = half[id];
+            ++at.games, at.won += won, at.by += by;
+            if (at.games < n_seats) return;
+            whole = at, half.erase(id);
         }
-        if (other[0] < 0) return;
         std::lock_guard<std::mutex> hold(s.lock);
-        const double w = (won + other[0]) / 2, m = (by + other[1]) / 2;
+        const double w = whole.won / n_seats, m = whole.by / n_seats;
         ++s.pairs, s.wins += w, s.squares += w * w, s.margin += m, s.margins += m * m;
     });
     for (int m = 0; m < 2; ++m) {
         const Sum& s = sums[m];
         if (!s.pairs) continue;
         const double n = static_cast<double>(s.pairs), w = s.wins / n, d = s.margin / n;
-        std::printf("match %s: A wins %.2f%% +- %.2f of %ld games, margin %+.2f +- %.2f, %.1f generations; A first %.1f%%, second %.1f%%\n", m ? "corporate" : "base", 100 * w,
-                    100 * std::sqrt(std::max(0., s.squares / n - w * w) / n), 2 * s.pairs, d, std::sqrt(std::max(0., s.margins / n - d * d) / n), s.generations / n / 2, 100. * s.seat[0] / n, 100. * s.seat[1] / n);
-        for (int side = 0; side < 2; ++side)
-            std::printf("  %c a game: played %.1f, bought %.1f, sold %.1f, left in hand %.1f;", 'A' + side, s.played[side] / n / 2, s.bought[side] / n / 2, s.sold[side] / n / 2, s.left[side] / n / 2);
+        std::printf("match %s: A wins %.2f%% +- %.2f of %ld games", m ? "corporate" : "base", 100 * w, 100 * std::sqrt(std::max(0., s.squares / n - w * w) / n), n_seats * s.pairs);
+        if (n_seats > 2) std::printf(" with %d players (even: %.1f%%)", n_seats, 100. / n_seats);
+        std::printf(", margin %+.2f +- %.2f, %.1f generations; A by seat", d, std::sqrt(std::max(0., s.margins / n - d * d) / n), s.generations / n / n_seats);
+        for (int q = 0; q < n_seats; ++q) std::printf("%s %.1f%%", q ? "," : "", 100. * s.seat[q] / n);
+        std::puts("");
+        for (int side = 0; side < 2; ++side) {
+            const double games = n * n_seats * (side ? n_seats - 1 : 1);
+            std::printf("  %c a game: points %.1f, played %.1f, bought %.1f, sold %.1f, left in hand %.1f;", 'A' + side, s.points[side] / games, s.played[side] / games, s.bought[side] / games, s.sold[side] / games, s.left[side] / games);
+        }
         std::printf("\n  A by corporation:");
         for (const auto& [c, v] : s.corp) std::printf(" %s %.0f%% of %.0f,", corp_name(static_cast<Corp>(c)), 100 * v[0] / v[1], v[1]);
         std::puts("");
@@ -1162,8 +1222,12 @@ int show(const Options& o) {
     const auto a = load(o.a, o), b = load(o.b, o);
     Chooser x{{a.get(), o.bonus, 0, 0, 0, o.limit, o.sets}, nullptr, std::mt19937_64(1), 0, 0, 0, {}, {}}, y{{b.get(), o.bonus, 0, 0, 0, o.limit, o.sets}, nullptr, std::mt19937_64(2), 0, 0, 0, {}, {}};
     g_log.on = true;
-    const Played p = game(o.seed, o.corporate != 0, {&x, &y}, 0, nullptr);
-    std::printf("end: %d : %d after %d generations\n", points(p.end, 0), points(p.end, 1), p.end.generation - 1);
+    Seats who;
+    who.fill(&y), who[0] = &x;
+    const Played p = game(o.seed, o.corporate != 0, who, 0, nullptr, o.players);
+    std::printf("end:");
+    for (int q = 0; q < p.end.n(); ++q) std::printf("%s %d", q ? " :" : "", points(p.end, q));
+    std::printf(" after %d generations\n", p.end.generation - 1);
     return 0;
 }
 
@@ -1177,9 +1241,15 @@ int replay(const Options& o) {
         Story story;
         story.add("{\"seed\":%llu,\"corporate\":%d,\"steps\":[\n", static_cast<unsigned long long>(o.seed + g), mode(g));
         g_story = &story;
-        const Played p = game(o.seed + g, mode(g), {&ca, &cb}, 0, nullptr);
+        Seats who;
+        who.fill(&cb), who[0] = &ca;
+        const Played p = game(o.seed + g, mode(g), who, 0, nullptr, o.players);
         g_story = nullptr;
-        story.add("],\"points\":[%d,%d],\"result\":%.1f,\"generations\":%d}", points(p.end, 0), points(p.end, 1), result(p.end, 0), p.end.generation - 1);
+        story.text += "],";
+        std::vector<int> all;
+        for (int q = 0; q < p.end.n(); ++q) all.push_back(points(p.end, q));
+        story.list("points", all, [&](int v) { story.add("%d", v); });
+        story.add(",\"result\":%.1f,\"generations\":%d}", result(p.end, 0), p.end.generation - 1);
         games[g] = std::move(story.text);
     });
     std::ofstream f(o.out);
@@ -1199,6 +1269,7 @@ int replay(const Options& o) {
     return f ? 0 : (std::fprintf(stderr, "cannot write %s\n", o.out.c_str()), 1);
 }
 
+#if SEATS == 2
 #include "duel_advisor.hpp"
 
 int advise(const Options& o) {
@@ -1207,6 +1278,9 @@ int advise(const Options& o) {
     for (std::string line; std::getline(std::cin, line);) std::cout << a.answer(line) << std::endl;
     return 0;
 }
+#else
+int advise(const Options&) { return std::fprintf(stderr, "the adviser is for two players: build/duel\n"), 1; }
+#endif
 
 int test(const Options& o) {
     const auto net = load(o.weights, o);
@@ -1219,8 +1293,8 @@ int test(const Options& o) {
         Chooser a{brain, nullptr, std::mt19937_64(rng()), 0, 0, 0, {}, {}}, b{brain, nullptr, std::mt19937_64(rng()), 0, 0, 0, {}, {}};
         // Positions of a game: those before each turn, taken again from its start.
         Table t(o.seed + g, g & 1);
-        Duel d = new_duel(g & 1);
-        for (int p = 0; p < 2; ++p) {
+        Duel d = new_duel(g & 1, o.players);
+        for (int p = 0; p < o.players; ++p) {
             Bits offered;
             for (int k = 0; k < 10; ++k) offered.set(t.next(d));
             take_corporation(d, p, t.corps[p][0]);
@@ -1233,7 +1307,7 @@ int test(const Options& o) {
         for (int step = 0; !d.over && step < 400; ++step) {
             check(d);
             if (phase(d) == Phase::Research) {
-                for (int p = 0; p < 2; ++p) {
+                for (int p = 0; p < o.players; ++p) {
                     Bits offered;
                     for (int k = 0; k < 4; ++k) if (const int c = t.next(d); c >= 0) offered.set(c);
                     Bits take;
@@ -1247,16 +1321,20 @@ int test(const Options& o) {
             const int me = d.turn;
             ++positions;
             // 1. The inputs must not change with the cards in the other hand.
-            for (int q = 0; q < 2; ++q) {
+            for (int q = 0; q < o.players; ++q) {
                 Duel e = d;
-                const Bits unseen = (d.corporate ? all_cards() : base_cards()).minus(d.p[q].hand | d.p[q].played | d.p[q].events | d.p[1 - q].played | d.p[1 - q].events | d.gone[q]);
+                const Bits unseen = unseen_cards(d, q);
                 std::vector<int> ids;
                 unseen.each([&](int c) { ids.push_back(c); });
                 std::shuffle(ids.begin(), ids.end(), rng);
-                const int n = d.p[1 - q].hand.count();
-                if (static_cast<int>(ids.size()) < n) fail("fewer unseen cards than the other hand holds");
-                e.p[1 - q].hand = {}, e.gone[1 - q] = {};
-                for (int k = 0; k < n; ++k) e.p[1 - q].hand.set(ids[k]);
+                size_t at = 0;
+                for (int r = 0; r < o.players; ++r) {
+                    if (r == q) continue;
+                    const size_t n = d.p[r].hand.count();
+                    if (ids.size() < at + n) fail("fewer unseen cards than the other hands hold");
+                    e.p[r].hand = {}, e.gone[r] = {};
+                    for (size_t k = 0; k < n; ++k) e.p[r].hand.set(ids[at++]);
+                }
                 inputs(d, q, x), inputs(e, q, y);
                 if (x.count != y.count || !std::equal(x.at.begin(), x.at.begin() + x.count, y.at.begin()) || !std::equal(x.value.begin(), x.value.begin() + x.count, y.value.begin())) fail("inputs depend on the other hand");
                 ++swapped;
@@ -1275,7 +1353,7 @@ int test(const Options& o) {
                     const Bits more = v.p[me].events.minus(u.p[me].events);
                     bool fine = !more.any() || u.p[me].stock[MC] - v.p[me].stock[MC] >= more.count();
                     u.p[me].events = u.p[me].events | more, u.gone[me] = u.gone[me].minus(more);
-                    for (int q = 0; q < 2 && fine; ++q) {
+                    for (int q = 0; q < o.players && fine; ++q) {
                         const int sign = q == me ? 1 : -1;
                         Side &s = u.p[q], &w = v.p[q];
                         for (int r = 0; r < kResources; ++r) fine &= sign * (s.stock[r] - w.stock[r]) >= 0 && sign * (s.prod[r] - w.prod[r]) >= 0;
@@ -1339,7 +1417,7 @@ int main(int argc, char** argv) {
     std::setvbuf(stdout, nullptr, _IOLBF, 0);
     if (argc < 2) return std::fprintf(stderr, "see the head of src/duel_play.cpp\n"), 1;
     Options o;
-    const std::map<std::string, int*> ints{{"--games", &o.games}, {"--pairs", &o.pairs}, {"--threads", &o.threads}, {"--finish-a", &o.finish_a}, {"--limit-b", &o.limit_b}, {"--sets-b", &o.sets_b}, {"--limit", &o.limit}, {"--sets", &o.sets}, {"--corporate", &o.corporate}, {"--gpu", &o.gpu}};
+    const std::map<std::string, int*> ints{{"--games", &o.games}, {"--pairs", &o.pairs}, {"--threads", &o.threads}, {"--finish-a", &o.finish_a}, {"--limit-b", &o.limit_b}, {"--sets-b", &o.sets_b}, {"--limit", &o.limit}, {"--sets", &o.sets}, {"--corporate", &o.corporate}, {"--gpu", &o.gpu}, {"--players", &o.players}};
     const std::map<std::string, double*> reals{{"--bonus", &o.bonus}, {"--bonus-a", &o.bonus_a}, {"--bonus-b", &o.bonus_b}, {"--noise", &o.noise}, {"--random", &o.random}, {"--any-corp", &o.any_corp},
                                                {"--keep", &o.keep}, {"--lambda", &o.lambda}, {"--pool-share", &o.pool_share}};
     const std::map<std::string, std::string*> texts{{"--weights", &o.weights}, {"--a", &o.a}, {"--b", &o.b}, {"--pool", &o.pool}, {"--out", &o.out}};
@@ -1354,6 +1432,8 @@ int main(int argc, char** argv) {
     }
     const std::string mode = argv[1];
     if ((mode == "selfplay" || mode == "replay") && o.out.empty()) return std::fprintf(stderr, "--out is missing\n"), 1;
+    if (o.players < 2 || o.players > kSeats) return std::fprintf(stderr, "built for up to %d players\n", kSeats), 1;
+    if (mode == "selfplay" && o.players != 2) return std::fprintf(stderr, "self-play has two players so far\n"), 1;
     if (mode == "inputs") return std::printf("%d\n", input_count()), 0;
     return mode == "selfplay" ? selfplay(o) : mode == "match" ? match(o) : mode == "show" ? show(o) : mode == "replay" ? replay(o) : mode == "advise" ? advise(o) : mode == "test" ? test(o) : 1;
 }

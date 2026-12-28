@@ -23,11 +23,14 @@ uint8_t c8(const char* n) { return static_cast<uint8_t>(card(n)); }
 
 // Points, written apart from the engine.
 int slow_points(const Duel& d, int me) {
-    const Side &s = d.p[me], &o = d.p[1 - me];
+    const Side& s = d.p[me];
+    Mask greens = 0, all_cities = 0;
+    int off = 0;
+    for (int q = 0; q < d.n(); ++q) greens |= d.p[q].green, all_cities |= d.p[q].city, off += d.p[q].played[card("Ganymede Colony")] + d.p[q].played[card("Phobos Space Haven")];
     std::map<int, char> tile;  // G, C, or other
     for (int i = 0; i < kSpaces; ++i) {
-        if ((s.green | o.green) >> i & 1) tile[i] = 'G';
-        if ((s.city | o.city) >> i & 1) tile[i] = 'C';
+        if (greens >> i & 1) tile[i] = 'G';
+        if (all_cities >> i & 1) tile[i] = 'C';
         if (d.ocean >> i & 1) tile[i] = 'O';
     }
     auto near = [&](int at, char kind) { int n = 0; for (int j : board()[at].around) n += j >= 0 && tile.count(j) && tile[j] == kind; return n; };
@@ -36,8 +39,7 @@ int slow_points(const Duel& d, int me) {
         if (s.green >> i & 1) ++vp;
         if (s.city >> i & 1) vp += near(i, 'G');
     }
-    const int cities = std::popcount(s.city | o.city) + s.played[card("Ganymede Colony")] + s.played[card("Phobos Space Haven")] +
-                       o.played[card("Ganymede Colony")] + o.played[card("Phobos Space Haven")];
+    const int cities = std::popcount(all_cities) + off;
     int jovian = s.corp == static_cast<int>(Corp::SaturnSystems);
     s.played.each([&](int i) { jovian += cards()[i].tags[Jovian]; });
     (s.played | s.events).each([&](int i) {
@@ -57,14 +59,19 @@ int slow_points(const Duel& d, int me) {
     });
     for (int k = 0; k < 5; ++k) {
         vp += d.milestone[k] == me + 1 ? 5 : 0;
-        vp += d.award[k] && award_standing(d, me, k) >= award_standing(d, 1 - me, k) ? 5 : 0;
+        if (!d.award[k]) continue;
+        std::vector<int> all;
+        for (int q = 0; q < d.n(); ++q) all.push_back(award_standing(d, q, k));
+        std::sort(all.rbegin(), all.rend());
+        const int mine = award_standing(d, me, k);
+        vp += mine == all[0] ? 5 : d.n() > 2 && all[1] < all[0] && mine == all[1] ? 2 : 0;
     }
     return vp;
 }
 
 // The table's discard pile: what left the hands and offers without being played.
 void collect(Table& t, const Duel& before, const Duel& after) {
-    for (int q = 0; q < 2; ++q) {
+    for (int q = 0; q < before.n(); ++q) {
         Bits had = before.p[q].hand, has = after.p[q].hand | after.p[q].played | after.p[q].events;
         if (q == before.turn) had = had | before.offer, has = has | after.offer;
         had.minus(has).each([&](int i) { t.discard.push_back(static_cast<uint8_t>(i)); });
@@ -91,13 +98,13 @@ Bits some(const Bits& from, int most, std::mt19937_64& rng, int chance) {
     return b;
 }
 
-struct Totals { long steps = 0, generations = 0, games = 0, shuffles = 0, capped = 0, points = 0; std::set<int> played, used; std::set<int> kinds; int milestones = 0, awards = 0; } totals;
+struct Totals { long steps = 0, generations = 0, games = 0, shuffles = 0, capped = 0, points = 0, players = 0; std::set<int> played, used; std::set<int> kinds; int milestones = 0, awards = 0; } totals;
 
-void random_game(uint64_t seed, bool corporate) {
+void random_game(uint64_t seed, bool corporate, int players) {
     std::mt19937_64 rng(seed);
     Table t(seed, corporate);
-    Duel d = new_duel(corporate);
-    for (int p = 0; p < 2; ++p) {
+    Duel d = new_duel(corporate, players);
+    for (int p = 0; p < players; ++p) {
         const Bits o = deal(d, t, 10);
         take_corporation(d, p, t.corps[p][rng() % 2]);
         const Bits b = some(o, most_bought(d, p), rng, 60);
@@ -109,7 +116,7 @@ void random_game(uint64_t seed, bool corporate) {
         CHECK(++totals.steps < 100000000);
         check(d);
         all_there(d, t);
-        for (int q = 0; q < 2; ++q) {
+        for (int q = 0; q < players; ++q) {
             CHECK(points(d, q) == slow_points(d, q));
             int building = 0;
             d.p[q].played.each([&](int i) { building += cards()[i].tags[Building]; });
@@ -120,8 +127,8 @@ void random_game(uint64_t seed, bool corporate) {
         const Duel before = d;
         switch (phase(d)) {
             case Phase::Research: {
-                CHECK(d.to_buy == 3);
-                for (int p = 0; p < 2; ++p) {
+                CHECK(d.to_buy == (1 << players) - 1);
+                for (int p = 0; p < players; ++p) {
                     const Bits o = deal(d, t, 4), b = some(o, most_bought(d, p), rng, 40);
                     buy(d, p, o, b);
                     o.minus(b).each([&](int i) { t.discard.push_back(static_cast<uint8_t>(i)); });
@@ -149,13 +156,22 @@ void random_game(uint64_t seed, bool corporate) {
                 CHECK(hash_of(d) != hash_of(before));
                 collect(t, before, d);
                 // The other player's hand is never touched, and never looked at.
-                CHECK(d.p[1 - before.turn].hand == before.p[1 - before.turn].hand);
+                for (int q = 0; q < players; ++q) CHECK(q == before.turn || d.p[q].hand == before.p[q].hand);
+                // A move that aims at somebody takes from nobody else.
+                if (players > 2) for (int q = 0; q < players; ++q)
+                    if (q != before.turn && q != m.target && d.generation == before.generation) for (int r = 0; r < kResources; ++r) CHECK(d.p[q].stock[r] >= before.p[q].stock[r] && d.p[q].prod[r] >= before.p[q].prod[r]);
             }
         }
     }
     totals.generations += d.generation - 1, ++totals.games, totals.shuffles += t.shuffles, totals.capped += d.generation > duel::kLastGeneration && !d.terraformed();
-    totals.points += points(d, 0) + points(d, 1), totals.milestones += claimed(d), totals.awards += funded(d);
-    CHECK(result(d, 0) + result(d, 1) == 1);
+    for (int q = 0; q < players; ++q) totals.points += points(d, q);
+    totals.players += players, totals.milestones += claimed(d), totals.awards += funded(d);
+    double sum = 0;
+    for (int q = 0; q < players; ++q) {
+        sum += result(d, q);
+        CHECK((result(d, q) > 0) == (margin(d, q) > 0 || (margin(d, q) == 0 && d.p[q].stock[MC] >= d.p[rival(d, q)].stock[MC])));
+    }
+    CHECK(std::abs(sum - 1) < 1e-9);
 }
 
 // A position in the action phase, both players with a corporation without effects here.
@@ -374,6 +390,110 @@ void rules() {
     }
 }
 
+// Three or more players.
+void table_rules() {
+    auto many = [](int n) {
+        Duel d = new_duel(true, n);
+        for (int q = 0; q < n; ++q) take_corporation(d, q, static_cast<int>(Corp::CrediCor)), d.p[q].prod.fill(2), d.p[q].stock.fill(100);
+        d.to_buy = 0;
+        return d;
+    };
+    {   // Round the table, past those who have passed; the first player moves on by one seat.
+        Duel d = many(4);
+        duel::play(d, {Kind::Pass});
+        CHECK(d.turn == 1);
+        duel::play(d, {Kind::Project, PowerPlantProject}), duel::play(d, {Kind::EndTurn});
+        CHECK(d.turn == 2);
+        duel::play(d, {Kind::Pass});
+        CHECK(d.turn == 3);
+        duel::play(d, {Kind::Project, PowerPlantProject}), duel::play(d, {Kind::EndTurn});
+        CHECK(d.turn == 1);  // not 0, who has passed
+        duel::play(d, {Kind::Pass});
+        CHECK(d.turn == 3 && d.generation == 1);
+        duel::play(d, {Kind::Pass});
+        CHECK(d.generation == 2 && d.starter == 1 && d.turn == 1 && d.to_buy == 15 && !d.p[0].passed);
+    }
+    {   // Plants: one player is chosen, among those who have any and are not protected.
+        Duel d = many(5);
+        give(d, 0, "Comet"), d.p[2].stock[PL] = 0, in_play(d, 3, "Protected Habitats");
+        const auto l = list_for(d, "Comet");
+        CHECK(l.size() == 2 && l[0].target == 1 && l[1].target == 4);
+        duel::play(d, l[1]);
+        CHECK(d.p[4].stock[PL] == 97 && d.p[1].stock[PL] == 100 && d.p[3].stock[PL] == 100);
+        d = many(3), give(d, 0, "Comet"), d.p[1].stock[PL] = d.p[2].stock[PL] = 0;
+        CHECK(list_for(d, "Comet").size() == 1);  // may still be played
+    }
+    {   // Production: whoever has it; our own only if nobody else does.
+        Duel d = many(3);
+        d.temp = 19, give(d, 0, "Fish"), d.p[1].prod[PL] = 0;
+        auto l = list_for(d, "Fish");
+        CHECK(l.size() == 1 && l[0].target == 2);
+        Duel e = d;
+        duel::play(e, l[0]);
+        CHECK(e.p[2].prod[PL] == 1 && e.p[0].prod[PL] == 2);
+        d.p[2].prod[PL] = 0, l = list_for(d, "Fish");
+        CHECK(l.size() == 1);
+        duel::play(d, l[0]);
+        CHECK(d.p[0].prod[PL] == 1);
+    }
+    {   // Sabotage, Hired Raiders, Virus, Predators, each with every player it can hit; Robotic Workforce too.
+        Duel d = many(3);
+        for (const char* n : {"Sabotage", "Hired Raiders", "Virus", "Robotic Workforce"}) give(d, 0, n);
+        d.p[1].stock[TI] = 0, in_play(d, 2, "Birds", 3), in_play(d, 1, "Fish", 2), in_play(d, 0, "Predators"), in_play(d, 0, "Biomass Combustors");
+        CHECK(list_for(d, "Sabotage").size() == 5 && list_for(d, "Hired Raiders").size() == 4 && list_for(d, "Virus").size() == 4 && list_for(d, "Predators").size() == 2);
+        CHECK(list_for(d, "Robotic Workforce").size() == 2);
+        Duel e = d;
+        duel::play(e, {Kind::Play, c8("Hired Raiders"), 1, kNoCard, kNoCard, 2});
+        CHECK(e.p[2].stock[MC] == 97 && e.p[1].stock[MC] == 100 && e.p[0].stock[MC] == 102);
+        for (const Move& m : list_for(d, "Virus")) if (m.option && m.a == c8("Birds")) { e = d, duel::play(e, m); CHECK(held(e, 2, "Birds") == 1 && held(e, 1, "Fish") == 2); }
+        for (const Move& m : list_for(d, "Predators")) if (m.a == c8("Fish")) { e = d, duel::play(e, m); CHECK(held(e, 1, "Fish") == 1 && held(e, 0, "Predators") == 1); }
+    }
+    {   // Flooding: 4 M€ from one of the neighbours.
+        Duel d = many(4);
+        give(d, 0, "Flooding");
+        int sea = -1;
+        std::vector<int> land;
+        for (int i = 0; i < kSpaces && land.size() < 2; ++i) {
+            if (!board()[i].ocean_area) continue;
+            land.clear(), sea = i;
+            for (int j : board()[i].around) if (j >= 0 && !board()[j].ocean_area && !board()[j].noctis) land.push_back(j);
+        }
+        d.p[1].city = bit(land[0]), d.p[3].green = bit(land[1]);
+        duel::play(d, {Kind::Play, c8("Flooding")});
+        std::vector<Move> l;
+        moves(d, l);
+        std::erase_if(l, [&](const Move& m) { return m.id != sea; });
+        CHECK(l.size() == 2 && l[0].target == 1 && l[1].target == 3);
+        duel::play(d, l[1]);
+        CHECK(d.p[3].stock[MC] == 96 && d.p[1].stock[MC] == 100);
+    }
+    {   // Awards: 5 and 2, ties are friendly, no second place after a tie for the first.
+        Duel d = many(4);
+        d.award[Banker] = 3;
+        auto parts = [&](int a, int b, int c, int e) { d.p[0].prod[MC] = static_cast<int16_t>(a), d.p[1].prod[MC] = static_cast<int16_t>(b), d.p[2].prod[MC] = static_cast<int16_t>(c), d.p[3].prod[MC] = static_cast<int16_t>(e);
+            return std::array{point_parts(d, 0)[5], point_parts(d, 1)[5], point_parts(d, 2)[5], point_parts(d, 3)[5]}; };
+        CHECK((parts(9, 5, 4, 1) == std::array{5, 2, 0, 0}) && (parts(9, 9, 4, 1) == std::array{5, 5, 0, 0}) && (parts(9, 5, 5, 1) == std::array{5, 2, 2, 0}));
+    }
+    {   // Toll Station and Media Archives count all the others; every Saturn Systems sees a Jovian tag.
+        Duel d = many(4);
+        give(d, 0, "Toll Station"), give(d, 0, "Media Archives");
+        for (int q = 1; q < 4; ++q) d.p[q].tags[Space_] = static_cast<uint8_t>(q);
+        d.p[3].events.set(card("Asteroid")), d.p[2].events.set(card("Comet"));
+        duel::play(d, list_for(d, "Toll Station")[0]);
+        CHECK(d.p[0].prod[MC] == 8);
+        const int had = d.p[0].stock[MC];
+        duel::play(d, list_for(d, "Media Archives")[0]);
+        CHECK(d.p[0].stock[MC] == had - 8 + 2);
+    }
+    {   // The first place counts, money breaks ties, the margin is to the best of the others.
+        Duel d = many(3);
+        d.p[0].tr = 30, d.p[1].tr = 40, d.p[2].tr = 40, d.p[2].stock[MC] = 101;
+        CHECK(result(d, 0) == 0 && result(d, 1) == 0 && result(d, 2) == 1 && margin(d, 0) == -10 && margin(d, 1) == 0 && rival(d, 0) == 2 && rival(d, 2) == 1);
+        d.p[1].stock[MC] = 101;
+        CHECK(result(d, 1) == 0.5 && result(d, 2) == 0.5);
+    }
+}
+
 // Every card that takes nothing and places nothing gives the same as in the solo engine.
 void against_solo() {
     int same = 0;
@@ -424,12 +544,13 @@ void against_solo() {
 }  // namespace
 
 int main(int argc, char** argv) {
-    const int games = argc > 1 ? std::atoi(argv[1]) : 300, first = argc > 2 ? std::atoi(argv[2]) : 1000;  // parts can run side by side
+    const int games = argc > 1 ? std::atoi(argv[1]) : 300, first = argc > 2 ? std::atoi(argv[2]) : 1000, players = argc > 3 ? std::atoi(argv[3]) : 2;  // parts can run side by side
     rules();
+    if constexpr (kSeats > 2) table_rules();
     against_solo();
-    for (int g = 0; g < games; ++g) random_game(first + g, g % 2);
+    for (int g = 0; g < games; ++g) random_game(first + g, g % 2, players);
     std::printf("%ld random games, %ld steps, %.1f generations, %.1f points a player, %ld shuffles, %ld stopped at the limit\n", totals.games, totals.steps,
-                double(totals.generations) / totals.games, double(totals.points) / 2 / totals.games, totals.shuffles, totals.capped);
+                double(totals.generations) / totals.games, double(totals.points) / totals.players, totals.shuffles, totals.capped);
     std::printf("cards played %zu of 208, actions of %zu cards, kinds of moves %zu of 14, milestones %.1f, awards %.1f a game\n", totals.played.size(), totals.used.size(), totals.kinds.size(),
                 double(totals.milestones) / totals.games, double(totals.awards) / totals.games);
     std::string never;
