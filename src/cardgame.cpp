@@ -158,6 +158,7 @@ std::array<int, kResources> production_of(const Card& c, int option) {
 
 int options(const Card& c) {
     if (!c.alternatives.empty()) return static_cast<int>(c.alternatives.size());
+    if (c.other_stock != std::array<int, kResources>{}) return 2;
     return c.special == Special::Insulation ? 2 : 1;
 }
 
@@ -312,6 +313,7 @@ bool place_special(State& s, Mask State::* layer, Mask allowed) {
         if (value > best_value) best = i, best_value = value;
     }
     if (best < 0) return false;
+    best = pick_space(allowed & free_spaces(s), best);
     const Space& space = board()[best];
     s.plants += space.plants;
     s.steel += space.steel;
@@ -365,6 +367,7 @@ int mine(State& s, bool adjacent_to_own) {
             spot = std::countr_zero(m);
             break;
         }
+    spot = pick_space(metal, spot);
     const Space& space = board()[spot];
     s.steel += space.steel;
     s.titanium += space.titanium;
@@ -398,10 +401,11 @@ void apply_card(Game& g, int id, int option, int copied = -1) {
     g.counter[id] = c.counter;
 
     auto prod = copied >= 0 ? copied_production(g, copied) : production_of(c, option);
+    const auto& stock = option && copied < 0 && c.other_stock != std::array<int, kResources>{} ? c.other_stock : c.stock;
     const int city_count = cities_in_play(g, c.cities_on_mars);
     for (int r = 0; r < kResources; ++r) {
         prod_ref(s, r) += prod[r] + c.city_prod[r] * city_count;
-        add_stock(s, r, c.stock[r] + c.city_stock[r] * city_count);
+        add_stock(s, r, stock[r] + c.city_stock[r] * city_count);
     }
     if (c.tag_prod.per)  // tags of this card are already counted
         prod_ref(s, c.tag_prod.resource) += g.tags[c.tag_prod.tag] / c.tag_prod.per;
@@ -871,6 +875,27 @@ std::array<int, 4> setup_cards(const Game& g) {
     };
     if (!choose(choose, 0)) pick.fill(-1);
     return pick;
+}
+
+Payment payment(const Game& g, int move) {
+    if (move < kPlay || move >= kMoves) return {};
+    const Terms terms(g);
+    State s = g.s;
+    bool steel, titanium;
+    if (move < kUse) {
+        int id = (move - kPlay) % kMaxCards;
+        if (move >= kPlayAlt && copies(id)) id = index_of("Robotic Workforce");
+        const Card& c = cards()[id];
+        steel = c.tags[Building], titanium = c.tags[Space_];
+        pay(s, terms, price(terms, c), steel, titanium);
+    } else {
+        const Card& c = cards()[(move - kUse) / 2];
+        if (c.actions.empty()) return {};
+        const CardAction& a = c.actions[(move - kUse) % 2];
+        steel = a.steel_ok, titanium = a.titanium_ok;
+        pay(s, terms, a.spend[MC] + 3 * a.buy, steel, titanium);
+    }
+    return {g.s.money - s.money, g.s.steel - s.steel, g.s.titanium - s.titanium, g.s.heat - s.heat, (steel && g.s.steel) || (titanium && g.s.titanium)};
 }
 
 std::string move_name(int move) {

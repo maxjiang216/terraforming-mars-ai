@@ -38,6 +38,8 @@ void sync(Deal& d) {
 void settle(Deal& d) {
     if (d.look || d.draw || d.search) {
         d.phase = Phase::Reveal;
+    } else if (d.offer.any()) {  // cards drawn while an offer was open (a corrected tile): back to it
+        d.phase = Phase::Choose;
     } else if (d.university && d.hand.any()) {
         d.phase = Phase::Discard;
     } else {
@@ -129,6 +131,101 @@ void expand(const Deal& d, int chooser, std::vector<int>& moves) {
             if (a >= 0 || b >= 0) moves.push_back(encode({chooser, a, b}));
 }
 
+// Can the move put a tile on the map? Raising the temperature to 0 C places an ocean.
+bool may_place(const Deal& d, int move) {
+    if (move == kPass || is_sale(move)) return false;
+    struct Kind { bool tile = false, raises = false; };
+    static const auto table = [] {
+        std::vector<Kind> t(kDealMoves);
+        for (Action a : {Action::Aquifer, Action::Greenery, Action::City, Action::ConvertPlants}) t[kStandard + static_cast<int>(a)].tile = true;
+        for (Action a : {Action::Asteroid, Action::ConvertHeat}) t[kStandard + static_cast<int>(a)].raises = true;
+        for (int i = 0; i < kMaxCards; ++i) {
+            const Card& c = cards()[i];
+            Kind k;
+            k.tile = c.oceans || c.greenery || c.city || c.tile != TileOn::None || c.special == Special::ArtificialLake ||
+                     c.special == Special::MiningRights || c.special == Special::MiningArea || c.special == Special::UrbanizedArea ||
+                     c.special == Special::EcologicalZone || c.special == Special::IndustrialCenter;
+            k.raises = c.temperature || c.oxygen;
+            t[kPlay + i] = t[kPlayAlt + i] = k;
+            for (size_t a = 0; a < c.actions.size() && a < 2; ++a)
+                t[kUse + 2 * i + a] = {c.actions[a].ocean > 0, c.actions[a].temperature || c.actions[a].oxygen};
+        }
+        return t;
+    }();
+    if (move < 0) {
+        const Chooser& c = choosers()[decode(move).chooser];
+        if (c.use >= 0) return false;
+        move = kPlay + c.card;
+    }
+    constexpr int kThaw = 15;  // 0 C in steps
+    return table[move].tile || (table[move].raises && d.g.s.temp < kThaw && d.g.s.temp + 4 >= kThaw);
+}
+
+// Where the first tile of a move may go, and where the engine puts it (allowed 0: no tile).
+Placing try_out(const Deal& d, int move, Deal& after) {
+    after = d;
+    placing = {.active = true};
+    deal_play(after, move);
+    const Placing p = placing;
+    placing = {};
+    return p;
+}
+
+// Other spaces for the tile, each the best in one respect.
+void add_spaces(const Deal& d, int move, int spots, std::vector<int>& moves) {
+    Deal after;
+    const Placing p = try_out(d, move, after);
+    if (!p.allowed) return;
+    const State& s = d.g.s;
+    const Mask spot = bit(p.used), taken = s.ocean_tiles | s.greeneries | s.cities | s.neutral_greeneries | s.neutral_cities | s.special_tiles;
+    static const Mask land = [] {
+        Mask m = 0;
+        for (int i = 0; i < kSpaces; ++i) if (!board()[i].ocean_area && !board()[i].noctis) m |= bit(i);
+        return m;
+    }();
+    // Tiles that a neighbour of this kind makes worth points.
+    const Mask good = after.g.s.cities & spot ? s.greeneries | s.neutral_greeneries
+                      : after.g.s.ocean_tiles & spot ? (d.capital >= 0 ? bit(d.capital) : 0)
+                      : after.g.s.greeneries & spot ? s.cities : s.cities | s.neutral_cities;
+    if (spots >= 9) {
+        for (Mask m = p.allowed & ~spot; m; m &= m - 1) moves.push_back(with_space(move, std::countr_zero(m)));
+        return;
+    }
+    if (spots >= 4) {  // of each kind of bonus the space with most of it, and the one with most points
+        enum { Nothing, Plants, Steel, Titanium, Cards, Sea, kKinds };
+        std::array<std::array<int, 2>, kKinds> best, top;
+        for (auto& b : best) b.fill(-1);
+        for (auto& b : top) b.fill(-1);
+        for (Mask m = p.allowed; m; m &= m - 1) {
+            const int i = std::countr_zero(m);
+            const Space& a = board()[i];
+            const int points = std::popcount(a.neighbours & good), room = std::popcount(a.neighbours & land & ~taken);
+            const int sea = std::popcount(a.neighbours & s.ocean_tiles);
+            const std::array<int, kKinds> gives{!a.plants && !a.steel && !a.titanium && !a.cards && !sea, a.plants, a.steel, a.titanium, a.cards, sea};
+            for (int k = 0; k < kKinds; ++k) {
+                if (!gives[k]) continue;
+                const std::array<int, 2> value{gives[k] * 4096 + points * 256 + room * 16 + sea, points * 4096 + gives[k] * 256 + room * 16 + sea};
+                for (int v = 0; v < 2; ++v) if (value[v] > top[k][v]) top[k][v] = value[v], best[k][v] = i;
+            }
+        }
+        Mask out = 0;
+        for (const auto& b : best) for (int i : b) if (i >= 0) out |= bit(i);
+        for (Mask m = out & ~spot; m; m &= m - 1) moves.push_back(with_space(move, std::countr_zero(m)));
+        return;
+    }
+    std::array<int, 3> best{-1, -1, -1}, top{-1, -1, -1};
+    for (Mask m = p.allowed; m; m &= m - 1) {
+        const int i = std::countr_zero(m);
+        const Space& a = board()[i];
+        const int points = std::popcount(a.neighbours & good), room = std::popcount(a.neighbours & land & ~taken);
+        const int bonus = 2 * a.plants + 2 * a.steel + 3 * a.titanium + 3 * a.cards + 2 * std::popcount(a.neighbours & s.ocean_tiles);
+        const std::array<int, 3> value{points * 1024 + bonus * 8 + room, room * 1024 + points * 128 + bonus, bonus * 1024 + points * 8 + room};
+        for (int k = 0; k < 3; ++k) if (value[k] > top[k]) top[k] = value[k], best[k] = i;
+    }
+    for (int k = 0; k < std::min(spots, 3); ++k)
+        if (best[k] != p.used && std::find(best.begin(), best.begin() + k, best[k]) == best.begin() + k) moves.push_back(with_space(move, best[k]));
+}
+
 void offer(Deal& d, int look, int keep, int price) {
     d.look = look, d.keep = keep, d.price = price;
 }
@@ -193,6 +290,15 @@ void reveal(Deal& d, const std::array<uint8_t, kMaxCards>& deck) {
     settle(d);
 }
 
+void reveal_blank(Deal& d) {
+    d.search = false;
+    d.g.s.money += d.draw + (d.price ? 0 : std::min(d.look, d.keep));
+    d.draw = d.look = d.keep = d.price = 0;
+    d.offer.reset();
+    sync(d);
+    settle(d);
+}
+
 int most_choices(const Deal& d) {
     int n = std::min<int>(d.keep, static_cast<int>(d.offer.count()));
     if (d.price) {
@@ -223,7 +329,24 @@ void choose(Deal& d, const CardSet& take) {
     settle(d);
 }
 
-void deal_moves(const Deal& d, std::vector<int>& moves) {
+bool deal_legal(const Deal& d, int move) {
+    std::vector<int> legal;
+    deal_moves(d, legal);
+    const int space = space_of(move), plain = without_space(move);
+    if (std::find(legal.begin(), legal.end(), plain) == legal.end()) return false;
+    if (space < 0) return true;
+    if (space >= kSpaces || !may_place(d, plain)) return false;
+    Deal after;
+    return try_out(d, plain, after).allowed >> space & 1;
+}
+
+Mask tile_spaces(const Deal& d, int move) {
+    if (!may_place(d, move)) return 0;
+    Deal after;
+    return try_out(d, move, after).allowed;
+}
+
+void deal_moves(const Deal& d, std::vector<int>& moves, int spots) {
     moves.clear();
     if (d.phase == Phase::Act) {
         legal_moves(d.g, moves);
@@ -247,6 +370,9 @@ void deal_moves(const Deal& d, std::vector<int>& moves) {
         std::erase(moves, kUse + 2 * ids().extreme + 1);  // the engine's own idea of it
         for (int card : {fungus, ids().extreme})
             if (g.played[card] && !g.acted[card]) expand(d, chooser_of(kUse + 2 * card + (card == ids().extreme)), moves);
+        if (spots > 0)
+            for (size_t i = 0, n = moves.size(); i < n; ++i)
+                if (may_place(d, moves[i])) add_spaces(d, moves[i], spots, moves);
     } else if (d.phase == Phase::Discard) {
         moves.push_back(kPass);
     } else {
@@ -256,7 +382,21 @@ void deal_moves(const Deal& d, std::vector<int>& moves) {
         moves.push_back(kSell + static_cast<int>(i));
 }
 
+Mask deal_spaces(const Deal& d, int move, int* engines) {
+    if (d.phase != Phase::Act || !may_place(d, move)) return 0;
+    Deal after;
+    const Placing p = try_out(d, move, after);
+    if (engines) *engines = p.used;
+    return p.allowed;
+}
+
 void deal_play(Deal& d, int move) {
+    if (const int space = space_of(move); space >= 0) {
+        placing = {.active = true, .want = space};
+        deal_play(d, without_space(move));
+        placing = {};
+        return;
+    }
     Game& g = d.g;
     if (d.phase == Phase::Discard) {
         if (move == kPass) {
@@ -344,10 +484,41 @@ void deal_play(Deal& d, int move) {
     settle(d);
 }
 
+namespace {
+// The last greeneries go by the engine's rule, which prefers plants to points, or each beside the
+// most cities, whichever scores more. Herbivores gain from them too.
+Game with_last_greeneries(const Game& g) {
+    const int per = g.s.corp == Corp::Ecoline ? 7 : 8;
+    if (g.s.plants < per) return g;
+    static const int herbivores = id_of("Herbivores");
+    auto fed = [&](Game& to) {
+        if (g.played[herbivores]) to.counter[herbivores] += std::popcount(to.s.greeneries) - std::popcount(g.s.greeneries);
+    };
+    Game plain = g, other = g;
+    place_last_greeneries(plain.s);
+    State& s = other.s;
+    while (s.plants >= per) {
+        int best = -1, top = -1;
+        for (Mask m = legal_spaces(s, Tile::Greenery); m; m &= m - 1) {
+            const int i = std::countr_zero(m), value = 8 * std::popcount(board()[i].neighbours & s.cities) + board()[i].plants;
+            if (value > top) top = value, best = i;
+        }
+        if (best < 0) break;
+        s.plants += board()[best].plants - per;
+        s.greeneries |= bit(best);
+    }
+    s.plants = std::min<int16_t>(s.plants, per - 1);
+    fed(plain), fed(other);
+    return score(other) > score(plain) ? other : plain;
+}
+}  // namespace
+
+Mask last_greeneries(const Deal& d) { return with_last_greeneries(d.g).s.greeneries & ~d.g.s.greeneries; }
+
 int deal_vp(const Deal& d) {
     const Game& g = d.g;
     const State& s = g.s;
-    int vp = score(g);  // TR, tiles, printed points, resources on cards
+    int vp = score(with_last_greeneries(g));  // TR, tiles, printed points, resources on cards
     for (int id : ids().jovian_vp) vp += g.played[id] ? g.tags[Jovian] : 0;
     vp += 2 * g.counter[ids().physics];
     if (g.played[ids().shuttles]) {
@@ -361,7 +532,45 @@ int deal_vp(const Deal& d) {
     return vp;
 }
 
+std::pair<int, Mask> best_last_greeneries(const Deal& d) {
+    const int per = d.g.s.corp == Corp::Ecoline ? 7 : 8;
+    const int herbivores = id_of("Herbivores");
+    std::pair<int, Mask> best{deal_vp(d), last_greeneries(d)};
+    auto place = [&](auto& self, const Deal& at, int left) -> void {
+        if (at.g.s.plants < per) {
+            if (const int vp = deal_vp(at); vp > best.first) best = {vp, at.g.s.greeneries & ~d.g.s.greeneries};
+            return;
+        }
+        if (!left) return;
+        for (Mask m = legal_spaces(at.g.s, Tile::Greenery); m; m &= m - 1) {
+            const int i = std::countr_zero(m);
+            Deal next = at;
+            next.g.s.plants += board()[i].plants - per;
+            next.g.s.greeneries |= bit(i);
+            if (next.g.played[herbivores]) ++next.g.counter[herbivores];
+            self(self, next, left - 1);
+        }
+    };
+    if (d.g.s.plants >= per && d.g.s.plants < 4 * per) place(place, d, 3);
+    return best;
+}
+
+Payment deal_payment(const Deal& d, int move) {
+    move = without_space(move);
+    if (d.phase != Phase::Act || move >= kSell) return {};
+    if (move < kPass) {
+        const Chooser& c = choosers()[decode(move).chooser];
+        move = c.use < 0 ? kPlay + c.card : kUse + 2 * c.card + c.use;
+    }
+    return payment(d.g, move);
+}
+
 std::string deal_move_name(int move) {
+    if (const int space = space_of(move); space >= 0) {
+        int first = space;  // of its row
+        while (first && board()[first - 1].row == board()[space].row) --first;
+        return deal_move_name(without_space(move)) + " @ row " + std::to_string(board()[space].row + 1) + ", space " + std::to_string(space - first + 1);
+    }
     if (move < kPass) {
         const Choice choice = decode(move);
         const Chooser& c = choosers()[choice.chooser];

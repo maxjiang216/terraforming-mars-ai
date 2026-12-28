@@ -1,4 +1,131 @@
-# Handoff (2026-12-26, night)
+# Handoff (2026-12-27, about 19:20)
+
+## START HERE: state and next steps (details in the sections below)
+**Next, in the user's order (2026-12-27, evening)**
+1. **Ideal luck, most points in 14 generations:** the user wants to see whether a chosen deck can reach an absurd score. Our cards only (208, base and Corporate Era, no expansions). Before, ideal luck was only searched for the earliest generation. For comparison: the best of 10,000 real games is 131. Someone on BoardGameGeek claims 300 to 490, but with all promos, Venus and Colonies and stacked discounts.
+2. **Two-player version, training overnight (user):** NOTHING IS BUILT YET, only the design is agreed: one net for base and Corporate Era with a flag, no draft, chance of winning, every turn of 1 or 2 actions tried and the net picks (memory: `project-two-player-goal`). Rules engine for two players, inputs, self-play and a test must come before a night of training.
+3. **Real Prelude games** (solo, random deals): original Prelude proposed (35 preludes, its corporations and project cards), not confirmed. Put the cure for undervalued cards into that training: random gifts, or twin games (a position with and without a card on the same deck, training on the difference).
+
+**Running**
+- Page `mars-advisor-14`, http://127.0.0.1:8765, net w33 (`python3 web/server.py --net data/solo_lock_usual/w33.bin`). w35 and w36 of `data/solo_improved` are 0.5 points better; switch after the user's game.
+- `blank-parts` (parts of `--blank` apart), then results in `runs/blank-parts.log`; `gift-bias` (`runs/gift-bias.log`): do nets trained with forced random cards (`data/solo_gift` w25) misjudge a gift less than their control?
+- No training runs.
+
+**Measured this evening**
+- **Best nets:** w35 98.11% / 92.38, w36 97.79% / 92.39 (10,000 deals); w33 97.97% / 91.92.
+- **`gifts` DONE (user's test), w36, 2500 random positions of generations 2 to 14, a gift against none, both played to the end on the same deck** (`data/draws/gifts.txt`; code `data/draws/solo_gifts.cpp`). Points, net's change / real change:
+  1 free draw -1.09 / +0.84 +- 0.13; 2 draws -0.71 / +1.93 +- 0.14; a known random card in hand -0.19 / +0.88 +- 0.14; 10 M€ +2.22 / +3.24 +- 0.15; AI Central in play +2.95 / +7.79 +- 0.25 (generations 2 to 5: +3.2 / +14.0; there the net has hardly seen it, it needs 3 science tags).
+  Draws are not rare: 2.2 per game. In positions the bot chose itself the net is not too low after a draw (rather high), so training on its own games never shows the error. Likely cause, not proven: in those games cards in hand go with other things (cards that could not be played), and the net learns that link, not what a card gives.
+  **Proposed for the Prelude training:** random gifts in self-play (a card, a draw, M€, a card in play, at a random moment), so that they go with nothing else; this test again afterwards as the check.
+- **`--blank` (user's argument: a card is worth at least the 1 M€ it sells for), 6000 paired deals, w36, both parts on (now `--blank 3`):** score +0.14 +- 0.14, wins -0.17 +- 0.16%, VP both won +0.27 +- 0.065; 4% more evaluations. (60 games had said +1.8: luck.) Part 1 (before the last generation) and part 2 (last generation searched through draws) apart: `runs/blank-parts.log`.
+- **w37 (`data/solo_tiles`, one round of `train/tiles.py`, stopped by the user) on the same 10,000 deals:** spots 1 91.69, spots 4 91.68 (w36: 92.39 and 87.93). The tile training closed the gap of the grouped spaces, but normal play lost 0.7.
+- `--width 0` hung since the rule on sales (a lone sale was taken back for ever): fixed, that rule now needs a searched plan.
+- **Checks on the committed code:** `make test` and `tests/test_solo.py` pass (the latter needs `PYTHONPATH=.`); `solo check --convert 0`, 21 games: 110 of 896,369 end points missing (known kind and rate). It cannot judge `--bundle 2`: brute force counts sales for nothing, which bundling leaves out. New options are off by default, and 60 whole games are then the same as before.
+- Scripts and copies of code for the tests are in `data/draws` and `data/bundles`, which git ignores.
+- The user does not want ad hoc rules: find the cause in net or search.
+
+**Flag 17:10 (heat and plants interleaved), fixed:** `group_steps()` in `src/advisor.hpp` shows heat to temperature, then plants to greenery, side by side whenever the end position is the same. 139 plans: 39 reordered, all with the same win and VP; the 3 still interleaved all cross 0 C (ocean).
+
+**Flag 17:20 (last greeneries, no titanium), checked:** generation 14, hand empty, so titanium buys nothing. All 81 legal pairs of spaces played to the end: 106 points is the most, reached both by the advice and by row 4, space 1 (plant and titanium). A pure tie, nothing changed.
+**Bundled sales with w33 and the current code, 4000 paired deals, bundled minus single:** with locks score -0.21 +- 0.15, wins -0.10 +- 0.18%, VP both won -0.12 +- 0.06; without locks +0.25 +- 0.62, +0.33 +- 0.67%, +0.08 +- 0.06. The big loss of the first test (w30, older code) did not come back; its cause is not known. No gain in the beam either (15% fewer evaluations). Next: `--bundle 2` for the page's full search.
+Without locks w33 wins only 77%: it was trained with them.
+
+**`improved` DONE (18:12), 10,000 same deals (seed 960000000), wins / score / VP when won:** w33 97.97 / 91.92 / 93.8 (3 spaces: 91.11), w35 98.11 / 92.38 / 94.2 (92.13), w36 97.79 / 92.39 / 94.5 (92.19). About +0.5 points on w33; the loss from trying 3 spaces fell from 0.8 to about 0.2, so playing unusual spaces does teach the net. 3 spaces still do not beat 1.
+**CrediCor (user's question):** 400 deals, w33 quick play, 54 with CrediCor: 12.6 purchases of 20+ M€ a game against 9.8 for others, two thirds in the last four generations; big cards 3.7 +- 0.2 against 3.3 +- 0.1. Card regret could begin with CrediCor and cards of 20+.
+
+**Flags 18:17 and 18:19 (cards bought in generations 13 and 14 and never used), cause found, NOT fixed:** Titanium Mine + AI Central beat buying nothing by 0.22 +- 0.03 in 1300 paired play-outs, though both were sold in 100% of them: their presence made the quick player (w33) play Large Convoy in 66% instead of 11% of games. With w35 the same pair loses 0.34. Giant Space Mirror was an exact tie.
+A rule against it (a bought card that under 5% of the play-outs use ranks last) was built and **taken out again: the user does not want such ad hoc rules.** So the page can still advise such purchases until the cause is fixed.
+**Cause (traced on 2142 decks of the 18:17 flag, files in `data/draws`):** in generation 14 the net's value after Large Convoy (2 cards still to come) is 3.2 points too low: 93.5 against 96.7 really scored when it is forced (w36: 93.1 / 96.3). All lines without a draw end on exact points, so the draw line loses though it is 1.5 points better than what the quick player does (w36: 1.9). The two extra cards moved the net by only 0.11 (own inputs +0.59, hand count -0.62, readiness counts +0.12), enough to tip a close choice.
+Across games a dead card in hand moves the value by -0.3 to -0.5 points in generations 11 to 14 (sd 0.4 to 0.5), three by -0.6 to -1.6; the truth is about 0. Caution: dead cards are sold at once, so the net rarely saw them.
+**Proposed, not started:** in the last generation do not ask the net at all: search on through a draw with `reveal_blank()` (each unknown card counts as 1 M€). That is a true lower bound, exact in points, and leaves nothing for unrelated cards to push. For earlier generations: train on pairs of the same position with and without cards that were never used.
+**Idea (user, 2026-12-27): let the search know which things are orthogonal.** Not started. (a) Share plans: a line found with a card that never uses it is also open without the card, with more money, so the smaller set must be worth at least as much; play it out for both. (b) Teach the net the same: extra loss where V(with an unused card) exceeds V(without, money back). Goes with card regret.
+
+**New options in `src/` (all off by default; 60 games identical to before):** `--spots 4` (per kind of bonus the space with most of it and with most city points), `--spots 9` (all spaces), `--explore P` (self-play plays a tile on a random legal space, keeps a known lock), `--bundle 1|2|3` (sales together with the move that needs them: beam, full, both), `--alike K` (beam keeps the best K of the same move on other spaces or with other sales).
+**Pilot, 400 deals, w33, score:** spots 1 91.8, 3 90.8, 4 86.2 (with alike 1 or 2: 86.5, 86.8), 9 with alike 2 82.2. So more spaces hurt because the net overrates spaces it never saw played, not because they crowd the beam. `--explore 0.15` was too much (3.5 random tiles a game, wins 93 to 84%).
+
+**Next**
+1. Check the net's value of a pending draw: play on with many real cards and compare the mean with its guess.
+2. Card regret (user's idea): about 2,000 bought (and declined) cards, played on with and without on the same 8 or so decks, full purchase search on both sides; a table by card and generation. If it is clearly not zero, train on the difference: extra loss `(V(with) - V(without) - measured)^2`. `solo delays` is a similar tool.
+3. Play-outs of the page with the training's purchase search (`buy 2, grow 2` instead of `buy 0`): see "VP estimates".
+
+**Open question:** why bundled sales in the beam lose 1.2% of wins (suspects: many sets of sales crowd the 20 places; a clash with locks). Test without locks, then with a cap on sets per move, then in the full search only.
+**Ideas:** a "risky" bot for the best of X games: value `u(points)` with slope `F(points)^(X-1)`, F the bot's own distribution of scores; score bins instead of one points output; play-outs average `u`.
+**The tile result below is limited:** moves were fixed, so bonuses that would open other moves are not in it.
+Leave the two PDFs and `IMG_5821.webp` out of commits.
+The user wants terse answers (caveman mode) and to be asked before long runs.
+
+
+## Rules in force and details of 2026-12-27
+Goal: points if won, 0 if lost; a win-rate loss of 1% is worth about 10 points to the user. The user plays on BoardGameArena with the page (http://127.0.0.1:8765, net w30, usual weights).
+
+**Rules the engine now follows** (whole games and page unless noted; user's ideas, all in `src/solo.cpp`, `src/lock.hpp`):
+1. Heat: never end a generation with 8 or more unless a card in hand or still unseen needs it that cold. Not Helion (heat is money).
+2. Plants: the same with maximum oxygen; also may wait while Herbivores is in hand or can still come.
+3. Where waiting is left open, it must look 3 points better (burden of proof; replays said waiting really loses about 0.4 to 0.5).
+4. Card actions that only give something are never skipped (not those that raise a parameter).
+5. Locks: once a plan wins whatever cards come up, never give that up.
+6. Cards are sold only if the money is used before the next cards are seen (Helion: nor if keeping them costs heat). Not at the end of the game.
+7. Last generation: plants become greeneries before passing, never for fewer points.
+   Added in the afternoon of 2026-12-27 (`narrow()`, `must_use()`, `delay_idle()` in `src/solo.cpp`): Space Elevator turns a steel into 5 M€ at once (unless Electro Catapult could take it); Catapult never unused with steel;
+   Aquifer Pumping and Water Import From Europa before the ocean of 18 M€; Caretaker Contract once the temperature is at its maximum (not Helion, not with Local Heat Trapping in hand); Security Fleet in the last generation;
+   Hired Raiders' steel waits if it would lie idle until the next generation; free offers (Invention Contest, Business Contacts) are always taken in full.
+   On 1200 paired deals no measurable change: score +0.005 +- 0.09, 98.08% wins both.
+8. Page only: cards that the best plans leave out are played out too, also at a purchase (not events); certain wins come first; your own tile moves ask for the space.
+
+Measured on w30, 6000 paired deals, rules 5 and 6 together: wins 96.1 to about 98.0%, score +1.5. Rule 7 is too small to see in 1000 games (run-to-run noise changes a third of the games). Rule 8 was checked on the flagged turn only.
+
+**Fixed:** plans of locks that no longer worked (5.8 per 1000 games, always 1 M€ short): free offers were not taken in full, though locks count 1 M€ for each such card. Now 0.0.
+**Cards with "or":** Hired Raiders can now also take 3 M€ (`other_stock`); before, the engine only knew the steel. The page names the options of Hired Raiders and Insulation and what Viral Enhancers gives.
+
+Idea, not decided: a note on plan steps that only become possible during the plan ("playable from 6% oxygen").
+
+**`lock-training` DONE (2026-12-27, 16:20), 10,000 same fresh deals, all played with locks, wins / score / VP when won:** usual w30 97.88 / 90.76 / 92.7, w32 98.03 / 91.81 / 93.7, **w33 97.90 / 91.92 / 93.9**; played light: w30 97.64 / 88.06 / 90.2, w32 97.65 / 88.23 / 90.4, w33 97.52 / 87.60 / 89.8.
+So training with locks and usual points gave about 1.1 points, all in VP; light points gave nothing. The page still uses w30; `--net data/solo_lock_usual/w33.bin` was offered. `improved` started from w33 at 16:22 (binary of 14:36: without dead cards, plants first). Proposed, not decided: restart it with spaces grouped by bonus plus one random space.
+
+**Running, was queued (user asked for it, 2026-12-27): `improved`**, `train/improved.py`, log `runs/improved.log`; starts by itself when `lock-training` has ended without error. 3 rounds of 80,000 games in `data/solo_improved`, from the last net of `data/solo_lock_usual`, with `--lock 10`, the purchase search and rule 7
+(`build/solo_gpu` rebuilt), and new `--spread 0.3`: 30% of self-play games try 3 other spaces for each tile, so that the net learns what they are worth (before, `--spots 3` cost 2.8 points because it had never seen them).
+At the end the starting net and the last two on the same 10,000 deals (seed 960000000), with 1 and with 3 other spaces: lines `==== wN, K other spaces`. To check: does the score rise, and does K = 3 now beat 1? The rounds' own `eval` uses 1.
+By hand after a stop: `run-exp improved nice -n 10 .venv/bin/python -u train/improved.py`. Not included: `--rescue`, placing all tiles of a plan together.
+
+**Locks and cards (user's question, checked 2026-12-27):** a lock only limits the choice; cards are still bought for points. 300 paired deals, w30: buying as usual against buying nothing once a lock is known: VP when won 92.9 / 76.3, +16.6 +- 0.5, better in 290 of 295 games won both ways, no game lost after a lock.
+**Flaw found, since fixed (see `proofs` above):** the page and its play-outs did not remember a known lock, they search for one again each time (play-outs width 10, page 40), so a certain win can be missed later and then lost: a plan marked certain won 99 of 100 play-outs. The proof was right: replayed on 200 decks it won all, and
+play-outs that were given the lock (`p.held`, `p.held_hand`, `p.ever_held` in `Advisor::test`) won all 200. Fix: give play-outs the lock found, and let the page keep the last lock and carry it on with `Lock::adapt`. Offered to the user.
+
+**Bundled sales (user's flag of 15:00, 2026-12-27), tested in a scratch copy, NOT in `src/` yet:** instead of opening a branch for every set of sales, a move that is k M€ short comes with each set of exactly k other cards sold for it (`offers()`); not for Helion (heat pays too), and passing in the last generation sells the rest.
+560 positions from 40 games, limit 60,000: full search has 2.3 / 4.2 / 6.1 times fewer positions with 1-2 / 3-4 / 5-6 cards in hand (time 1.5 / 2.8 / 3.7 times less), too big 80 before, 36 now; plan's worth 34 better, 446 equal, 0 worse.
+Beam in whole games: first 300 deals -0.75 +- 0.57 points; 1600 more (`sell-bundles`, seed 981000000, done): score -1.180 +- 0.253, VP when both won -0.307 +- 0.095 (bundled minus old). Code: `data/bundles/solo_bundles.cpp`.
+
+**Purchases are compared through one plan each (user's flag "check fishes", 15:10, 2026-12-27), since fixed:** `Advisor::choices` played out each set only with the net's favourite plan after it, and compares several plans only for the winning set. In the flag (Tharsis, generation 2) Comet + Fish + Import of Advanced GHG beat the same without Fish by 2.6 +- 0.3 VP (400 paired games), though Fish was played in 38 of 400:
+without Fish the net's favourite plan was a bad one (Corporate Stronghold). With the same plan (Import of Advanced GHG, Electro Catapult, pass) Fish costs 1.35 +- 0.29 VP; best without Fish 104.9, with 103.3. Fix: play out the best 2 or 3 plans of each of the top sets. Early Fish in 600 other games: bought 5 of 87 times in generations 1 to 7, never played.
+Two-ocean cards (Lake Marineris, Ice Asteroid, Giant Ice Asteroid): only the first ocean has other spaces tried; the second goes to the fixed rule's space. The order does not matter, the pair does.
+
+**Added late 2026-12-27 (user's rules; page is `mars-advisor-10`), all in `src/` but `build/solo_gpu` not rebuilt since 14:36:**
+- Dead cards (`Player::dead`: limit passed even with every slack that may still come; never with Mars University at hand): not bought, taken for nothing only if nothing better is offered (`pointless`), sold at once before anything else (`narrow`). 300 paired deals: +0.017 +- 0.012.
+- Page purchases: the best 3 plans of each set (2 in generation 1) are played out a little, the best 6 more. The Fish flag now gives Comet + Import of Advanced GHG without Fish.
+- Page remembers proved wins (`proofs`, `remember`, `carry`), and play-outs get them. A restart of the server forgets them.
+- Page shows each sale right before the paid move that needs it (`sell_late`), dead cards first. The search itself still sells first (see bundled sales).
+- No greenery of 23 M€ while plants can be converted, unless Electro Catapult may still want them (`narrow`): 800 paired deals -0.04 +- 0.10, neutral; NOT yet in the page's binary.
+
+**Tiles in hindsight (user's idea, 2026-12-27):** `solo hindsight` (`src/hindsight.hpp`, run `hindsight`, data and `table.py` in `data/hindsight`) replays finished games of w30 with the same cards, moves and order and looks for better spaces, knowing the whole game. See the table: `python3 data/hindsight/table.py data/hindsight/*.txt`.
+Gain about 0.5 VP with every payment kept possible, about 1.1 when 30 M€ may be borrowed. Check: scrambled tiles (7 to 8 VP lost) were repaired to within about 1 VP of the real game, so the search misses some and the true limit may be 1 or so higher. Not covered: when to place, other numbers of tiles, plans that would follow from more M€.
+So a tile net has little to win; "where" is nearly solved, "when" is not measured. Plants-first rule for greeneries (800 deals, -0.04 +- 0.10, neutral) goes on the page at its next restart.
+
+**Page corrections (user, 2026-12-27), on the page:** click a tile of yours, "Remove this tile" (event `untile SPACE`): also takes back the space's bonus, the M€ for oceans beside it, the Tharsis city income, and the ocean / oxygen / 8% temperature step with its TR; not what other cards gave for it.
+Click a card under "In play" to put it back in the hand or remove it (`hold`, then `drop`); "Correct the hand" also takes back played cards and events (`hold`): tags, card points and resources on it go, numbers and tiles stay for the user to correct. Checked on all flagged games: 127 tiles, 116 cards, and the page in Node with a stub page (not in a browser). Neutral tiles cannot be removed.
+
+**VP estimates are too low early (checked 2026-12-27, done):** `run-exp vp-bias`, files in `data/bias` (`bias.py`, `an.py`, `bias.jsonl`), w30 with `--lock 10 --spots 1`, seeds from 777000001.
+- Final VP minus the net's guess, won games, at the start of generation 2 / 5 / 8 / 11 / 14: page play-outs (`--buy 0`, 2000 games) +0.9 / +1.2 / +0.8 / +0.6 / 0.0; training play (`--buy 2 --grow 2`, 2000) +2.7 / +2.7 / +1.8 / +1.2 / +0.1; strong play (`--full 30000 --width 60 --buy 8`, 500) +3.0 / +3.2 / +2.4 / +1.5 / +0.1. One game varies by +- 7 VP at generation 2.
+- Same decks: training play beats the page's play-outs by 2.25 +- 0.13 VP (both won), 3.48 +- 0.30 score; strong play beats them by 2.8 +- 0.3 VP. The play-outs in `Advisor::test` use `buy = 0`. Offered: `buy 2, grow 2` there too. Not decided.
+- Flag of 14:17 (last ocean on the space with a card): the user was right, the page never tried that space (`--spots 1`). Offered: place all tiles of a plan together, exact points in the last generation first; then self-play with varied placements. Not decided.
+
+**Open:**
+- Small: Adaptation Technology still in hand does not count in the heat and plant rule (played, and Inventrix, do). Viral Enhancers' choice (plant or resource) is still made by the engine. The waiting rule still has the margin of 3 points; "never wait for unseen cards" was suggested, not decided.
+- `solo check` needs `--convert 0`: otherwise the brute force lacks the rules on passing and reports many missing ends (84,499 of 1.76 million; with 0: 47 of 1.57 million, before today's changes 27).
+- **Next training (user's idea, built, not started): `--rescue WIDTH`** in self-play and `train/solo.py`. Self-play without locks at full speed; a lost game is searched backwards for its last lock and played again from there on the same deck with locks kept.
+  Both endings are learned; positions before the lock get the win. Test with w30, 1200 games, width 40: 58 lost, 24 had a lock, all 24 won when played again (79.4 VP). Rebuild `build/solo_gpu` first. Compare with the lock training. Ask the user before starting.
+- Ideas agreed with the user, not started: train on the difference between two choices played out on the same decks (waiting, cards left out), instead of the margin of 3 points; list all draws in the last generation.
+- The net undervalues slow cards such as Herbivores (4 points in the user's flag). Idea, not started: count the points of a fixed plan to the end of the game exactly (as the lock search does for the win) and use that to compare plans, also in self-play.
+- Event cards that the best plans leave out are still not played out on the page.
 
 ## Goal
 Solo Terraforming Mars, "ideal luck": player picks all randomness, game must stay a legal
@@ -20,10 +147,96 @@ Goal: points if won, 0 if lost (changed by the user, see below). No branching ov
 What the neutral tiles say about the deck is ignored.
 **The user wants to see results before any long run.**
 
-**Start here (state at handoff, 2026-12-26, night).** The user is playing an example game on the advisor page and will report issues and interesting things,
-in chat or with "Flag this advice" (`web/flags.jsonl`; replay one by sending its `game` line to `build/advise advise --weights NET --missing 0.003`).
-Work through those first. The 8-hour training run was offered and **not** approved: do not start it without a yes. Codex has finished; its files may be edited again.
-The page is running (`run-exp mars-advisor ...`, newest one in `runs`) with w5. Nothing of this section is committed.
+**Older state (2026-12-26, about 21:00).** Goal is now **points if won, 0 if lost** (user). The user has stopped playing the example game.
+- **Running: `solo-score`** (`runs/solo-score.log`), self-play for that goal, approved by the user as a 30 minute trial: `run-exp solo-score nice -n 10 train/solo_score.sh 30`, folder `data/solo_score`,
+  w0 = `data/solo_full/w5.bin`. The same command goes on after the last finished round. Wait with `runs wait solo-score` in the background.
+  Check `eval: ... score` per round against the starting net with the same settings: **score 53.20, 72.45% wins, 73.4 VP when won**. The question: does the net learn to value point cards (VP when won up, wins not down)?
+  Settings `--buy 4 --full 3000` were chosen for speed only. Not a long run: ask the user before one (the 8 hours were never approved).
+- **Page** (2026-12-27): `run-exp mars-advisor python3 web/server.py`, http://127.0.0.1:8765, rebuilt, plays with the newest net of `data/solo_night` (w30); `--net FILE` for another one with 1118 inputs.
+- **Advisor changes (2026-12-27):** corporations are typed like cards; after taking a recommended set the plan already found is shown at once (`plain ` question, button "Compare other plans"); options of cards are named (Extreme-Cold Fungus: take 1 plant);
+  moving a tile onto a space with cards now asks for them also while an offer is open (they were dropped before);
+  the last greeneries are shown at the end (`last_greeneries()`; they were always counted) and now feed Herbivores;
+  payments with steel, titanium or Helion's heat are shown (`payment()` in `cardgame.cpp`, the engine's fixed rule: metal first without waste, titanium before steel, then M€; it never saves metal);
+  full search up to 3,000,000 positions (200,000 per set of cards) and `--spots 1` in search and play-outs. The page had no `--spots` before, though training used 1: worth about 4 points in quick play (79.9 to 84.0, 1500 deals); 3 is no better.
+- **`--convert` (user's rule, `must_convert()` in `src/solo.cpp`)**: 1 = never end a generation with 8 heat unless the step shuts out a card in hand or unseen by its highest temperature (steps 6, 8, 9, 10, plus slack), not for Helion; 2 = the same for plants to greenery (not with Herbivores in hand); 4 = never leave a pure-gain card action unused (Extreme-Cold Fungus, AI Central, free animals and microbes; not those that raise a parameter): +0.12 +- 0.03 points on 8,000 deals; default 7 = all.
+  Exceptions for greenery: also while Herbivores is in hand or can still come (user). Where an exception leaves waiting open, it must look `--proof` points better (default 3; user's idea of a burden of proof). `solo delays` replays such choices both ways on the same decks:
+  1000 games, the net claimed +0.88 (heat, 745 cases) and +0.71 (greenery, 1169), waiting really gave -0.41 +- 0.18 and -0.50 +- 0.20, with no sign that larger claims come true. In whole games (4000 deals) margins 1, 3, 100: +0.12, +0.20, +0.24 +- 0.20, so not proven there.
+  The page tries every placement of up to three last greeneries; the engine's quick rule missed 14 points in 1236 games.
+  Paired on w30, quick play: heat +0.44 +- 0.10 points, greenery +0.17 +- 0.07 (16,000 deals), both +0.70 +- 0.15 and wins +0.6 +- 0.2% (8,000). Also for self-play once `build/solo_gpu` is rebuilt.
+- **Points 10 times lighter (user's idea), 2026-12-27, `train/light_points.py`, log `runs/light-points.log`, done**: 1% of winning worth about 10 points instead of 1: `--vp 0.1 --base 83.8`. 4 rounds of 80,000 games each from w30 with today's rules, last two nets on the same 10,000 deals:
+  light w33 96.07% / 85.83 / 89.3 (wins / score / VP when won), light w34 92.49 / 81.13 / 87.7; usual w33 95.96 / 89.30 / 93.1, usual w34 95.68 / 89.23 / 93.3; usual nets played light 96.08 / 86.71 / 90.2 and 95.51 / 86.40 / 90.5.
+  Light nets swing from round to round (2000 deals: 97.05, 94.85, 95.35, 92.05%). Before training, w30 with the light weights only, 4000 paired deals: wins +0.20 +- 0.31%, score -2.59 +- 0.26. The user does not want the test that bans single cards.
+  Fresh deals (20,000, seed 940000000, no locks), wins / score: light w31 96.78 / 87.44 (picked after seeing results; the gain held), light w33 96.01 / 85.88, w30 96.07 / 89.35, w30 played light 95.91 / 86.62, usual w31 96.04 / 89.45, usual w33 96.19 / 89.65. So one good net, not steady progress.
+- **Locks (user's idea), `src/lock.hpp`, `--lock WIDTH` (10 in play, 0 = off)**: a plan that terraforms by gen 14 with the known cards and standard projects, whatever comes up (an unknown card counts as the 1 M€ it sells for). Once there is one, play only takes plans and purchases that keep one, else follows it. A found plan is a proof; none found proves nothing.
+  `solo locks --seeds FILE --limit WIDTH` looks for them at the start of each generation of played games. Light w31: 47% of the lost games of CrediCor, Ecoline, Helion, ThorGate had one (width 200), 29% over all corporations (width 40); 59% of won games had one in generation 1. All plans replayed on the real decks.
+  `eval` prints how often locks decided and "games lost after a lock", which must be 0.
+- **`--hold 1` (user's rule, default)**: no card is sold unless its money is used before the next cards are seen (`keep_unsold()`; for Helion not if it would cost heat): score +0.57 +- 0.12, wins +0.3 +- 0.15% (4000 paired deals).
+- Both together on w30, usual points, 6000 paired deals: wins +1.9 +- 0.2% (about 98.0%), score +1.53 +- 0.16, none lost after a lock. Self-play costs about twice the time with locks.
+- **DONE, result above (2026-12-27): `run-exp lock-training nice -n 10 .venv/bin/python -u train/locks.py`**, log `runs/lock-training.log`; the same command goes on where it stopped. 3 rounds of 80,000 games each for `data/solo_lock_usual` and `data/solo_lock_light` from w30 with `--lock 10`, then the last two nets and w30 on the same 10,000 deals (seed 950000000). Question: do wins learned with locks help further? See the lines `==== ... points`.
+- Page, after the user's Herbivores flag (net 4 points too low on it, never played out): for each card in hand that the net's best 6 plans leave out, its best plans with up to three different sets of cards are played out too (6 more at most; not events).
+  The turn shown after the best purchase is now picked by play-outs among its plans as well (about 4 s more). On the flag: 106.6 to 108.7 points. Not in self-play or `eval`, where the net alone still judges.
+- Last generation (user's rule, `plant_before_end()`): plants become greeneries before passing, on the spaces the end would use, never for fewer points; the space's bonus is then gained. BoardGameArena, where the user plays, counts Herbivores for greeneries after the end too, as the engine does.
+- Page: a move of your own that places a tile (hand card or "Any other move") first asks for the space on the map (`places` in the answer, `deal_spaces()`); 798 placements checked. Only the first tile of a move; the rest can be corrected as before.
+- Page: plans and purchases that keep a certain win come first and say "Win is certain" (search width 40); play-outs keep locks too. "Correct the hand" no longer suggests played cards.
+- **Net**: 1168 inputs (128 numbers on the position + 5 x 208 cards), two hidden layers of 256 with ReLU, 4 outputs (win, missing steps, points, M€); 366,084 weights; no policy, all choice is by search.
+- Next: greenery rule test (offered, not approved), steel or titanium shown on the page (flag 2), wider net, play-outs as training targets, tile placement.
+- Nothing of this section is committed. Codex has finished; its files may be edited.
+- Fixed from the user's play earlier: choice of bonus for Imported Hydrogen and others; the card box losing focus during a reveal.
+
+**`solo-score` has finished** (old inputs, 10,000 games a round). Start, then each round, as wins % / score / VP when won: 72.45 / 53.20 / 73.4, 66.20 / 48.37 / 73.1, 72.80 / 53.58 / 73.6, 72.30 / 53.32 / 73.7, 71.90 / 53.45 / 74.3, 73.60 / 54.59 / 74.2, 73.30 / 54.67 / 74.6 (score +- about 0.8).
+
+**New inputs and tile placement (user, 2026-12-26, built and tested, not trained yet):**
+- Inputs 1326: the "playable" flag per hand card is gone (3 hand totals instead); new are 6 x 61 one-hot map inputs (own greenery, city, ocean, special, neutral city, neutral greenery) and
+  4 numbers (city points now, room beside cities, most cities a greenery could touch, most greeneries a city could touch).
+- `--spots K` (0 to 3, default 0): each tile also tries up to K other spaces (best for points, room, bonus). Only the first tile of a move; the Tharsis starting city keeps the fixed rule.
+  Hook: `placing` in `game.hpp` (no effect unless active; `game.cpp` is shared with the cardless solver). With 0, 1000 games were the same as before.
+- `deal_vp` now also tries the last greeneries beside cities and counts the better way: 54 of 1000 games gained, 60 VP in all.
+- `train/new_inputs.py OLD.pt DIR` converts a net; w5 converted is `data/solo_map/w0.bin`. **Old nets do not load in new builds** (`build/advise` was rebuilt on 2026-12-27)
+  (`--net data/solo_map/w0.bin` works). `train/solo.py` keeps the inputs of the folder's w0.
+- 200 games with the converted net: spots 0, 1, 3 won 74, 76.5, 72% (+- 3): no difference seen; the net has not learned the map yet.
+- `solo check` on 40 games: 239 of 1.42 million end points missing without spots, 211 of 1.50 million with 3. Not looked into; a higher rate than noted below, other games.
+- **Audit by leaving inputs out** (saved games of `data/solo_full`, 3 seeds, held-out win loss): all 0.297, without "gone" cards **0.281**, without flags and gone 0.279, without flags 0.296 (1 seed). The gone cards help memorising.
+  1 seed each: without counters 0.296, without the one-hot generation and parameters 0.323, hidden 64 0.302. **User: keep the gone cards** (part of the game state), the counters, the one-hot inputs and hidden 256; more games per round in the overnight run.
+- **Points and M€ are now learned from won games only** (`--won-points`, always on in `train/solo.py`): the search multiplies them by the chance to win. Before, lost games counted too (58.5 VP against 66.7).
+  On saved games, 2 seeds: VP error in won games 2.45 to 2.22, bias -0.78 to -0.22; error of win x points unchanged (20.4 to 20.3).
+- **Gone cards, tested in play** (user leaned to dropping them for now; decision open again after this). All refitted on the 120,000 saved games, points from won games only, 1000 test deals, old binary:
+  from w5 with everything **77.3% wins, score 57.4**; without the flags 77.0%, 57.6; **without gone 45.5%, 34.1**; from random weights with gone 15.8%, without 24.4%. Held-out loss (0.32, 0.32, 0.32, 0.31, 0.30) does not predict play.
+  w5 relies on gone; a fresh net does better without. Both are ready: `build/solo_gpu` and `data/solo_map` without, `build/solo_gpu_gone` and `data/solo_gone` with (`DIR=data/solo_gone GONE=_gone` before `train/solo_map.sh`).
+  Inputs are now 1118 without and 1326 with gone; 600 training steps a round.
+- **`solo-gone` was stopped by the user after round 2** to restart it faster; rounds 1 and 2 are kept in `data/solo_gone` (full 3000, width 30: start 58.52, w1 49.25, w2 **60.01**, 77.7% wins).
+  Go on with: `run-exp solo-gone env DIR=data/solo_gone GONE=_gone nice -n 10 train/solo_map.sh MINUTES` (now beam width 20). Ask the user first. w2 with the new search: eval: won 77.35% +- 0.94 of 2000, score 59.48, missing 0.704, VP when won 76.9, 31372 evaluations per game.
+- **Restarted from round 2 for a 30 minute trial (user, 2026-12-26 late evening)**, beam width 20, name `solo-gone` (see `runs`). Compare each round with **60.0** (w2, beam 20). A long run after it: ask the user.
+- **`solo-gone-2` has finished** (with gone cards, beam 20), rounds 3 on, wins % / score / VP when won: 80.30 / 62.71 / 78.1, 82.90 / 65.53 / 79.1, 82.75 / 65.71 / 79.4, 85.65 / 70.21 / 82.0.
+- **DONE: `run-exp solo-count env DIR=data/solo_count nice -n 10 train/solo_map.sh 480`**, started 2026-12-26 about 23:15, beam 20, log `runs/solo-count.log`, nets `data/solo_count/wN.bin`, begins with round 6.
+  **Without the gone cards (user), only their number.** Start (w5 of `data/solo_gone` refitted by `train/drop_gone.py` on games 2 to 5): **61.33, 76.7% wins, 80.0 VP when won**; from random weights on the same games 26.4% wins.
+  To beat: `data/solo_gone` w5 with gone cards **65.71, 82.75%** (w3 62.71, w4 65.53; later rounds in `runs/solo-gone-2.log`). Nets of `solo_gone` need `build/solo_gone_run`; `build/solo_gpu` has 1118 inputs now, without gone cards.
+- More search with w13 (2000 deals, score against `--width 20 --buy 4 --spots 1` = 80.12): width 60 +0.47 +- 0.24, **`--buy 12` +1.67 +- 0.37** (3.2 times the positions), **`--spots 3` -2.76 +- 0.41** (the net has not trained on those spaces). Buying is what the net judges worst.
+- **DONE, night of 2026-12-27 (user is asleep, back 8 to 10, asked for these experiments and leaves the decisions open): `run-exp solo-night nice -n 10 .venv/bin/python -u train/night.py --until 07:50`**, log `runs/solo-night.log`; the same command goes on where it stopped.
+  From `data/solo_count` w16 (82.64 on the 2000 usual deals with the new purchase search; 81.29 with the old), 9 rounds of 80,000 games each: `data/solo_control`; `data/solo_gift` (`--gift 0.3`: in 30% of games one random
+  offered card must be taken and is never sold; the user said 10%, raised because a card would get only some 40 tries a round); `data/solo_nosale` (`--no-sale`: no selling in self-play, user's idea to teach long-term value of cards).
+  Judged by the mean of their last three nets on 6000 fresh deals with the usual play. The best goes on in `data/solo_night` with every change that beat the control, 160,000 games a round. Differences below about 0.7 are noise.
+  `solo-count` (40,000 games a round) went from 74.2 (round 6) to 81.9 (round 15), 81.3 (round 16); `solo-count-2` was stopped after minutes for this.
+  **Result** (score, mean of w23 to w25 on 6000 fresh deals, start 82.58): control 86.51, gift 86.30, no-sale 86.18: no measurable difference. Both changes off.
+  Then five rounds of 160,000 games from the control: `data/solo_night/w30.bin` **88.09, 95.27% wins, 92.5 VP when won** on 10,000 deals (its start w25 86.82, 95.41%). Points still rise, win rate has been flat since w25.
+  Cards per game, bought/played/sold (300 deals from 900010000): w16 15.0/12.7/2.3, control 16.4/14.1/2.1, gift 16.9/14.3/2.6, no-sale 18.4/15.3/3.0, w30 17.4/14.7/2.6. w30 buys 28 of 208 cards in under 3% of offers (control 38, gift 18, no-sale 19).
+- **DONE (2026-12-27, 07:35): `run-exp solo-forced`**, log `runs/solo-forced.log`, about 40 min: w30 on 100,000 deals from 910000000, with and without one forced random card it had declined (`eval --gift 1`, output `data/forced/gift{0,1}.txt`: seed, corporation, missing, VP, M€, card id, generation).
+  To check: per card, the paired difference in score (VP if won, else 0). A card that gains points when forced is wrongly declined.
+  **Result:** a forced declined card costs 1.81 +- 0.05 points (wins 95.26 to 94.15%), 2.8 in generation 1, 1.1 in generation 12. No card reliably gains (about 480 tries per card, +- 0.6); of the almost never bought: AI Central -2.1 +- 0.6, Research -2.7 +- 0.6, Anti-Gravity -0.1 +- 0.6.
+  This holds for how the net itself plays the card afterwards, not for perfect play. **Steelworks -6.2 +- 0.8, Ore Processor -6.1 +- 0.8, Pets -5.8 +- 1.0** lose more than the typical declined card, though they need not be played: perhaps the net overrates using them. Not tested; idea: ban each card from play and compare.
+  Scripts copied to `data/forced/forced.py`, `cards.py` (paths inside point at a scratch folder).
+- **Buying (user's idea), `--grow K --grow-first L`**: search no card and each card alone, then up to K (first ten cards: L) larger sets by the sum of what their cards add alone, plus the net's top `--buy`.
+  2600 offers of four with all 16 sets searched: the best has 0, 1, 2, 3, 4 cards in 32, 42, 21, 5, 0.5%; 35% of the best sets of two or more hold a card that alone is worse than nothing.
+  Points lost against the best, searches: net top 4 0.37, 4.0; net top 8 0.03, 8.0; this with K 2 and top 2 0.05, 5.7. In play with w13: `--buy 1 --grow 1 --grow-first 3` +1.35 +- 0.43 at 1.3 times the positions; `--buy 8` +1.46 at 2.1 times.
+- `train/solo_map.sh` now uses `--buy 2 --grow 2`, 80,000 games and 1200 steps a round (`GAMES`, `STEPS`); the running copy of `solo-count` still has the old settings unless noted here.
+- Why: fresh nets trained on rounds 3 and 4, tested on round 5, 3 runs, win loss: with gone cards 0.229, without 0.215, only the number 0.213. Swapping them between games moved the win chance of w4 by 17 points: it leaned on them.
+- **Speed (2026-12-26)**: the beam scored positions one by one on the CPU (65% of the CPU time). Now a whole layer goes to the GPU, and the search made while buying is reused. Games identical (120, CPU).
+  Self-play alone on the machine, w2, 1000 games: old 30.0 games/s; new with full 3000 80.7; beam only (`--full 1`) width 30 90.7, 15 134.4, 10 163.7. Beams now also get the exploration noise.
+- **Full search against beam only**, 1000 deals, net w0, score against full 3000 with width 30 (57.44): beam 60 +1.26 +- 0.47, 30 +0.26 +- 0.42, 15 -0.29 +- 0.55, 10 -0.64 +- 0.61.
+  Again with w2, 2000 deals, score (against 15), self-play games/s: 15 59.29, 134; 20 60.01 (+0.72 +- 0.30), 113; 25 59.92 (+0.64 +- 0.34), 99; 30 59.76 (+0.48 +- 0.34), 91; 60 60.65 (+1.36 +- 0.37), 58.
+  Width 30 prunes a position that could still reach a best plan in 2.7% of prunes, and misses the best plan in 2.6% of turns: moves mostly commute (93% of pairs possible in both orders), so another order survives.
+  `solo beams` compares found values.
+- Later: two runs from scratch, with and without gone, for the same time. The version without gone, not started: `run-exp solo-map nice -n 10 train/solo_map.sh MINUTES` (40,000 games a round, `--spots 1`, folder `data/solo_map`). Not beside `solo-score`. Ask the user before starting.
+
 **Found from the user's game (2026-12-26, later):**
 - *Building Industries bought, sold a generation later.* Purchases were judged by the net alone, with no search. Now `--buy K` (`src/solo.cpp`) searches the turn after each of the K best sets
   (user's idea too; 16 = every set of four cards). 2000 fixed deals, w5, `--full 30000`: **70.75% with `--buy 0`, 79.0% with `--buy 8`**; **79.80% with `--buy 16`**. Those runs predate the rule
@@ -32,13 +245,13 @@ The page is running (`run-exp mars-advisor ...`, newest one in `runs`) with w5. 
   The page now plays every plan and set out on shuffled decks for 4 s (`test GAMES ` before the game, `kSeconds` in `src/advisor.hpp`; at least 20 decks) and ranks by that. Steps within a plan reuse its result (`followed()` in `web/app.js`), undo is cached, and a question overtaken by a newer one is dropped. Play-outs use the net with quick search and `--buy 0`.
 - **New goal (user, 2026-12-26): points if won, 0 if lost**, instead of win first and points only once Mars is terraformed (that gave points no worth until then, and a jump for finishing early).
   `--vp 1 --missing 0.2` in `src/solo.cpp`. 2000 fixed deals, w5, `--buy 0`: 70.8% wins either way, VP when won 69.0 to 71.6, mean score 48.9 to 50.7 (+1.8 +- 0.5); small weights (0.0005 to 0.004) gain 0.5 to 1.2.
-  Together with `--buy 8`: `runs/vp-buy.log`. The page uses it. `train/solo.py` does not yet: it needs `--vp`, `--buy`, and noise and missing-step price on the new scale (about 70 times larger).
+  **Together with `--buy 8` no gain with w5**: old goal 78.65% wins, 70.9 VP when won; new goal 74.45%, 74.0 VP; score lower by 0.63 +- 0.58. More points per win, fewer wins: the net's estimates are too rough for the trade.
+  `train/solo.py --score --buy K` trains for the new goal.
 - Open, second line of `web/flags.jsonl`: the page should say when a card is paid with steel or titanium.
 - Offered to the user, not yet approved: a rule never to pass with a greenery (or 8 heat for a temperature step) available unless a hand card needs the plants or low oxygen; measure on the 2000 fixed deals.
 - `tools/card_fate.py GAMES [show options]`: share of bought cards played or sold. `--buy 0`: 19% sold at once.
 - Ideas, not tested: play-out results as training targets; games without cards mixed into training (user asked; the warm net came from the ideal-luck card games, there is no net for play without cards).
 
-Found by the user so far, both fixed: no choice of bonus for Imported Hydrogen; the card box lost focus after each letter during a reveal (two boxes with one id; needs a page reload).
 - `src/deal.*` the game on a real deck (wraps the card engine; also all points and extra microbes/animals), `src/solo.cpp` self-play, eval, show, count,
   `train/solo.py` the loop, `train/solo_net.py` the net (win, missing steps, VP, M€), `tests/test_deal.cpp`. Commands: `NOTES.md`.
 - Trial, 10 rounds of 15,000 games without search, one run each, 5 to 6 minutes: from scratch 15.1%, warm start from `data/alpha_net.bin` 24.7% (4000 fixed deals).

@@ -1184,6 +1184,7 @@ std::vector<Card> make_cards() {
         c.type = Type::Event;
         c.tags = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
         c.stock[ST] += 2;
+        c.other_stock[MC] += 3;
         cards.push_back(std::move(c));
     }
     {  // #126

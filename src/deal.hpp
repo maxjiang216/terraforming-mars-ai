@@ -51,9 +51,15 @@ constexpr int kLastGeneration = 14;  // the game always lasts this long, won or 
 
 // Points at the end, plants already turned into greeneries. Phase::Over only for a true score.
 int deal_vp(const Deal& d);
+Mask last_greeneries(const Deal& d);  // where those greeneries go
+// The best places for them by trying all (up to three; else as above), and the points then. Slow.
+std::pair<int, Mask> best_last_greeneries(const Deal& d);
 
 Deal new_deal(const Setup& setup, Corp corp);
 void reveal(Deal& d, const std::array<uint8_t, kMaxCards>& deck);
+// Phase::Reveal without knowing the cards: nothing is bought, and a card that is drawn or kept for
+// free counts as the 1 M€ it can always be sold for. What works from here works whatever comes up.
+void reveal_blank(Deal& d);
 
 // Phase::Choose. Takes the set (a subset of the offer, at most `keep`, affordable).
 int most_choices(const Deal& d);
@@ -65,8 +71,20 @@ void choose(Deal& d, const CardSet& take);
 // the plain move takes the plants.
 constexpr int kSell = kMoves;
 constexpr int kDealMoves = kSell + kMaxCards;
-void deal_moves(const Deal& d, std::vector<int>& moves);
+// With `spots`, a move that places a tile also comes with up to so many (at most 3) other spaces for
+// its first tile, chosen for points, room around it and bonus. The plain move uses the engine's space.
+// 4: for each kind of bonus the space with most of it and the one with most points; 9: every legal space.
+void deal_moves(const Deal& d, std::vector<int>& moves, int spots = 0);
+Mask tile_spaces(const Deal& d, int move);  // where the first tile of a legal move (without a space) may go; 0: no tile
+constexpr int kChoiceMoves = 1 << 19;  // more than there are negative moves
+inline bool is_sale(int move) { return move >= kSell && move < kDealMoves; }
+inline int with_space(int move, int space) { return move >= 0 ? move + kDealMoves * (space + 1) : move - kChoiceMoves * (space + 1); }
+inline int space_of(int move) { return (move >= 0 ? move / kDealMoves : -move / kChoiceMoves) - 1; }  // -1: the engine's
+inline int without_space(int move) { return move >= 0 ? move % kDealMoves : -(-move % kChoiceMoves); }
+bool deal_legal(const Deal& d, int move);  // any legal space, not only those deal_moves() offers
+Mask deal_spaces(const Deal& d, int move, int* engines = nullptr);  // where the first tile of a legal move may go, and the engine's space; 0: no tile
 void deal_play(Deal& d, int move);
 std::string deal_move_name(int move);
+Payment deal_payment(const Deal& d, int move);
 
 }  // namespace mars

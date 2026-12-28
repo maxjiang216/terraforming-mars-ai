@@ -124,9 +124,9 @@ bool place(State& s, Tile tile, Mask allowed) {
         for (int k = 0; (spot = ranked_space(s, tile, k)) >= 0; ++k)
             if (allowed & bit(spot)) break;
     }
-    if (spot < 0) return false;
+    if (spot < 0 || (tile == Tile::Ocean && s.oceans >= kMaxOceans)) return false;
+    if (placing.active) spot = pick_space(legal_spaces(s, tile) & (allowed ? allowed : ~Mask{0}), spot);
     if (tile == Tile::Ocean) {
-        if (s.oceans >= kMaxOceans) return false;
         put_tile(s, tile, spot);
         ++s.oceans;
         gain_tr(s);
@@ -205,6 +205,7 @@ void place_ocean(State& s, int choice, int* placed) {
     if (s.oceans >= kMaxOceans) return;
     int i = ranked_space(s, Tile::Ocean, choice);
     if (i < 0) return;
+    if (placing.active) i = pick_space(legal_spaces(s, Tile::Ocean), i);
     put_tile(s, Tile::Ocean, i);
     if (placed) *placed = i;
     ++s.oceans;
@@ -251,6 +252,8 @@ bool apply(State& s, Action a, int choice, int* placed) {
                                          : Tile::Greenery;
         spot = ranked_space(s, tile, choice);
         if (spot < 0) return false;
+        // place_ocean() below picks for itself.
+        if (placing.active && tile != Tile::Ocean) spot = pick_space(legal_spaces(s, tile), spot);
         if (placed) *placed = spot;
     } else if (choice > 0) {
         return false;
@@ -322,13 +325,17 @@ void produce(State& s) {
     ++s.generation;
 }
 
-int final_vp(State s) {
+void place_last_greeneries(State& s) {
     while (s.plants >= plants_per_greenery(s)) {
         int i = ranked_space(s, Tile::Greenery, 0);
         if (i < 0) break;
         s.plants -= plants_per_greenery(s);
         put_tile(s, Tile::Greenery, i);
     }
+}
+
+int final_vp(State s) {
+    place_last_greeneries(s);
     int vp = s.tr + std::popcount(s.greeneries);
     for (Mask c = s.cities; c; c &= c - 1)
         vp += std::popcount(board()[std::countr_zero(c)].neighbours &

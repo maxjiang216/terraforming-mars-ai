@@ -25,7 +25,7 @@ HAND = {
     'Energy Tapping': ['c.prod[EN] += 1;'],
     'Flooding': ['c.oceans = 1;'],
     'Great Escarpment Consortium': ['c.req_steel_prod = true;', 'c.prod[ST] += 1;'],
-    'Hired Raiders': ['c.stock[ST] += 2;'],
+    'Hired Raiders': ['c.stock[ST] += 2;', 'c.other_stock[MC] += 3;'],
     'Immigrant City': ['c.city = 1;'],
     'Imported Hydrogen': ['c.stock[PL] += 3;'],
     'Indentured Workers': ['c.special = Special::IndenturedWorkers;'],

@@ -75,3 +75,10 @@
   - Result: won by round (2000 deals, full search) 63.45 68.10 68.60 69.45 70.70; the starting net on the same deals is in HANDOFF.md.
 - buy-eval (2026-12-26): purchases searched together with the turn (`--buy K`), K = 0, 8, 16: `build/solo eval --games 2000 --seed 900010000 --threads 20 --weights data/solo_full/w5.bin --missing 0.003 --full 30000 --buy K`. Check: won, against 70.75% for K = 0.
   - Result: K = 0 70.75, K = 8 79.0 (+- 1.0), K = 16 79.80.
+- solo-score (2026-12-26): 30 minutes of self-play for points if won, 0 if lost: `run-exp solo-score nice -n 10 train/solo_score.sh 30`. Check: score per round against 53.20 for the starting net (72.45% wins, 73.4 VP when won), same 2000 deals and settings.
+- vp-buy (2026-12-26): old against new goal with `--buy 8` (2000 deals from 900010000, w5, GPU). Result: score 55.8 against 55.1, difference -0.63 +- 0.58.
+- solo-gone (2026-12-26, overnight, 8 hours): self-play with map inputs, one other space per tile, points from won games, gone cards kept. Command and what to check: HANDOFF.md.
+- solo-count (2026-12-26, overnight, 8 hours): self-play without the gone cards, only their number. Command and what to check: HANDOFF.md.
+- solo-night (2026-12-27): three branches of self-play (control, a random card, no selling), then the best goes on. Command and what to check: HANDOFF.md.
+- solo-forced (2026-12-27): 100,000 deals with and without one forced declined card, net solo_night/w30. Command and what to check: HANDOFF.md.
+- lock-training (2026-12-27): three rounds each with usual and light points, locks kept in self-play. Command and what to check: HANDOFF.md.

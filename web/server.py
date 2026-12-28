@@ -20,11 +20,11 @@ FILES = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascrip
 
 def newest_net():
     """The last round of the first training folder that has any."""
-    for folder in ('solo_full', 'solo_warm'):
+    for folder in ('solo_night',):  # older folders have other inputs and do not load
         nets = list((ROOT / 'data' / folder).glob('w[0-9]*.bin'))
         if nets:
             return max(nets, key=lambda p: int(p.stem[1:]))
-    raise SystemExit('no trained net in data/solo_full or data/solo_warm; give one with --net')
+    raise SystemExit('no trained net in data/solo_night; give one with --net')
 
 
 class Engine:
@@ -39,7 +39,7 @@ class Engine:
             if mine != self.latest:  # the page was reloaded or went on while this waited
                 return json.dumps({'error': 'replaced by a newer question'})
             if self.process is None or self.process.poll() is not None:
-                self.process = subprocess.Popen([ROOT / 'build/advise', 'advise', '--weights', self.net, '--missing', '0.2', '--vp', '1',
+                self.process = subprocess.Popen([ROOT / 'build/advise', 'advise', '--weights', self.net, '--missing', '0.2', '--vp', '1', '--spots', '1',
                                                  '--threads', str(os.cpu_count())],
                                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
             try:
