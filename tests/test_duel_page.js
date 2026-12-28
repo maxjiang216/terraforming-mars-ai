@@ -59,6 +59,7 @@ async function play(number) {
     else if (a.phase === 'foebuy') await act('foebuy', Math.min(rnd(5), Math.floor(a.state.p[1].stock[0] / 3)));
     else if (a.phase === 'reveal') {
       if (foe && !a.search) await act('foekeep', a.price ? (a.state.p[1].stock[0] >= 3 ? rnd(2) : 0) : a.keep);
+      else if (a.search && rnd(2)) await act('searched', rnd(2));
       else { await enter(foe ? 1 : a.draw + a.look + a.search); await act('reveal'); }
     } else if (a.phase === 'discard' && foe) await act('foediscard', rnd(2));
     else if (a.phase === 'place' && (foe || rnd(2))) await act('space', a.legal[rnd(a.legal.length)].m[1]);

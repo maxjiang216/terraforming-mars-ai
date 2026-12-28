@@ -8,7 +8,7 @@
 Another phone game with the new net is the best outside test. The two-player work is committed on branch `duel` (2026-12-28), not pushed; nets and games in `data/` are not in git.
 
 **Running** (all light; leave the user's page `mars-advisor-14` on port 8765 alone)
-- `mars-duel-advisor-7`: adviser, http://127.0.0.1:8767, net `data/duel_2/w27.bin`. It keeps the engine it started with: after `make build/duel` restart it. The game is
+- `mars-duel-advisor-9`: adviser, http://127.0.0.1:8767, net `data/duel_2/w27.bin`. It keeps the engine it started with: after `make build/duel` restart it. The game is
   kept in the browser, so a restart loses nothing. `web/duel.html` and `web/duel.js` are read on every load: the user only reloads.
 - `mars-duel`: recorded games, http://127.0.0.1:8766/duel.html (both sides, all scores) and /duel_player.html (one player's view).
 - **`duel-1` finished** (22:31). Each round against the one before, base / Corporate Era: w1 61.2% / 62.8%, w2 60.1% / 63.7%, w3 54.4% / 55.1% (+- 1.4). Win loss train / held out in round 3: 0.443 / 0.458 and 0.422 / 0.423, so hardly any memorising. Play 485-589 s a round (my tests ran beside it).
@@ -21,8 +21,15 @@ Another phone game with the new net is the best outside test. The two-player wor
   Against the hand-made score 48.8% +- 2.2 base, 49.8% +- 2.4 Corporate Era (400 games each); against w3 10.3% +- 1.7 and 14.7% +- 1.9 (300 each). It plays 14 to 16 cards, no more than w3.
 - CFR (user's question): not now. The fault is wrong values, not being exploited through hidden cards. Worth trying from it: targets with less luck in them (lower `--decay`), a softer choice in self-play.
 
+**Phone game of 2026-12-28 with w27** (base, Inventrix against ThorGate, won 118:77, `data/duel_live/b92e7b5204.txt`)
+- Fixed: Search For Life can be entered without the card, which the phone does not show (event `searched HIT`).
+- Fixed (flag 3, a free point not taken): in the last generation with the other player passed, passing had its exact score but a turn of two actions only the net's guess, too low. Now such a turn is worth at least what passing after it gives (`Chooser::floor`). Of equal endings the one with more M€ is preferred, so left-over cards are sold.
+- Still open: plans of three or more actions at the end are found two at a time, so a point can still be missed (here 142 chosen, 143 possible by Birds, sale and greenery).
+- Thermalist funded in generation 8 at 20 heat to 6 but heat production 6 to 9, by 0.2 points over the next choice; then 24 heat spent on temperature, and lost 6 to 40. A judgement of the net, kept as a test position (event 151).
+- The net's strength by corporation, rounds 24 to 27: Tharsis 68% / 65% and Ecoline 63% / 60% lead, UNMI, ThorGate and PhoboLog trail; hardly any matchup effects beyond one ranking.
+
 **Taking feedback**
-- The user flags positions on the page (`web/duel_flags.jsonl`; none yet) or just says what looks wrong. `python3 tools/duel_flag.py [N] [--net W]` prints a flag with today's advice.
+- The user flags positions on the page (`web/duel_flags.jsonl`) or just says what looks wrong. `python3 tools/duel_flag.py [N] [--net W]` prints a flag with today's advice.
 - The page's game is saved at every step (`data/duel_live`, one file per deal): `python3 tools/duel_flag.py --live [--at K]` shows it now, or after K events.
 - Page habits carried over from solo (user, 2026-12-27): what to pay with and which option of a card (`note()`, `payment()` in `src/duel.cpp`), sales last and heat / plants first
   where the turn ends the same (`Story::tidy`, display only), typed corporations, a tile moved to its real space (the page rewrites the placement in the game; if that fails, moved without

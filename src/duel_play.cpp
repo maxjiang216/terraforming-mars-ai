@@ -446,6 +446,24 @@ struct Chooser {
     // Values on the scale of the score: bonus * P(win) + margin; exact once the game is over.
     double score(const Value& v) const { return brain.bonus * v.win + v.margin; }
     Value exact(const Duel& d, int me) const { return {static_cast<float>(result(d, me)), static_cast<float>(points(d, me) - points(d, 1 - me)), 0}; }
+    // M€ break a tie of points, so of two equal endings the richer one is better. Too small to outweigh a point.
+    double score(const Value& v, const Duel& d, int me) const {
+        return score(v) + (d.over ? 1e-4 * std::clamp(d.p[me].stock[MC] - d.p[1 - me].stock[MC], -1000, 1000) : 0);
+    }
+    // In the last generation, once the other player has passed, we may pass after this turn too: what that gives is known
+    // exactly, and the position is worth at least as much. We are asked again before passing, so more can still be done.
+    double floor(Value& v, const Duel& d, int me) const {
+        const double s = score(v, d, me);
+        if (!brain.finish || d.over || !d.terraformed() || d.turn != me || !d.p[1 - me].passed || d.to_buy || phase(d) != Phase::Act || d.p[me].first_action) return s;
+        Duel e = d;
+        duel::play(e, {Kind::Pass});
+        if (!e.over) return s;
+        const Value sure = exact(e, me);
+        const double least = score(sure, e, me);
+        if (least <= s) return s;
+        v = sure;
+        return least;
+    }
 
     template <class At> void evaluate(int n, At at, [[maybe_unused]] const Duel& root, int me, std::vector<Value>& values, size_t first = 0) {
         values.resize(first + n), positions += n;
@@ -587,20 +605,23 @@ struct Chooser {
             drop_dominated(ends, me, scored);
             evaluate(static_cast<int>(ends.size() - scored), [&](int i) -> const Duel& { return ends[scored + i].d; }, root, me, values, scored);
         }
-        return pick(ends, values, explore);
+        return pick(ends, values, explore, me);
     }
-    Choice pick(const std::vector<Candidate>& list, const std::vector<Value>& values, bool explore) {
+    Choice pick(const std::vector<Candidate>& list, std::vector<Value>& values, bool explore, int me) {
+        thread_local std::vector<double> scores;
+        scores.resize(list.size());
+        for (size_t i = 0; i < list.size(); ++i) scores[i] = floor(values[i], list[i].d, me);
         std::normal_distribution<> noise(0, 1);
         Choice best;
         size_t at = 0;
         for (size_t i = 0; i < list.size(); ++i) {
-            const double s = score(values[i]) + (explore && brain.noise > 0 ? brain.noise * noise(rng) : 0);
+            const double s = scores[i] + (explore && brain.noise > 0 ? brain.noise * noise(rng) : 0);
             if (s > best.score) best.score = s, at = i;
         }
         best.turn = list[at], best.value = values[at];
         if (trace) {
             trace->count = static_cast<long>(list.size()), trace->options.clear();
-            for (size_t i = 0; i < list.size(); ++i) trace->options.push_back({list[i], {}, values[i], score(values[i])});
+            for (size_t i = 0; i < list.size(); ++i) trace->options.push_back({list[i], {}, values[i], scores[i]});
             std::stable_sort(trace->options.begin(), trace->options.end(), [](const Option& a, const Option& b) { return a.score > b.score; });
         }
         return best;
@@ -610,7 +631,7 @@ struct Chooser {
     Choice set(std::vector<Candidate>& list, const Duel& root, int me, bool next) {
         thread_local std::vector<Value> values;
         evaluate(static_cast<int>(list.size()), [&](int i) -> const Duel& { return list[i].d; }, root, me, values);
-        if (!next || brain.sets < 2) return pick(list, values, true);
+        if (!next || brain.sets < 2) return pick(list, values, true, me);
         std::vector<std::pair<double, int>> order;
         for (size_t i = 0; i < list.size(); ++i) order.emplace_back(-score(values[i]), static_cast<int>(i));
         std::sort(order.begin(), order.end());

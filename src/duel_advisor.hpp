@@ -15,6 +15,7 @@
 //   move KIND ID OPTION A B           an action or tile of the player to move
 //   reveal CARD..                     cards we drew, then looked at
 //   foesell N, foekeep N, foesearch CARD, foediscard N
+//   searched HIT                      Search For Life of either player when the card is not shown: 1 if it gained a science resource
 // Corrections, without any other effect: set PLAYER FIELD VALUE, tile SPACE KIND OWNER, hold CARD, drop CARD,
 //   table PLAYER CARD, untable CARD, count CARD N, goal K OWNER, award K OWNER, act CARD USED, turn PLAYER LEFT
 struct Advisor {
@@ -185,6 +186,11 @@ struct Advisor {
         } else if (word == "foesearch") {
             numbers(1), need(acting && d.turn == 1 && phase(d) == Phase::Reveal && d.search, "no search now");
             found(card(v, 0)), turn_up(v);
+        } else if (word == "searched") {
+            numbers(1), need(acting && phase(d) == Phase::Reveal && d.search && !d.draw && !d.look && (v[0] == 0 || v[0] == 1), "no search now");
+            const int who = d.turn;
+            turn_up({});  // the card stays among the unseen ones
+            if (v[0]) d.p[who].played.each([&](int c) { if (std::string(cards()[c].name) == "Search For Life") d.p[who].counter[holder_slot(c)] = 1; });
         } else if (word == "foediscard") {
             numbers(1), need(acting && d.turn == 1 && phase(d) == Phase::Discard, "nothing to discard now");
             uint8_t c = kNoCard;

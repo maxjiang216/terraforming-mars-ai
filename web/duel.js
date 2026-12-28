@@ -76,6 +76,7 @@ const actions = {
   take() { const ids = [...form.take].map(n => id[n]).join(' '); return add([(answer.phase === 'corporation' ? `begin ${corpId[form.corp]} ` : 'take ') .concat(ids).trim()]); },
   foe(x) { return add([`foe ${corpId[form.foeCorp]} ${x}`]); },
   foebuy(x) { return add(['foebuy ' + x]); },
+  searched(x) { return add(['searched ' + x]); },
   foekeep(x) { return add(['foekeep ' + x]); },
   foediscard(x) { return add(['foediscard ' + x]); },
   offer() { return add(['offer ' + form.picked.map(n => id[n]).join(' ')]); },
@@ -307,7 +308,7 @@ function right() {
   const now = answer.view;
   if (phase === 'reveal') {
     const need = limit(), both = answer.draw && answer.look;
-    return `<h2>${answer.search ? 'Enter the card Search For Life turned up' : both ? `Enter the ${answer.draw} card(s) you drew, then the ${answer.look} you look at` : `Enter the ${need} card(s) you ${answer.look ? answer.price ? 'may buy' : 'look at' : 'drew'}`}</h2>${picker(need)}<button class="main" data-do="reveal" ${form.picked.length === need ? '' : 'disabled'}>Continue</button>`;
+    return `<h2>${answer.search ? 'Enter the card Search For Life turned up' : both ? `Enter the ${answer.draw} card(s) you drew, then the ${answer.look} you look at` : `Enter the ${need} card(s) you ${answer.look ? answer.price ? 'may buy' : 'look at' : 'drew'}`}</h2>${picker(need)}<button class="main" data-do="reveal" ${form.picked.length === need ? '' : 'disabled'}>Continue</button>${answer.search ? searchedButtons : ''}`;
   }
   const others = answer.legal.filter(m => m.m[0] !== PLACE).sort((a, b) => (b.score ?? -1e9) - (a.score ?? -1e9));
   return `<div class="now" style="--who:var(--p0)"><h2>${phase === 'place' ? 'Your tile: click an outlined space' : phase === 'discard' ? 'Mars University: discard a card to draw one?' : `Your turn, ${answer.left} action${answer.left > 1 ? 's' : ''} left`}</h2>
@@ -315,12 +316,14 @@ function right() {
 ${others.length ? `<details ${form.more ? 'open' : ''}><summary>Any single action, with what it costs</summary><div class="chips">${others.map(moveButton).join('')}</div></details>` : ''}${phase === 'act' ? foot : ''}</div>`;
 }
 
+const searchedButtons = '<p>Card not shown? Say only whether Search For Life gained a resource:</p><div class="chips"><button data-do="searched" data-x="1">Gained a resource</button><button data-do="searched" data-x="0">Nothing gained</button></div>';
+
 function foe() {
   const v = answer.view, view = `<p class="note">Now by the net: you win ${percent(v[0])}, margin ${signed(v[1], 1)}</p>`;
   const box = (title, body) => `<div class="now" style="--who:var(--p1)"><h2>${key(1)}${title}</h2>${view}</div><div class="scroll">${body}</div>`;
   if (answer.phase === 'place') return box('Where did the opponent put the tile?', '<p>Click the space on the map.</p>');
   if (answer.phase === 'discard') return box('Mars University: did they discard a card to draw one?', '<div class="chips"><button data-do="foediscard" data-x="1">Yes</button><button data-do="foediscard" data-x="0">No</button></div>');
-  if (answer.phase === 'reveal') return answer.search ? box('Which card did Search For Life turn up?', picker(1) + `<button class="main" data-do="reveal" ${form.picked.length ? '' : 'disabled'}>Continue</button>`)
+  if (answer.phase === 'reveal') return answer.search ? box('Which card did Search For Life turn up?', picker(1) + `<button class="main" data-do="reveal" ${form.picked.length ? '' : 'disabled'}>Continue</button>` + searchedButtons)
     : box(`They look at ${answer.look} card(s): how many did they ${answer.price ? 'buy' : 'keep'}?`, answer.price ? counted('foekeep', 0, answer.keep) : counted('foekeep', answer.keep, answer.keep));
   const group = (title, test) => { const l = answer.legal.filter(m => test(m.m)); return l.length ? `<h2>${title}</h2><div class="chips">${l.map(moveButton).join('')}</div>` : ''; };
   const plays = form.card && answer.plays[form.card], hand = answer.state.p[1].hand.length;
