@@ -1,6 +1,15 @@
 # Two players
 
-## START HERE (2026-12-28, 18:45)
+## START HERE (2026-12-28, 20:45)
+State and next steps are as in the 18:45 handoff below. New this evening:
+- **Phone game with 5 players, Corporate Era, advised by `data/table_3/w9.bin`** (`data/duel_live/5e665488ac.txt`; we are Interplanetary Cinematics). Last saved in generation 12, the last one, 90 points against 59 for the next. The final result was not entered.
+  Page: `run-exp mars-table-advisor-14 python3 web/server.py --table --net data/table_3/w9.bin`, http://127.0.0.1:8768.
+- **Fault found, NOT fixed** (fix offered, not answered): `settle()` in `web/duel.js`. If the numbers typed at our turn fit no way the others' moves can have gone, all deductions are dropped and only the numbers typed are set (`have.flatMap`), measured from the first way.
+  Seen at events 541 to 553: UNMI's Local Heat Trapping gave 2 animals to Small Animals, but as Ecoline's plant production was typed as 5 (7 expected, no way gives 5), UNMI kept the 4 plants until set by hand. Predators and Ants were lost the same way: without that number the only way that fits has them eat from CrediCor's Herbivores and UNMI's Decomposers.
+  Proposed: take the way that agrees with most of the numbers typed, then set what is left. Needs a case in `tests/test_duel_unseen.js`. Why Ecoline's production was off by 2 is not known. The card's own rule in the engine is right.
+- **Win rate by corporation**, w7 to w9 each against the net before, from the match lines of `runs/table-3-2.log` and `runs/table-3-more.log` (deals partly repeated, corporations chosen by the net), 3 / 4 / 5 players, Corporate Era: Tharsis 69 / 65 / 66%, Mining Guild 45 / 27 / 15, Ecoline 38 / 29 / 15, Interplanetary Cinematics 31 / 25 / 16, CrediCor 29 / 16 / 14, Helion 26 / 13 / 15; the others below. Base: Tharsis 58 / 61 / 65%, CrediCor 36 / 24 / 15, Ecoline 38 / 21 / 12.
+
+## Handoff at 18:45 (2026-12-28)
 - **`table-3` DONE, 9 rounds, no failures**: 3 to 5 players from table_pilot/w4 (= w0 there), `data/table_3`, 36,000 games a round, `--pairs 300`, about 14 minutes a round (53 games/s). Best net so far for 3 to 5: `data/table_3/w9.bin`. To go on: the command in `data/table_3/more.sh` with new minutes. Logs `runs/table-3-2.log`, `runs/table-3-more.log`.
   One seat with the new net against w0 in all others, 600 games each, base / Corporate Era, +- 1.2 to 1.9:
 
