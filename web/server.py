@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local page that advises during a solo game: python3 web/server.py [--net FILE] [--port 8765]
 With --duel: during a two-player game (web/duel.html, src/duel_advisor.hpp, port 8767, flags in web/duel_flags.jsonl).
+With --table: the same with 3 to 5 players (build/table, port 8768).
 
 Serves web/index.html and web/app.js on this machine only, and passes each question to
 `build/advise advise` (src/advisor.hpp). Advice you flag on the page goes to web/flags.jsonl.
@@ -21,11 +22,11 @@ FILES = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascrip
 DUEL_FILES = {'/': ('duel.html', 'text/html'), '/duel.js': ('duel.js', 'text/javascript')}
 
 
-def newest_duel_net():
-    """The last round of the two-player training folder that was written to last."""
-    nets = list((ROOT / 'data').glob('duel*/w[0-9]*.bin'))
+def newest_duel_net(name='duel'):
+    """The last round of the training folder that was written to last: data/duel* for two players, data/table* for more."""
+    nets = list((ROOT / 'data').glob(f'{name}*/w[0-9]*.bin'))
     if not nets:
-        raise SystemExit('no two-player net in data/duel*; give one with --net')
+        raise SystemExit(f'no net in data/{name}*; give one with --net')
     return max(nets, key=lambda p: p.stat().st_mtime)
 
 
@@ -41,8 +42,8 @@ def newest_net():
 class Engine:
     """One search process; it is started again if it dies."""
 
-    def __init__(self, net, duel=False):
-        self.duel, self.net, self.lock, self.process, self.latest = duel, net, threading.Lock(), None, 0
+    def __init__(self, net, duel=False, table=False):
+        self.table, self.duel, self.net, self.lock, self.process, self.latest = table, duel, net, threading.Lock(), None, 0
 
     def ask(self, line):
         self.latest = mine = self.latest + 1
@@ -52,7 +53,7 @@ class Engine:
             if self.process is None or self.process.poll() is not None:
                 command = [ROOT / 'build/advise', 'advise', '--weights', self.net, '--missing', '0.2', '--vp', '1', '--spots', '1', '--threads', str(os.cpu_count())]
                 if self.duel:  # nearly every turn in full, and more sets of cards played on than in training
-                    command = [ROOT / 'build/duel', 'advise', '--weights', self.net, '--limit', '30000', '--sets', '16']
+                    command = [ROOT / ('build/table' if self.table else 'build/duel'), 'advise', '--weights', self.net, '--limit', '30000', '--sets', '16']
                 self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
             try:
                 self.process.stdin.write(line + '\n')
@@ -146,10 +147,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--net', type=Path)
     ap.add_argument('--duel', action='store_true')
+    ap.add_argument('--table', action='store_true')
     ap.add_argument('--port', type=int)
     args = ap.parse_args()
-    args.port = args.port or (8767 if args.duel else 8765)
-    engine = Engine((args.net or (newest_duel_net() if args.duel else newest_net())).resolve(), args.duel)
+    args.port = args.port or (8768 if args.table else 8767 if args.duel else 8765)
+    engine = Engine((args.net or (newest_duel_net('table') if args.table else newest_duel_net() if args.duel else newest_net())).resolve(), args.duel or args.table, args.table)
     server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(engine, args.port))
     print(f'net {engine.net.relative_to(ROOT)}\nopen http://127.0.0.1:{args.port}', flush=True)
     server.serve_forever()

@@ -40,6 +40,7 @@ def main():
     ap.add_argument('--plateau', type=float, default=0, help='if a net wins less than this %% against the one 5 rounds back: first 1.5 times the games '
                     '(same number of positions saved, for GPU memory), next time --limit 3000; 0: never')
     ap.add_argument('--table', action='store_true', help='2 to 5 players: build/table')
+    ap.add_argument('--fewest', type=int, default=2, help='with --table: the smallest number of players')
     ap.add_argument('--start', nargs=2, metavar=('NET', 'MODEL'), help='stand for round 0')
     args = ap.parse_args()
     if not (0 < args.games <= SEED_BLOCK and args.rounds < TEST_SEED // SEED_BLOCK):
@@ -79,6 +80,8 @@ def main():
         if not data.exists():
             command = [binary, 'selfplay', '--games', games if r else args.first or args.games, '--seed', 1 + r * SEED_BLOCK, '--threads', args.threads,
                        '--out', data, '--keep', keep, '--limit', limit, '--any-corp', 0.1, '--players', 0 if args.table else 2]
+            if args.table:
+                command += ['--fewest', args.fewest]
             if r:
                 command += ['--weights', net(r - 1), '--noise', args.noise, '--random', 0.01, '--lambda', args.decay if r >= 3 else 1]
                 old = [net(k) for k in sorted({r - 2, r - 4, r - 8}) if k >= 0]
@@ -96,7 +99,7 @@ def main():
         trained = time.monotonic()
         test = [binary, 'match', '--a', net(r), '--seed', TEST_SEED, '--threads', args.threads, '--limit', args.limit]
         if args.table:  # the first net is the yardstick; about as many games for every number of players
-            for n in (2, 3, 4, 5):
+            for n in range(args.fewest, 6):
                 for other in sorted({0, r - 1}):
                     print(f'-- {n} players, w{r} against w{other} in all other seats', flush=True)
                     run(*test, '--players', n, '--b', net(other), '--pairs', args.pairs * 2 // n)

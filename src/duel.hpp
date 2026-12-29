@@ -112,6 +112,7 @@ enum class Kind : uint8_t {
 };
 enum Project : uint8_t { PowerPlantProject, AsteroidProject, AquiferProject, GreeneryProject, CityProject };
 constexpr uint8_t kNoCard = 255;
+constexpr uint8_t kAllMetal = 15;
 struct Move {
     Kind kind = Kind::Pass;
     uint8_t id = 0;       // card, project, milestone, award or space; Discard: kNoCard declines
@@ -119,6 +120,7 @@ struct Move {
     uint8_t a = kNoCard;  // card that gets the microbes, is copied, or is robbed
     uint8_t b = kNoCard;  // card that gets the animals or other resources
     uint8_t target = kNoCard;  // with three or more players: whom it hits
+    uint8_t save = 0;          // metal not paid with though it could be, M€ instead: steel, and titanium * 16; kAllMetal: none is used
     bool operator==(const Move&) const = default;
 };
 
@@ -145,6 +147,7 @@ std::array<int, 6> point_parts(const Duel& d, int player);
 int points(const Duel& d, int player);  // as if the game ended now (plants stay plants)
 // The best of the others, by points and then money; and points ahead of them.
 int rival(const Duel& d, int player);
+int rival(const Duel& d, int player, std::array<int, kSeats>& opponent_points);
 int margin(const Duel& d, int player);
 // Of a finished game: 1 for the first place, 0 for any other, shared where points and money are the same.
 double result(const Duel& d, int player);

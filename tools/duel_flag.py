@@ -34,15 +34,19 @@ def main():
                 'note': f'live game, {len(events)} events', 'game': ';'.join(events[:args.at])}
     else:
         flag = [json.loads(l) for l in args.file.read_text().splitlines()][args.number]
+    game = flag['game'].split(';')[0].split()
+    many = len(game) > 4 and int(game[4]) > 2  # game CORPORATE STARTER DRAFT PLAYERS
     net = args.net or flag['net']
+    if many and 'table' not in net:
+        net = str(max((ROOT / 'data').glob('table*/w[0-9]*.bin'), key=lambda p: p.stat().st_mtime).relative_to(ROOT))
     print(f"{flag['time']}  {flag['net']}\nNOTE: {flag['note']}\nGAME: {flag['game']}\n")
-    out = subprocess.run([ROOT / 'build/duel', 'advise', '--weights', net, '--limit', '30000', '--sets', '16'], input=flag['game'] + '\n', capture_output=True, text=True, cwd=ROOT).stdout
+    out = subprocess.run([ROOT / ('build/table' if many else 'build/duel'), 'advise', '--weights', net, '--limit', '30000', '--sets', '16'], input=flag['game'] + '\n', capture_output=True, text=True, cwd=ROOT).stdout
     a = json.loads(out)
     if 'error' in a:
         raise SystemExit(a['error'])
     s = a['state']
     print(f"{'Corporate Era' if a['corporate'] else 'base'}, generation {s['gen']}, {a['phase']}, {s['temp']} C, oxygen {s['oxygen']}, oceans {len(s['ocean'])}, net now {a.get('view')}")
-    for who, p in zip(('WE', 'THEY'), s['p']):
+    for who, p in zip(['WE'] + (['THEY'] if len(s['p']) == 2 else [f'PLAYER {q}' for q in range(1, len(s['p']))]), s['p']):
         print(f"{who} {p['corp']}: TR {p['tr']}, {p['points']} points, " + ', '.join(f'{n} {x} ({y:+})' for n, x, y in zip(RES, p['stock'], p['prod'])))
         print('  hand: ' + (', '.join(p['hand']) if who == 'WE' else f"{len(p['hand'])} cards") + '\n  in play: ' + ', '.join(p['played']) + (f"  resources {p['on']}" if p['on'] else ''))
         print(f"  greeneries {p['green']}, cities {p['city']}, other {p['special']}")

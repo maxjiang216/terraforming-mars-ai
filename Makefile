@@ -137,7 +137,8 @@ build/table: src/duel_play.cpp src/duel_advisor.hpp src/duel_solo.hpp src/duel_n
 	$(CXX) $(CXXFLAGS) -DSEATS=5 -march=native -ffast-math -pthread -flto=4 -DWITH_GPU -o $@ src/duel_play.cpp build/duel_net.o $(DUEL_SRC) \
 	  -L$(TORCH)/torch/lib -Wl,--no-as-needed -ltorch -ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -Wl,--as-needed -ldl \
 	  -Wl,-rpath,$(TORCH)/torch/lib -Wl,-rpath,$(TORCH)/nvidia/cu13/lib -Wl,--allow-shlib-undefined
-build/duel_cpu: src/duel_play.cpp src/duel_advisor.hpp src/duel_solo.hpp $(DUEL_DEPS) | build
+build/table_cpu: CXXFLAGS += -DSEATS=5
+build/duel_cpu build/table_cpu: src/duel_play.cpp src/duel_advisor.hpp src/duel_solo.hpp $(DUEL_DEPS) | build
 	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/duel_play.cpp $(DUEL_SRC)
 build/duel_net.o: src/duel_net.cpp src/duel_net.hpp | build
 	$(CXX) $(CXXFLAGS) -march=native -isystem $(TORCH)/torch/include -isystem $(TORCH)/torch/include/torch/csrc/api/include -c -o $@ $<

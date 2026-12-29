@@ -1,30 +1,99 @@
 # Two players
 
-## START HERE (handoff, 2026-12-28, about 11:55)
-**Goal now:** one net for 2 to 5 players, made from the two-player net. The user finds two-player play good enough for now (details under "Three to five players" below).
+## START HERE (2026-12-28, 18:45)
+- **`table-3` DONE, 9 rounds, no failures**: 3 to 5 players from table_pilot/w4 (= w0 there), `data/table_3`, 36,000 games a round, `--pairs 300`, about 14 minutes a round (53 games/s). Best net so far for 3 to 5: `data/table_3/w9.bin`. To go on: the command in `data/table_3/more.sh` with new minutes. Logs `runs/table-3-2.log`, `runs/table-3-more.log`.
+  One seat with the new net against w0 in all others, 600 games each, base / Corporate Era, +- 1.2 to 1.9:
 
-**Running: `table-pilot`** (4 rounds, about 16 minutes each, started 11:29, should end about 12:35). Round 1 is done, one seat with w1 against w0 (the copied two-player net) in all others, 600 games each, base / Corporate Era, +- 1.6 to 1.9:
+  | players | even | w2 | w4 | w6 | w7 | w8 | w9 | w9 against w8 |
+  |---|---|---|---|---|---|---|---|---|
+  | 3 | 33.3% | 39 / 35 | 39 / 42 | 44 / 42 | 45 / 43 | 45 / 46 | **43 / 46** | 37 / 36 |
+  | 4 | 25% | 30 / 31 | 32 / 33 | 35 / 40 | 39 / 41 | 36 / 39 | **37 / 43** | 27 / 27 |
+  | 5 | 20% | 23 / 22 | 25 / 27 | 25 / 32 | 31 / 31 | 28 / 32 | **28 / 33** | 20 / 23 |
 
-| players | w1 wins | even |
-|---|---|---|
-| 2 | **29.2% / 21.2%** | 50% |
-| 3 | 50.9% / 48.4% | 33.3% |
-| 4 | 43.7% / 35.8% | 25% |
-| 5 | 36.3% / 33.7% | 20% |
-
-So one round helped a lot with 3 to 5 players and cost a lot with 2. Not known yet whether later rounds win that back.
+  Mean of the six against w0 (even 26.1): w4 33.0, w5 35.7, w6 36.3, w7 38.2, w8 37.8, w9 38.3. Slowing down, but w9 still beats w8 (mean 28.2). Two players not tested: keep `data/duel_2/w27.bin` there. Tharsis Republic still wins 57 to 82% of its games.
+- Codex is done: `TABLE_SPEED.md`, 13% faster under a CPU quota, play unchanged (checked again here).
+- **Everything is committed** on `duel` (not pushed), except the user's two PDFs and `IMG_5821.webp`, left out on purpose. Nothing is running, the adviser pages are off.
+- Adviser tests after Codex's change: `test_duel_unseen.js` and `test_duel_page.js` (2 and 4 players) pass. `test_duel_advisor.py` on two new games each: with 2 and 3 players every position and view is the same, 1 to 4 choices of about 250 differ (cause not looked into); 5 players, 300 of 300 the same. With `LATER=1` one of the 5-player recordings (seed 910000005, `--limit 30000 --sets 16`) stops: the M€ and heat of a Helion opponent differ by 3 after Giant Ice Asteroid. The test never enters `heatpaid`, which the page asks for, so probably the test's gap; not proven. The engine from before Codex's change gives exactly the same on these recordings.
 
 **Next**
-1. Read `runs/table-pilot.log` when it is done (`runs`; to be woken once: `runs wait table-pilot` in the background). Look at 2 players first, then the gain over the round before with 3 to 5.
-2. Check whether the chance to win is still too hopeful halfway through the game (numbers for the start net are below).
-3. If 2 players stays worse: ideas, untested: a smaller learning rate than 1e-3 for a net that is already good, more games before the first training, or simply keeping `data/duel_2/w27.bin` for two players.
-4. Tell the user the results and ask before any longer run. Then the adviser page for more opponents (`src/duel_advisor.hpp` and `web/duel.*` are for two players; events need whom a move hits).
+1. Proposed, NOT approved: does dealing more corporations at random help (`--any-corp`, now 0.1, fixed in `train/duel.py`: needs an option)? Two runs of about 4 rounds from `data/table_3/w9.bin` and `model9.pt`, with and without, then matches between them; about 2 hours, laptop hot (CPU 100 C, GPU 87 C), so best while the user is away. If it does not help, go on with plain training from w9.
+2. Untested idea: inputs that say what the unused actions could bring right now (see `table-decay` below).
+3. Agreed and not done: the false drop of the win chance at the start of each generation (display only).
 
+**Care with the machine:** `free -m` and temperature first, one heavy job at a time, memory limit.
+
+## Handoff before that (2026-12-28, about 16:05)
+**Where things stand**
+- The user wants a better 3 to 5 player net. Before the long training they asked whether the net has holes or is just undertrained. Answer so far: mostly undertrained, no big hole found ("Search for holes" below; 5 players, Corporate Era only).
+- **Codex is, or was, making the 3 to 5 player training faster**: task in `CODEX_TABLE_SPEED.md`, its report will be `TABLE_SPEED.md`. At 16:04 there was no report yet, but `src/duel_play.cpp`, `src/duel.cpp` and `src/duel.hpp` had changed since 15:54, presumably by Codex. Nobody here has read or checked those changes. They sit in the same uncommitted tree as our own work.
+- The laptop went down about 15:50 while six recordings of mine ran at once. Cause not proven: memory (1 GB was free) or heat (one recording with 16 threads reached 100 C in 5 seconds).
+- **Nothing of ours is running.** All pages went down with the laptop; the user said the adviser pages are not needed now.
+
+**Next**
+1. Ask whether Codex is finished, then read `TABLE_SPEED.md` and `git diff src Makefile`. Check its claim that play is unchanged: `build/test_duel`, `build/test_table` with 3 and 5 players, `test --weights` in both builds, the byte comparison on the CPU, and that the adviser still builds and passes `tests/test_duel_unseen.js`, `tests/test_duel_page.js` and `tests/test_duel_advisor.py`.
+2. Offered, not answered: a short training test with more corporations dealt at random (`--any-corp`, now 0.1, set in `train/duel.py`), against the same training without it, since Tharsis wins 71% of its games.
+3. Other idea for before the long run, untested: inputs that say what the unused actions could bring right now (see `table-decay` below).
+4. The long training on 3 to 5 players, up to 9 hours: approved by the user in principle, only after these checks. Get a clear yes before starting it.
+5. Agreed and not done: the false drop of the win chance at the start of each generation (display only). The other agreed fix, working out the opponents' last turns, looks unnecessary: the net is fair there on average. The user has been told this and has not answered.
+
+**Care with the machine:** look at `free -m` and the temperature first, one heavy job at a time, with a memory limit. `tools/table_holes/go.sh CMD` runs a command on four slow cores with 3 GB.
+
+**Earlier state (13:45 and the afternoon)**
+
+**Goal now:** one net for 2 to 5 players, made from the two-player net. The user finds two-player play good enough for now (details under "Three to five players" below).
+
+**`table-pilot` FINISHED** (4 rounds, no failures). One seat with the new net against w0 (the copied two-player net) in all others, 600 games each, base / Corporate Era, +- 1.6 to 1.9:
+
+| players | even | w1 | w2 | w3 | w4 | w4 against w3 |
+|---|---|---|---|---|---|---|
+| 2 | 50% | 29 / 21 | 38 / 40 | 43 / 40 | **40 / 39** | 50 / 50 |
+| 3 | 33.3% | 51 / 48 | 56 / 53 | 55 / 56 | **59 / 58** | 36 / 40 |
+| 4 | 25% | 44 / 36 | 46 / 41 | 50 / 47 | **51 / 49** | 27 / 27 |
+| 5 | 20% | 36 / 34 | 43 / 40 | 46 / 41 | **47 / 44** | 22 / 21 |
+
+- 3 to 5 players: much stronger, still gaining at 3 players in round 4, hardly at 4 and 5.
+- 2 players: won back part of round 1's loss, then stood still from round 3. Cause not tested.
+- Too hopeful halfway: fixed. w4 in every seat, 60 games a mode, halfway it says 35 / 34% (truth 33), 26 / 25% (25), 19 / 19% (20). At the start it is now 2 to 5 points too low with 3 to 5 players.
+
+**Since then (2026-12-28 afternoon)**
+- **Adviser for 3 to 5 players**: `run-exp mars-table-advisor-13 python3 web/server.py --table --net data/table_pilot/w4.bin`, http://127.0.0.1:8768. Same source as for two (`src/duel_advisor.hpp`, `web/duel.*`), engine `build/table`. No draft. Opponents are entered in turn order from P1 on (`foe CORP N PLAYER`). Flags go to the same file, `tools/duel_flag.py` picks the engine by the game.
+  Tests: `tests/test_duel_advisor.py` (recorded games of any number of players; now also compares the net's view at every step) and `node tests/test_duel_page.js NET SEED GAMES PLAYERS`.
+- The adviser counts the draw pile, so it knows of a reshuffle at once (nearly every 5-player game has one). The old "5 of 991 choices differ" was the test's fault: it made up the second corporation.
+- **How much metal to pay** is a choice now (`Move::save`, `add_savings()`): one or two units less than possible, or none. About 8% slower; no change in strength with nets that never trained with it (two players 48.3 / 50.6%, five 20.7 / 18.8%, even is 20). `match --metal 0`, `--metal-b 0` turns it off.
+- `tools/duel_probe.py POSITIONS NET..` measures the combinations the user flagged. table_pilot/w4: 2 steel are worth +1.05 with Catapult and Elevator unused, +1.00 with both used, though 12 M€ are worth +6.2. Same fault with Ants and with Regolith Eaters at full oxygen.
+- `table-decay` FINISHED (data/table_decay/run.sh, log runs/table-decay.log): targets that lean on the next few positions (`--lambda 0.7` against 0.95, 2 rounds of 12,000 games each from table_pilot/w4) do NOT teach the combinations: 2 steel +1.14 with both actions unused, +1.10 with both used (12 M€: +5.9); Ants and Regolith Eaters unchanged too. Strength of 0.7 against 0.95: 33.9 / 35.5% with 3 players (even 33.3), 20.4 / 18.0% with 5 (even 20), so no difference.
+  Both beat w4 with 4 players: 29.5 / 31.0% (0.95) and 31.0 / 32.1% (0.7), even 25, +- 1.3. So plain training still gains.
+  The cards are rare: in 8 Corporate Era games of 5 players, 40 hands, Space Elevator and Nitrite Reducing Bacteria were played once each, Electro Catapult, Ants and Regolith Eaters never. Guess, untested: too few examples for an effect that needs two rare things at once. Idea: inputs that say what the unused actions could bring right now with what is in stock (worked out by the engine, no rule of thumb); needs a wider net, `train/widen.py` could carry the weights over.
+- Only what cannot be seen of the others is asked, and only at our turn or just before our research, for all of them at once, one block for each player (user; never between their turns): numbers that tell how they paid and what they did (`unsure` in the answer), and once a generation, at our first turn, the hands, from which follow the cards bought and the M€. The numbers expected include all that was played and produced since. Helion's heat is also asked with its hand, as research can be paid with it (`warm`). Events: `foelater`, `foe CORP 99`, `foekeep 99` for Business Network, `hands`, `heatpaid`, `synced`; `holds`, and `synced` between turns, are only for games saved by earlier versions. Tests: `node tests/test_duel_unseen.js NET`, `LATER=1 tests/test_duel_advisor.py` (`PEEK=0` for games recorded before `draws_first`).
+- Cards we draw with our last action are asked at our next turn or research, when the phone shows them (events `later`, `drew`); until then our hand holds stand-ins.
+- All these questions ask what the phone shows now, never what was done (user), also for cards played in several ways, such as Robotic Workforce (production) or Sabotage: the engine replays the ways the turn may have gone (`ways`) and asks the fewest numbers that tell them apart (`ask`); the page puts in the way that gives the numbers typed. If several others placed oceans since our last move, their M€ tell who placed which (phase `oceans`, event `placed`).
+- Search: drawing a card first and then acting is worth at least the same pair the other way round (`Chooser::draws_first`, user: Restricted Area first; `--peek 0` turns it off). Before, the search stopped at the draw and the net alone judged it. All changed choices in the recorded games are such swaps. Strength with 5 players and w4 against itself without it: 19.5 +- 0.5% base, 20.1 +- 0.7% corporate (even 20), 400 games each; two players not measured.
+- The page has the solo replay's icons, player colours (click the square), opponents at the foot of the columns, P numbers, reseating, and how opponents paid.
+- Training on 3 to 5 players only (`train/duel.py --table --fewest 3`) is approved by the user, up to 9 hours, but AFTER these checks (user). A first start (`table-2`) was stopped in round 1; delete `data/table_2` or give another folder, since it keeps the old engine.
+
+**Search for holes in table_pilot/w4** (2026-12-28, 160 Corporate Era games of 5 players, w4 in every seat, limit 1000; asked by the user before the long training)
+- Win forecast right after the player's own move is fair: -0.0 +- 0.3 points; 80-90% said, 87% happened. The margin is 0.9 too low there. When the others have moved since, the forecast sinks to -2.0 before the next own move: self-play records positions after the mover's own choice only (`record()`), so the net never learned the others. Moves are chosen on fair positions; the number the page shows between turns, and before our move, is not.
+- Typical error of the margin 4.1 in the last generation, 5.8 with 3 left, 7.3 with 8 left; 41% of games are won by 0 to 2 points. 40 simple numbers of the position (stocks, production, awards, tiles..) explain at most 5% of the errors on held-out games: no single big blind spot. Own M€ production and own plants are rated a little too high.
+- Passing in the last generation while a rich opponent (46 M€ or more) plays on: said 21%, happened 19%. Fair.
+- Tharsis Republic wins 71 +- 4% (130 of 160 games had it; even 20), about 13 cities a game. The rule is right, and the others are not blind to it: 1.97 +- 0.04 cities each with Tharsis in the game, 2.63 +- 0.06 without (30 games); one standard city gives its builder +2.8% and Tharsis -0.5%. So most training games are about one corporation. Idea, untested: more corporations dealt at random in self-play (`--any-corp`, now 0.1).
+- Not done: the forecast between the end of research and our first turn counts four unpaid new cards for each opponent (display only, 10 to 17 points too low in the user's game).
+- Scripts in `tools/table_holes/`, games in `data/table_holes.pkl`: `extract.py` records (it pauses when hot), `drift.py`, `resid.py`, `last.py`, `corp.py`, `feed.py` read them (the last three also take the path of `resid.py`). Not measured: 3 and 4 players, base games.
+- The user's lost 5-player game (`data/duel_live/53d50ad2ef.txt`): 62:60 for the user when the entries stop; Interplanetary Cinematics' last turn is missing, two greeneries with its 51 M€ would give it 63. The user followed the top suggestion nearly always. Farming, CrediCor's Zeppelins and a city moved the Banker award by 3 points each time.
+- Heat: 16 threads took the CPU to 100 C in 5 seconds; four slow cores (12-15), 8 threads and pauses stay at 83 to 90 C. The laptop went down earlier that day.
+
+**Next, as written at 13:45** (2, 4 and the first of 5 are done, 3 is approved, see above)
+1. Suggested first: why the net misses how two things go together. Five cases from the user's game, all under "Phone game of 2026-12-28 with w27, Corporate Era" below: microbes with their Ants, steel with Elevator and Catapult unused, Mineral Deposit with buildings to pay for, Regolith Eaters' action with oxygen full, plants with the land running out. It rates each thing at a fixed price; the inputs it would need are there, and w20 and w25 do the same where checked. First question: are such small effects (under a point) lost in the noise of the training targets, or can the net not represent them? More rounds alone did not help.
+2. How much metal to pay as a choice of the search (`pay_card()` always pays metal first), in self-play too; measure what it costs in speed.
+3. Training on 3 to 5 players only, from `data/table_pilot/w4.bin`, up to 9 hours, proposed and NOT approved. Needs `selfplay --players` for 3 to 5 (0 deals 2 to 5) and first `make build/table`: it has neither today's pass scoring nor the strict tile rule. Keep `data/duel_2/w27.bin` for two players unless a new net beats it. Other ideas for 2 players, untested: a smaller learning rate than 1e-3, more games before the first training.
+4. The adviser page for more opponents (`src/duel_advisor.hpp` and `web/duel.*` are for two players; events need whom a move hits).
+5. Small, offered: count the draw pile in the adviser so that it sees the reshuffle at once; the strict tile rule in the solo engine too; whether the net judges the length of the game well (play a position on with heat held and with heat spent); whether the 230 M€ and 41 plants left over could have been points (play on from about generation 15).
+
+**NOT COMMITTED** (tested; this list is from 13:45, everything since is not committed either): the note on Olympus Conference (`note()`), the scoring of turns after the other player has passed (`Chooser::floors`), no card whose tile fits nowhere (`must_place()`), tests for the first and the last, the user's new flags, this file.
 Committed on branch `duel`, nothing pushed. Nets and games in `data/` are not in git. Left out on purpose: the user's two PDFs and `IMG_5821.webp`.
 Left from two players, offered and not taken up: planning the whole ending instead of two actions at a time (a point can be missed), and checking how often the margin disagrees with the predicted parts (the net spent heat it needed for Thermalist though its own award forecast fell).
 
-**Running** (all light; leave the user's page `mars-advisor-14` on port 8765 alone)
-- `mars-duel-advisor-9`: adviser, http://127.0.0.1:8767, net `data/duel_2/w27.bin`. It keeps the engine it started with: after `make build/duel` restart it. The game is
+**Was running before the laptop went down, now all off** (`mars-advisor-14` on port 8765 is the user's own page; the names in `runs` may still be listed)
+- `mars-duel-advisor-18`: adviser, http://127.0.0.1:8767, net `data/duel_2/w27.bin`. It keeps the engine it started with: after `make build/duel` restart it. The game is
   kept in the browser, so a restart loses nothing. `web/duel.html` and `web/duel.js` are read on every load: the user only reloads.
 - `mars-duel`: recorded games, http://127.0.0.1:8766/duel.html (both sides, all scores) and /duel_player.html (one player's view).
 - **`duel-1` finished** (22:31). Each round against the one before, base / Corporate Era: w1 61.2% / 62.8%, w2 60.1% / 63.7%, w3 54.4% / 55.1% (+- 1.4). Win loss train / held out in round 3: 0.443 / 0.458 and 0.422 / 0.423, so hardly any memorising. Play 485-589 s a round (my tests ran beside it).
@@ -54,6 +123,19 @@ Left from two players, offered and not taken up: planning the whole ending inste
 - Still open: plans of three or more actions at the end are found two at a time, so a point can still be missed (here 142 chosen, 143 possible by Birds, sale and greenery).
 - Thermalist funded in generation 8 at 20 heat to 6 but heat production 6 to 9, by 0.2 points over the next choice; then 24 heat spent on temperature, and lost 6 to 40. A judgement of the net, kept as a test position (event 151).
 - The net's strength by corporation, rounds 24 to 27: Tharsis 68% / 65% and Ecoline 63% / 60% lead, UNMI, ThorGate and PhoboLog trail; hardly any matchup effects beyond one ranking.
+
+**Phone game of 2026-12-28 with w27, Corporate Era** (Saturn Systems against Tharsis, `data/duel_live/5b02ded581.txt`)
+- Flag 4: advises adding a microbe to an empty Nitrite Reducing Bacteria while the opponent has Ants and nothing else to feed it. Wrong judgement of the net: it gives about +0.43 margin for each microbe there, the same with and without Ants in play (w20 and w25 too). If Ants takes one every generation, we never get to 3, and each one is half a point for them. Test position for the next net: the first microbe should be worth less than nothing here. No rule patched in. The game was won anyway (margin forecast +43).
+- Flag 5: Tectonic Stress Power (16 M€) paid with all 4 steel and 8 M€, 76 M€ in hand, Space Elevator and Electro Catapult both unused. Two causes. The rules part: `pay_card()` always pays metal first, so keeping 2 steel (12 M€ from the two actions, for 4 M€ more paid) is never in the list. The net part: after the card, w27 rates 0 steel and 68 M€ at 143.66 and 2 steel and 64 M€ at 143.58, though the second can take 12 M€ for the steel this generation; w20 and w25 lean the same way. Fix, not started: how much metal to pay as a choice of the search, in self-play too.
+  Next turn it placed a greenery on a steel space and had 1 steel again, so the loss was smaller than first told. But that is not why the net chose it: it says 2 steel are worth +0.4 margin whether the two actions are unused or used, with 0 or 10 plants, in w20, w25 and w27, and in a close game too (12 M€: +1.4 to +1.9). Same fault as with Ants: it adds up single values and misses how two things go together.
+- Flag 6, FIXED: with the other player passed it passed with heat, plants and free actions left (events 191 and 217 to 219). Turns that end in a pass were scored behind the production, turns that go on before it, which the net rates about 1 lower. Now a turn is worth at least what passing after it gives, in every generation (`Chooser::floors`, before only in the last). Generation 13 then goes on with Titanium Mine, Livestock, Catapult, heat, two greeneries, and passes. 800 games a mode against the old scoring: 50.6% / 51.9% (+- 1.1 / 1.2), so no clear gain in strength. `match --finish-a 1` is the old way. `build/table` is not rebuilt yet.
+- Flag 7: Mineral Deposit not bought in generation 14 (`--at 220`): 3 to buy and 3 to play with Earth Catapult, for 5 steel, about 4 M€ gained with Titanium Mine, Food Factory and Noctis City to spend it on. The net rates the buy at -0.08, though it prices 5 steel at +1.0 and 6 M€ at -0.7. Wrong judgement, small.
+- Flag 8: Regolith Eaters played for 11 M€ in generation 19 with oxygen full. Real gains are small: Decomposers 3 to 4, Olympus Conference 0 to 1, Scientist (funded) 7 tags to 4 instead of 6. w27 rates it +0.51 over playing nothing, w25 -0.12, w20 +0.12, so mostly noise. In w27 +0.43 of it goes away when the card's action counts as used, though that action can bring nothing any more: another thing that only matters together with another (action, oxygen full).
+- Flag 9, FIXED: Lava Flows advised with no volcanic space left (rule above). `build/table` not rebuilt.
+- Deck shuffled again in generation 20 (event 485, their AI Central drew cards 207 and 208 of 208): self-play handles it exactly, the adviser only notices when a card we discarded turns up again. Offered, not done: count the draw pile in the adviser. Counting draws from the saved events hit the exact moment.
+- Won 182:126 after 20 generations. In generation 19 it bought the last four land spaces as standard greeneries (23 M€ each) with 15 plants in stock, scoring that 0.7 to 0.8 over plants for one of them; the plants then had nowhere to go (41 plants and 230 M€ left at the end). No points lost, as nothing was left to buy, but the net prices plants without regard to the land running out: same kind of fault as flags 4, 5, 7 and 8.
+- Standard project power plant five times in generations 19 and 20, 11 M€ each, looked useless; not looked into.
+- Same position: Ants not yet used this generation should be no better for us than used, but the net says 1.4 better. Not looked into.
 
 **Taking feedback**
 - The user flags positions on the page (`web/duel_flags.jsonl`) or just says what looks wrong. `python3 tools/duel_flag.py [N] [--net W]` prints a flag with today's advice.
@@ -101,7 +183,7 @@ productions start at 1) and Corporate Era (208, 12, 0), told apart by an input.
 - **Score of a turn** = 100 x P(win) + expected margin (own points minus the other's). The 100 is used for choosing only, so it can be changed without training.
 - **Hidden cards**: the net sees the number of cards in the other hand, no history, no guesses. Own discards only as totals of what is still unseen
   (per tag, plant removal); card by card they helped memorising in solo.
-- Rulebook over other sources, as in solo: a card whose tile fits nowhere can still be played.
+- Rulebook over other sources, but a card whose tile fits nowhere cannot be played (`must_place()`, 2026-12-28): the phone app refused Lava Flows with all volcanic spaces full. Taken to hold for city, greenery and other special tiles too, not seen in the app. With all nine oceans placed, ocean cards and Artificial Lake can still be played. Solo still has the loose reading.
 
 ## Files
 - `src/duel.*` rules. Own code, not the solo engine: only card data and map are shared. `src/card_sets.hpp` from `tools/gen_sets.py`.

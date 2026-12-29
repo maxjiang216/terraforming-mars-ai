@@ -36,16 +36,24 @@ svg text{fill:var(--ink);font:600 12px system-ui;text-anchor:middle;pointer-even
 .list button{border:0;text-align:left;border-radius:0}.list button.at,.list button:hover{background:var(--line)}
 .note{color:var(--soft)}.bad{color:var(--hot);min-height:21px}
 details summary{cursor:pointer;color:var(--soft)}
-:root{--p0:#3987e5;--p1:#d95926}
-.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.k0{background:var(--p0)}.k1{background:var(--p1)}
+:root{--p0:#3987e5;--p1:#d95926;--p2:#e8c33a;--p3:#4fbf8f;--p4:#e06fae}
+.many .side h2 .key{width:15px;height:15px;vertical-align:-2px}
+.sync{display:grid;gap:7px}.sync label{display:flex;gap:10px;align-items:center;font-size:17px}.sync label span{flex:1}.sync input{width:90px;padding:6px 8px;text-align:center}
+.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.k0{background:var(--p0)}.k1{background:var(--p1)}.k2{background:var(--p2)}.k3{background:var(--p3)}.k4{background:var(--p4)}
 #left{overflow-y:auto}svg{max-height:46vh}.row{grid-template-columns:repeat(6,minmax(0,1fr))}
 .side{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:6px}
 .now{border-left:5px solid var(--who);padding-left:10px}
+.side.turn{border-color:var(--who)}
+.fill{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.fill>*{flex:none}.fill>.scroll{overflow:visible}
+.foot{flex:none;max-height:45%;overflow-y:auto;display:grid;gap:8px}.foot:empty{display:none}
+.many .foot .box b,.many #left .side .box b{font-size:16px}.many .foot .box,.many #left .side .box{padding:2px 6px}
+.ic{width:20px;height:20px;max-height:none;display:inline-block;vertical-align:-4px;flex:none}.tag .ic{width:16px;height:16px;vertical-align:-3px}.cost{white-space:nowrap}
+.track{display:flex;gap:18px;font-size:17px}.box{white-space:nowrap;overflow:hidden}.many .side .box .ic{width:17px;height:17px}
 .goal{padding:2px 8px;font-size:13px}.goal.on{border-color:var(--hot)}
 .plan{padding:6px 10px;gap:4px}.plan .head b{font-size:17px}.plan .loss{color:var(--hot);font-weight:600}.steps button{padding:2px 8px;font-size:14px}
 .big{font-size:17px;padding:9px 16px}
 </style></head><body>
-<header><h1>Mars two-player advisor</h1><span id="where" class="note"></span><span class="gap"></span><span id="error" class="bad" role="status"></span>
+<header><h1 id="title">Mars two-player advisor</h1><span id="where" class="note"></span><span class="gap"></span><span id="error" class="bad" role="status"></span>
 <button data-do="undo">Undo</button><button data-do="flag" title="Save this position with a note, to look at later">Flag this advice</button>
 <button data-do="fresh">New game</button></header>
 <main><section id="left"></section><section id="middle"></section><section id="right"></section></main>

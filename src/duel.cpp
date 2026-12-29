@@ -132,6 +132,18 @@ bool pay(Side& s, int cost, int steel, int titanium) {  // what a unit is worth,
     return true;
 }
 bool pay(Side& s, int cost) { return pay(s, cost, 0, 0); }
+// The same with less metal than pay() would take (Move::save).
+bool pay(Side& s, int cost, int steel, int titanium, uint8_t save) {
+    if (!save) return pay(s, cost, steel, titanium);
+    Side usual = s;
+    if (!pay(usual, cost, steel, titanium)) return false;
+    const auto most = [](int used, int less) { return less == kAllMetal ? 0 : std::max(0, used - less); };
+    const int st = s.stock[ST], ti = s.stock[TI], a = most(st - usual.stock[ST], save & 15), b = most(ti - usual.stock[TI], save >> 4);
+    s.stock[ST] = static_cast<int16_t>(a), s.stock[TI] = static_cast<int16_t>(b);
+    const bool enough = pay(s, cost, steel, titanium);
+    s.stock[ST] = static_cast<int16_t>(s.stock[ST] + st - a), s.stock[TI] = static_cast<int16_t>(s.stock[TI] + ti - b);
+    return enough;
+}
 
 Mask taken(const Duel& d) {
     Mask m = d.ocean;
@@ -324,9 +336,33 @@ bool productions_allow(const Duel& d, int player, int id, const std::array<int, 
     return victim(d, player, tab().attack[id], prod) >= 0;
 }
 
-bool pay_card(Side& s, int id) {
+bool pay_card(Side& s, int id, uint8_t save = 0) {
     const Card& c = tab().card[id];
-    return pay(s, price(s, id), c.tags[Building] ? steel_value(s) : 0, c.tags[Space_] ? titanium_value(s) : 0);
+    return pay(s, price(s, id), c.tags[Building] ? steel_value(s) : 0, c.tags[Space_] ? titanium_value(s) : 0, save);
+}
+
+// The tile a card must place, None if it has none or need not: oceans may be used up, and Noctis City has its own space.
+Spot must_place(const Duel& d, int id) {
+    const Tables& t = tab();
+    const Card& c = t.card[id];
+    if (c.greenery) return c.greenery_on == Where::OceanArea ? Spot::SeaGreenery : Spot::Greenery;
+    if (c.city) return c.city_on == Where::Isolated ? Spot::IsolatedCity : Spot::City;
+    switch (c.tile) {
+        case TileOn::Land: return id == t.commercial ? Spot::Commercial : c.city_on == Where::Isolated ? Spot::Isolated : Spot::Land;
+        case TileOn::Volcanic: return Spot::Volcano;
+        case TileOn::Ocean: return Spot::Sea;
+        case TileOn::City: return Spot::Capital;
+        case TileOn::None: break;
+    }
+    switch (c.special) {
+        case Special::ArtificialLake: return d.oceans < kMaxOceans ? Spot::LandOcean : Spot::None;
+        case Special::MiningRights: return Spot::MiningRights;
+        case Special::MiningArea: return Spot::MiningArea;
+        case Special::UrbanizedArea: return Spot::Urbanized;
+        case Special::EcologicalZone: return Spot::EcoZone;
+        case Special::IndustrialCenter: return Spot::Industrial;
+        default: return Spot::None;
+    }
 }
 
 bool can_play(const Duel& d, int id, int option) {
@@ -336,7 +372,8 @@ bool can_play(const Duel& d, int id, int option) {
     Side copy = s;
     if (!pay_card(copy, id)) return false;
     for (int r = 0; r < kResources; ++r) if (copy.stock[r] + c.stock[r] < 0) return false;
-    return true;
+    const Spot spot = must_place(d, id);  // the phone app does not let a card be played whose tile fits nowhere
+    return spot == Spot::None || spaces(d, d.turn, spot);
 }
 
 Bits holding(const Side& s, const Bits& kind) {
@@ -438,6 +475,33 @@ void card_moves(const Duel& d, int id, std::vector<Move>& out) {
     }
 }
 
+// Metal may be worth more than what it pays here (Space Elevator, Miner): for each move that uses some, also the ones
+// that use one or two less, or none. Between those little can differ, and every amount would be far more turns.
+void add_savings(const Duel& d, size_t from, std::vector<Move>& out) {
+    const Side& s = d.p[d.turn];
+    if (!s.stock[ST] && !s.stock[TI]) return;
+    for (size_t i = from, end = out.size(); i < end; ++i) {
+        const Payment usual = payment(d, out[i]);
+        if (!usual.steel && !usual.titanium) continue;
+        const Card& c = tab().card[out[i].id];
+        const auto less = [&](int used, int unit) {
+            for (const int n : {1, 2, +kAllMetal}) {
+                if (n != kAllMetal && n >= used) continue;
+                Move m = out[i];
+                m.save = static_cast<uint8_t>(n * unit);
+                Side after = s;
+                const bool play = m.kind == Kind::Play;
+                const CardAction* a = play ? nullptr : &c.actions[m.option];
+                if (!(play ? pay_card(after, m.id, m.save) : pay(after, a->spend[MC], a->steel_ok ? steel_value(s) : 0, a->titanium_ok ? titanium_value(s) : 0, m.save))) break;
+                if (play && after.stock[MC] + c.stock[MC] < 0) break;
+                out.push_back(m);
+            }
+        };
+        if (usual.steel) less(usual.steel, 1);
+        if (usual.titanium) less(usual.titanium, 16);
+    }
+}
+
 bool can_use(const Duel& d, const Card& c, int id, const CardAction& a) {
     const Side& s = d.p[d.turn];
     if (a.need_counter && count(s, id) < a.need_counter) return false;
@@ -493,7 +557,7 @@ void play_card(Duel& d, const Move& m) {
     Side &s = d.p[me], &o = d.p[struck(d, me, m)];
     const Card& c = t.card[id];
     const bool event = c.type == Type::Event;
-    pay_card(s, id);
+    pay_card(s, id, m.save);
     if (is(s, Corp::CrediCor) && c.cost >= 20) s.stock[MC] += 4;
     s.indentured = s.special_design = 0;
     // Before the card's own tags count.
@@ -609,7 +673,8 @@ void use_card(Duel& d, const Move& m) {
     if (id == t.rails) {
         --s.stock[EN], s.stock[MC] = static_cast<int16_t>(s.stock[MC] + cities_in_play(d, true));
     } else if (id == t.infrastructure) {
-        s.stock[MC] = static_cast<int16_t>(s.stock[MC] + s.stock[EN]), s.stock[EN] = 0;
+        // option: energy kept, which moves() never lists
+        s.stock[MC] = static_cast<int16_t>(s.stock[MC] + s.stock[EN] - m.option), s.stock[EN] = m.option;
     } else if (id == t.search) {
         pay(s, 1), d.search = 1;
     } else if (id == t.guild || id == t.network) {
@@ -623,7 +688,7 @@ void use_card(Duel& d, const Move& m) {
         add_counter(m.option ? s : o, m.a, -1), add_counter(s, id, 1);
     } else {
         const CardAction& a = c.actions[m.option];
-        pay(s, a.spend[MC], a.steel_ok ? steel_value(s) : 0, a.titanium_ok ? titanium_value(s) : 0);
+        pay(s, a.spend[MC], a.steel_ok ? steel_value(s) : 0, a.titanium_ok ? titanium_value(s) : 0, m.save);
         for (int r = 0; r < kResources; ++r) {
             s.stock[r] = static_cast<int16_t>(s.stock[r] - (r == MC ? 0 : a.spend[r]) + a.stock[r]);
             s.prod[r] = static_cast<int16_t>(s.prod[r] + a.prod[r]);
@@ -808,9 +873,16 @@ std::array<int, 6> point_parts(const Duel& d, int player) {
     return v;
 }
 int rival(const Duel& d, int player) {
+    if (d.n() == 2) return d.after(player);
+    std::array<int, kSeats> scores;
+    return rival(d, player, scores);
+}
+int rival(const Duel& d, int player, std::array<int, kSeats>& scores) {
     int best = d.after(player);
-    if (d.n() == 2) return best;
-    auto standing = [&](int q) { return std::pair(points(d, q), d.p[q].stock[MC]); };
+    auto standing = [&](int q) {
+        scores[q] = points(d, q);
+        return std::pair(scores[q], d.p[q].stock[MC]);
+    };
     auto top = standing(best);
     for (int q = d.after(best); q != player; q = d.after(q)) if (const auto s = standing(q); s > top) top = s, best = q;
     return best;
@@ -878,10 +950,12 @@ void moves(const Duel& d, std::vector<Move>& out) {
         for (uint8_t k = 0; k < 5; ++k) if (!d.milestone[k] && milestone_progress(d, d.turn, k) >= milestone_goal(k)) out.push_back({Kind::Claim, k});
     if (const int n = funded(d); n < 3 && have >= kAwardCost[n])
         for (uint8_t k = 0; k < 5; ++k) if (!d.award[k]) out.push_back({Kind::Fund, k});
+    const size_t from = out.size();
     s.played.each([&](int id) {
         if (const int slot = tab().action[id]; slot >= 0 && !(s.acted >> slot & 1)) action_moves(d, id, out);
     });
     s.hand.each([&](int id) { card_moves(d, id, out); });
+    add_savings(d, from, out);
     s.hand.each([&](int id) { out.push_back({Kind::Sell, static_cast<uint8_t>(id)}); });
 }
 
@@ -1062,6 +1136,8 @@ std::string name(const Move& m) {
     static const char* awards[] = {"Landlord", "Banker", "Scientist", "Thermalist", "Miner"};
     auto card = [](int i) { return std::string(cards()[i].name); };
     std::string on;
+    const auto saved = [&](int n, const char* metal) { if (n) on += " keeping " + (n == kAllMetal ? "all" : std::to_string(n)) + metal; };
+    saved(m.save & 15, " steel"), saved(m.save >> 4, " titanium");
     if (m.a != kNoCard) on += " > " + card(m.a);
     if (m.b != kNoCard) on += " > " + card(m.b);
     if (m.option) on += " (" + std::to_string(m.option) + ")";
@@ -1093,12 +1169,12 @@ Payment payment(const Duel& d, const Move& m) {
         case Kind::Unmi: pay(after, 3); break;
         case Kind::Claim: pay(after, 8); break;
         case Kind::Fund: pay(after, kAwardCost[funded(d)]); break;
-        case Kind::Play: pay_card(after, m.id); break;
+        case Kind::Play: pay_card(after, m.id, m.save); break;
         case Kind::Use:
             if (m.id == tab().search) pay(after, 1);
             else if (const auto& all = tab().card[m.id].actions; m.option < all.size()) {
                 const CardAction& a = all[m.option];
-                pay(after, a.spend[MC], a.steel_ok ? steel_value(s) : 0, a.titanium_ok ? titanium_value(s) : 0);
+                pay(after, a.spend[MC], a.steel_ok ? steel_value(s) : 0, a.titanium_ok ? titanium_value(s) : 0, m.save);
             }
             break;
         default: break;
@@ -1134,10 +1210,21 @@ std::string note(const Duel& d, const Move& m) {
             const bool on = t.holder[m.id] >= 0 && with.p[d.turn].counter[t.holder[m.id]] > without.p[d.turn].counter[t.holder[m.id]];
             add("Viral Enhancers: " + std::to_string(life) + (on ? " on this card" : life > 1 ? " plants" : " plant"));
         }
+        // Each science tag, the card's own too: take a science off to draw if there is one, else add one, as play() does.
+        if (const int tags = c.tags[Science]; tags && (m.id == t.olympus || has(s, t.olympus))) {
+            const int there = m.id == t.olympus ? 0 : count(s, t.olympus);
+            std::string what;
+            for (int k = 0, n = there; k < tags; ++k) {
+                what += k ? ", then " : "";
+                what += n ? "remove 1 science to draw a card" : "add 1 science";
+                n += n ? -1 : 1;
+            }
+            add("Olympus Conference: " + what);
+        }
     } else if (m.kind == Kind::Use) {
         const Card& c = t.card[m.id];
         if (m.id == t.extreme) add(m.option ? "add 2 microbes" : "take 1 plant");
-        else if (m.id == t.predators || m.id == t.ants) add(m.option ? "from your own card" : "from the other player's card");
+        else if (m.id == t.predators || m.id == t.ants) add(m.option ? "from your own card" : d.n() > 2 ? "from another player's card" : "from the other player's card");
         else if (m.option < c.actions.size()) {
             const CardAction& a = c.actions[m.option];
             metal = (a.steel_ok && s.stock[ST]) || (a.titanium_ok && s.stock[TI]);

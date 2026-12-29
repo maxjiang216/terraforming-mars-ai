@@ -182,10 +182,10 @@ Duel plain(bool corporate = true) {
     d.to_buy = 0;
     return d;
 }
-std::vector<Move> list_for(const Duel& d, const char* n) {
+std::vector<Move> list_for(const Duel& d, const char* n, bool savings = false) {
     std::vector<Move> all, out;
     moves(d, all);
-    for (const Move& m : all) if ((m.kind == Kind::Play || m.kind == Kind::Use) && m.id == card(n)) out.push_back(m);
+    for (const Move& m : all) if ((m.kind == Kind::Play || m.kind == Kind::Use) && m.id == card(n) && (savings || !m.save)) out.push_back(m);
     return out;
 }
 void give(Duel& d, int p, const char* n) { d.p[p].hand.set(card(n)); }
@@ -264,6 +264,66 @@ void rules() {
         e = d;
         duel::play(e, {Kind::Play, c8("Hired Raiders"), 1});
         CHECK(e.p[1].stock[MC] == 2 && e.p[0].stock[MC] == 12);
+    }
+    {   // A card whose tile fits nowhere cannot be played (as in the phone app), but one whose oceans are used up can.
+        Duel d = plain();
+        d.oxygen = 14, d.temp = 15;
+        for (const char* n : {"Lava Flows", "Artificial Lake", "Mohole Area"}) give(d, 0, n);
+        CHECK(list_for(d, "Lava Flows").size() == 1 && list_for(d, "Artificial Lake").size() == 1 && list_for(d, "Mohole Area").size() == 1);
+        Duel e = d;
+        e.p[1].green |= spaces(d, 0, Spot::Volcano);
+        CHECK(list_for(e, "Lava Flows").empty() && list_for(e, "Mohole Area").size() == 1);
+        e = d;
+        e.p[1].green |= spaces(d, 0, Spot::Land);
+        CHECK(list_for(e, "Artificial Lake").empty());
+        e.oceans = kMaxOceans;
+        CHECK(list_for(e, "Artificial Lake").size() == 1);
+    }
+    {   // Metal may be kept: all but one or two units, or all, as far as the M€ go.
+        const auto left = [](const Duel& d, const char* n) {
+            std::vector<std::array<int, 3>> out;
+            for (const Move& m : list_for(d, n, true)) {
+                Duel e = d;
+                duel::play(e, m);
+                const duel::Payment p = payment(d, m);
+                CHECK(p.money == d.p[0].stock[MC] - e.p[0].stock[MC] && p.steel == d.p[0].stock[ST] - e.p[0].stock[ST] && p.titanium == d.p[0].stock[TI] - e.p[0].stock[TI]);
+                out.push_back({p.money, p.steel, p.titanium});
+            }
+            return out;
+        };
+        using All = std::vector<std::array<int, 3>>;
+        Duel d = plain();
+        give(d, 0, "Titanium Mine");  // 7 M€, building
+        CHECK((left(d, "Titanium Mine") == All{{1, 3, 0}, {3, 2, 0}, {5, 1, 0}, {7, 0, 0}}));
+        d.p[0].stock[MC] = 4;
+        CHECK((left(d, "Titanium Mine") == All{{1, 3, 0}, {3, 2, 0}}));
+        d.p[0].stock[ST] = 0, d.p[0].stock[MC] = 100;
+        CHECK((left(d, "Titanium Mine") == All{{7, 0, 0}}));
+        in_play(d, 0, "Water Import From Europa");  // 12 M€, titanium may be used
+        CHECK((left(d, "Water Import From Europa") == All{{0, 0, 4}, {3, 0, 3}, {6, 0, 2}, {12, 0, 0}}));
+    }
+    {   // Olympus Conference: the note says what play() does, for each science tag in turn.
+        const std::string adds = "add 1 science", draws = "remove 1 science to draw a card", olympus = "Olympus Conference: ";
+        for (int there : {0, 1}) {
+            Duel d = plain();
+            in_play(d, 0, "Olympus Conference", there), give(d, 0, "Research"), give(d, 0, "Physics Complex"), give(d, 0, "Pets");
+            const Move two{Kind::Play, c8("Research")}, one{Kind::Play, c8("Physics Complex")};
+            CHECK(note(d, two).find(olympus + (there ? draws + ", then " + adds : adds + ", then " + draws)) != std::string::npos);
+            CHECK(note(d, one).find(olympus + (there ? draws : adds)) != std::string::npos);
+            CHECK(note(d, {Kind::Play, c8("Pets")}).find(olympus) == std::string::npos);
+            Duel e = d;
+            duel::play(e, two);
+            CHECK(held(e, 0, "Olympus Conference") == there && e.draw == 3);  // two of its own
+            e = d;
+            duel::play(e, one);
+            CHECK(held(e, 0, "Olympus Conference") == 1 - there && e.draw == there);
+        }
+        Duel d = plain();
+        give(d, 0, "Olympus Conference");
+        const Move own{Kind::Play, c8("Olympus Conference")};
+        CHECK(note(d, own).find(olympus + adds) != std::string::npos);
+        duel::play(d, own);
+        CHECK(held(d, 0, "Olympus Conference") == 1 && !d.draw);
     }
     {   // Predators and Ants take from any card, but not from Pets or protected cards.
         Duel d = plain();
