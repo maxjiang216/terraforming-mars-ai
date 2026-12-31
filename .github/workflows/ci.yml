@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          make -j2 all test build/solo
+          python3 -m unittest discover -s tests -p test_solo.py
+      - name: Check generated card data
+        run: |
+          python3 tools/gen_cards.py
+          git diff --exit-code -- src/cards_data.cpp
+      - name: Check adviser JavaScript
+        run: node --check web/app.js
