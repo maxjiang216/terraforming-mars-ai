@@ -14,7 +14,7 @@ from torch import nn
 from torch.nn import functional as F
 
 CARDS, SCALAR = 208, 128
-FEATURES, OUTPUTS = SCALAR + 5 * CARDS, 4
+FEATURES, OUTPUTS = SCALAR + 5 * CARDS, 4  # the old inputs; --features for others (SCALAR + 3 * CARDS + 366 now)
 SCALE = (1, 10, 50, 100)  # as kScale in src/solo.cpp
 
 
@@ -84,17 +84,21 @@ def export(net, path):
     os.replace(path + '.tmp', path)
 
 
-def losses(net, table, rows):
+def losses(net, table, rows, won_only=False):
     x, y, done = table.batch(rows)
     out = net(x)
     open_ = (~done).float()  # once Mars is terraformed, win and missing steps are known
     mean = lambda v: (v * open_).sum() / open_.sum().clamp(min=1)
+    # Points and M€ count only if the game is won: the search multiplies them by the chance of that.
+    count = y[:, 0] if won_only else torch.ones_like(open_)
+    points = lambda k: (F.smooth_l1_loss(out[:, k], y[:, k], reduction='none') * count).sum() / count.sum().clamp(min=1)
     return (mean(F.binary_cross_entropy_with_logits(out[:, 0], y[:, 0], reduction='none')),
             mean(F.smooth_l1_loss(out[:, 1], y[:, 1], reduction='none')),
-            F.smooth_l1_loss(out[:, 2], y[:, 2]), F.smooth_l1_loss(out[:, 3], y[:, 3]))
+            points(2), points(3))
 
 
 def main():
+    global FEATURES
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', nargs='+', required=True)
     ap.add_argument('--out', required=True)
@@ -105,7 +109,11 @@ def main():
     ap.add_argument('--batch', type=int, default=4096)
     ap.add_argument('--lr', type=float, default=1e-3)
     ap.add_argument('--seed', type=int, default=0)
+    ap.add_argument('--won-points', action='store_true', help='learn points and M€ from won games only')
+    ap.add_argument('--features', type=int, default=FEATURES)
     args = ap.parse_args()
+    FEATURES = args.features
+    assert not args.warm or FEATURES == SCALAR + 5 * CARDS, '--warm knows the old inputs only'
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     torch.manual_seed(args.seed)
     net = Net(args.hidden).to(device)
@@ -120,7 +128,7 @@ def main():
     schedule = torch.optim.lr_scheduler.OneCycleLR(opt, args.lr, total_steps=args.steps, pct_start=0.1)
     for _ in range(args.steps):
         k = int(torch.multinomial(sizes, 1))
-        win, missing, points, money = losses(net, tables[k], train[k][torch.randint(len(train[k]), (args.batch,), device=device)])
+        win, missing, points, money = losses(net, tables[k], train[k][torch.randint(len(train[k]), (args.batch,), device=device)], args.won_points)
         opt.zero_grad()
         (win + 2 * missing + points + 0.3 * money).backward()
         nn.utils.clip_grad_norm_(net.parameters(), 1.0)
@@ -131,7 +139,7 @@ def main():
         held = torch.nonzero(tables[-1].game % 20 == 0)[:, 0]
         for name, rows in (('train', train[-1]), ('held out', held)):
             if len(rows):
-                parts = losses(net, tables[-1], rows[torch.randint(len(rows), (16384,), device=device)])
+                parts = losses(net, tables[-1], rows[torch.randint(len(rows), (16384,), device=device)], args.won_points)
                 text.append(f'{name}: win {parts[0]:.4f} missing {parts[1]:.4f} VP {parts[2]:.4f} M€ {parts[3]:.4f}')
     print('  net', '; '.join(text), flush=True)
     torch.save(net.state_dict(), args.model + '.tmp')

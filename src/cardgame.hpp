@@ -51,6 +51,7 @@ struct Card {
     int counter = 0;                          // resources it starts with
     int counters_per_vp = 0, counter_vp = 0;  // 1 VP per so many; or a fixed VP for having any
     std::vector<std::array<int, kResources>> alternatives;  // pick one production
+    std::array<int, kResources> other_stock{};               // may be taken instead of stock (Hired Raiders)
     int temperature = 0, oxygen = 0, oceans = 0, tr = 0, greenery = 0, city = 0, draw = 0, vp = 0;
     TileOn tile = TileOn::None;
     Where greenery_on = Where::Normal, city_on = Where::Normal;
@@ -98,6 +99,9 @@ struct Game {
 // True if kPlayAlt + id means "Robotic Workforce copying id", not a second option.
 bool copies(int id);
 Game new_card_game(Corp corp);
+// How the engine pays for a legal card or card action. metal: it takes steel or titanium that you hold.
+struct Payment { int money = 0, steel = 0, titanium = 0, heat = 0; bool metal = false; };
+Payment payment(const Game& g, int move);
 std::vector<int> legal_moves(const Game& g);
 void legal_moves(const Game& g, std::vector<int>& moves);
 // Same answer as looking for the move in legal_moves(), but much cheaper.

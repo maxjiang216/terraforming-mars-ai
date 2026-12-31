@@ -68,6 +68,32 @@ bool apply(State& s, Action a, int choice = 0, int* placed = nullptr);
 // Places a tile on the top-ranked legal space (or among `allowed` if non-zero),
 // with all bonuses. A greenery raises oxygen. Returns false if nowhere is legal.
 bool place(State& s, Tile tile, Mask allowed = 0);
+// For a caller that picks spaces itself (src/deal.cpp); no effect while `active` is false.
+// `want` is used for the first tile that may go there. `allowed` and `used` report where the first
+// tile could go and went.
+struct Placing {
+    bool active = false;
+    int want = -1, used = -1;
+    Mask allowed = 0;
+    // For replays (src/hindsight.hpp): the spaces of all tiles in turn, -1 or none: as usual; `missed`: one was not free.
+    const std::vector<int8_t>* script = nullptr;
+    std::vector<int8_t>* log = nullptr;
+    size_t next = 0;
+    bool missed = false;
+};
+inline thread_local constinit Placing placing;
+inline int pick_space(Mask legal, int spot) {
+    if (!placing.active) return spot;
+    if (placing.script) {
+        const size_t k = placing.next++;
+        if (const int to = k < placing.script->size() ? (*placing.script)[k] : -1; to >= 0) legal >> to & 1 ? void(spot = to) : void(placing.missed = true);
+        if (placing.log) placing.log->push_back(static_cast<int8_t>(spot));
+        return spot;
+    }
+    if (placing.want >= 0 && (legal >> placing.want & 1)) spot = placing.want, placing.want = -1;
+    if (!placing.allowed) placing.allowed = legal, placing.used = spot;
+    return spot;
+}
 void raise_temperature(State& s);
 void raise_oxygen(State& s);
 void place_ocean(State& s, int choice = 0, int* placed = nullptr);
@@ -76,5 +102,6 @@ void produce(State& s);
 // End of game: convert plants to greeneries (no oxygen raise), then score.
 // Card points are not modelled yet.
 int final_vp(State s);
+void place_last_greeneries(State& s);  // the conversion after the last production
 
 }  // namespace mars

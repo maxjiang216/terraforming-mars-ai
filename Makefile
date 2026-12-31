@@ -105,7 +105,7 @@ build/lean/%.olean: lean/%.lean
 
 # The real solo game with a value net; see src/solo.cpp and train/solo.py.
 DEAL_DEPS := src/deal.cpp src/deal.hpp $(CARD_DEPS)
-build/solo: src/solo.cpp src/advisor.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
+build/solo: src/solo.cpp src/advisor.hpp src/lock.hpp src/hindsight.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
 	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/solo.cpp src/deal.cpp $(CARD_SRC)
 
 build/test_deal: tests/test_deal.cpp $(DEAL_DEPS) | build
@@ -113,13 +113,13 @@ build/test_deal: tests/test_deal.cpp $(DEAL_DEPS) | build
 
 build/gpu_value.o: src/gpu_value.cpp src/gpu_value.hpp | build
 	$(CXX) $(CXXFLAGS) -march=native -isystem $(TORCH)/torch/include -isystem $(TORCH)/torch/include/torch/csrc/api/include -c -o $@ $<
-build/solo_gpu: src/solo.cpp src/advisor.hpp build/gpu_value.o $(DEAL_DEPS)
-	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -DWITH_GPU -o $@ src/solo.cpp build/gpu_value.o src/deal.cpp $(CARD_SRC) \
+build/solo_gpu build/solo_gpu_gone: src/solo.cpp src/advisor.hpp src/lock.hpp src/hindsight.hpp build/gpu_value.o $(DEAL_DEPS)
+	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -DWITH_GPU $(if $(findstring gone,$@),-DGONE_CARDS=1) -o $@ src/solo.cpp build/gpu_value.o src/deal.cpp $(CARD_SRC) \
 	  -L$(TORCH)/torch/lib -Wl,--no-as-needed -ltorch -ltorch_cpu -ltorch_cuda -lc10 -lc10_cuda -Wl,--as-needed -ldl \
 	  -Wl,-rpath,$(TORCH)/torch/lib -Wl,-rpath,$(TORCH)/nvidia/cu13/lib -Wl,--allow-shlib-undefined
 
 # Local page that advises during a game: http://127.0.0.1:8765 (web/server.py).
-build/advise: src/solo.cpp src/advisor.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
+build/advise: src/solo.cpp src/advisor.hpp src/lock.hpp src/hindsight.hpp src/gpu_value.hpp $(DEAL_DEPS) | build
 	$(CXX) $(CXXFLAGS) -march=native -ffast-math -pthread -flto=4 -o $@ src/solo.cpp src/deal.cpp $(CARD_SRC)
 advise: build/advise
 	python3 web/server.py

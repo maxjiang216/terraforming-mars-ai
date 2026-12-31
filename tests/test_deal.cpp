@@ -1,4 +1,6 @@
 // Random games on real deals, with every move checked against a plain account of the cards.
+#include <algorithm>
+#include <bit>
 #include <cstdio>
 #include <cstdlib>
 
@@ -9,9 +11,10 @@ using namespace mars;
 #define CHECK(x) do { if (!(x)) { std::printf("FAIL seed %d line %d: %s (after %s)\n", seed, __LINE__, #x, last.c_str()); std::exit(1); } } while (0)
 
 int main(int argc, char** argv) {
-    const int games = argc > 1 ? std::atoi(argv[1]) : 3000;
+    const int games = argc > 1 ? std::atoi(argv[1]) : 3000, first = argc > 2 ? std::atoi(argv[2]) : 0;
+    long placed = 0;
     long moves_made = 0, reveals = 0, discards = 0, looks = 0, searches = 0, choices = 0;
-    for (int seed = 0; seed < games; ++seed) {
+    for (int seed = first; seed < first + games; ++seed) {
         std::string last = "start";
         std::mt19937 rng(seed);
         const Setup setup = shuffle_setup(seed);
@@ -53,15 +56,32 @@ int main(int argc, char** argv) {
                 if (plain) CHECK(d.g.s.money + (s.corp == Corp::Helion ? d.g.s.heat : 0) == had - cost);
                 last = "choose";
             } else {
-                deal_moves(d, moves);
+                constexpr int kSpots[] = {0, 3, 4, 9};
+                deal_moves(d, moves, kSpots[seed % 4]);  // with other spaces for tiles in most games
                 CHECK(!moves.empty() && moves[0] == kPass);
-                const int m = moves[rng() % 8 ? rng() % moves.size() : 0];
+                const int chosen = moves[rng() % 8 ? rng() % moves.size() : 0], space = space_of(chosen), m = without_space(chosen);
+                const State was = s;
                 discards += d.phase == Phase::Discard;
                 const CardSet held = d.hand;
                 const int gen = d.generation();
-                last = deal_move_name(m);
+                last = deal_move_name(chosen);
+                if (space >= 0) {
+                    CHECK(deal_legal(d, chosen) && with_space(m, space) == chosen);
+                    Deal plain = d;
+                    deal_play(plain, m);
+                    const State& p = plain.g.s;
+                    CHECK(!((p.ocean_tiles | p.greeneries | p.cities | p.special_tiles) & ~(was.ocean_tiles | was.greeneries | was.cities | was.special_tiles) & bit(space)) ||
+                          std::popcount(p.ocean_tiles) > std::popcount(was.ocean_tiles) + 1);
+                }
                 const bool act = d.phase == Phase::Act;
-                deal_play(d, m);
+                deal_play(d, chosen);
+                if (space >= 0) {
+                    const Mask before = was.ocean_tiles | was.greeneries | was.cities | was.special_tiles | was.neutral_cities | was.neutral_greeneries;
+                    CHECK(!(before & bit(space)));
+                    CHECK((s.ocean_tiles | s.greeneries | s.cities | s.special_tiles) & bit(space));
+                    CHECK(!placing.active);
+                    ++placed;
+                }
                 gone |= held & ~d.hand & ~d.g.played;
                 const bool chooses = m < kPass;
                 choices += chooses;
@@ -115,6 +135,15 @@ int main(int argc, char** argv) {
         d = at;
         give("Imported Hydrogen"), named("[Imported Hydrogen]");
         CHECK(d.g.counter[id("Regolith Eaters")] == 4 && d.g.s.plants == after + 3 && after >= plants);
+        {  // Hired Raiders: 2 steel or 3 M€, for 1 M€.
+            give("Hired Raiders");
+            const int raiders = id("Hired Raiders"), steel = d.g.s.steel, money = d.g.s.money;
+            Deal other = d;
+            CHECK(deal_legal(d, kPlay + raiders) && deal_legal(d, kPlayAlt + raiders));
+            deal_play(d, kPlay + raiders), deal_play(other, kPlayAlt + raiders);
+            CHECK(d.g.s.steel == steel + 2 && d.g.s.money == money - 1);
+            CHECK(other.g.s.steel == steel && other.g.s.money == money + 2);
+        }
     }
-    std::printf("ok: %d games, %ld moves, %ld reveals, %ld small looks, %ld university choices, %ld searches, %ld choices of target\n", games, moves_made, reveals, looks, discards, searches, choices);
+    std::printf("ok: %d games, %ld moves, %ld reveals, %ld small looks, %ld university choices, %ld searches, %ld choices of target, %ld of space\n", games, moves_made, reveals, looks, discards, searches, choices, placed);
 }
