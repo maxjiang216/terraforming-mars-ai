@@ -25,7 +25,7 @@
 - Scripts and copies of code for the tests are in `data/draws` and `data/bundles`, which git ignores.
 - The user does not want ad hoc rules: find the cause in net or search.
 
-**Flag 17:10 (heat and plants interleaved), fixed:** `group_steps()` in `src/advisor.hpp` shows heat to temperature, then plants to greenery, side by side whenever the end position is the same. 139 plans: 39 reordered, all with the same win and VP; the 3 still interleaved all cross 0 C (ocean).
+**Flag 17:10 (heat and plants interleaved), fixed:** `group_steps()` in `src/solo/advisor.hpp` shows heat to temperature, then plants to greenery, side by side whenever the end position is the same. 139 plans: 39 reordered, all with the same win and VP; the 3 still interleaved all cross 0 C (ocean).
 
 **Flag 17:20 (last greeneries, no titanium), checked:** generation 14, hand empty, so titanium buys nothing. All 81 legal pairs of spaces played to the end: 106 points is the most, reached both by the advice and by row 4, space 1 (plant and titanium). A pure tie, nothing changed.
 **Bundled sales with w33 and the current code, 4000 paired deals, bundled minus single:** with locks score -0.21 +- 0.15, wins -0.10 +- 0.18%, VP both won -0.12 +- 0.06; without locks +0.25 +- 0.62, +0.33 +- 0.67%, +0.08 +- 0.06. The big loss of the first test (w30, older code) did not come back; its cause is not known. No gain in the beam either (15% fewer evaluations). Next: `--bundle 2` for the page's full search.
@@ -59,7 +59,7 @@ The user wants terse answers (caveman mode) and to be asked before long runs.
 ## Rules in force and details of 2026-12-27
 Goal: points if won, 0 if lost; a win-rate loss of 1% is worth about 10 points to the user. The user plays on BoardGameArena with the page (http://127.0.0.1:8765, net w30, usual weights).
 
-**Rules the engine now follows** (whole games and page unless noted; user's ideas, all in `src/solo.cpp`, `src/lock.hpp`):
+**Rules the engine now follows** (whole games and page unless noted; user's ideas, all in `src/solo/solo.cpp`, `src/solo/lock.hpp`):
 1. Heat: never end a generation with 8 or more unless a card in hand or still unseen needs it that cold. Not Helion (heat is money).
 2. Plants: the same with maximum oxygen; also may wait while Herbivores is in hand or can still come.
 3. Where waiting is left open, it must look 3 points better (burden of proof; replays said waiting really loses about 0.4 to 0.5).
@@ -67,7 +67,7 @@ Goal: points if won, 0 if lost; a win-rate loss of 1% is worth about 10 points t
 5. Locks: once a plan wins whatever cards come up, never give that up.
 6. Cards are sold only if the money is used before the next cards are seen (Helion: nor if keeping them costs heat). Not at the end of the game.
 7. Last generation: plants become greeneries before passing, never for fewer points.
-   Added in the afternoon of 2026-12-27 (`narrow()`, `must_use()`, `delay_idle()` in `src/solo.cpp`): Space Elevator turns a steel into 5 M€ at once (unless Electro Catapult could take it); Catapult never unused with steel;
+   Added in the afternoon of 2026-12-27 (`narrow()`, `must_use()`, `delay_idle()` in `src/solo/solo.cpp`): Space Elevator turns a steel into 5 M€ at once (unless Electro Catapult could take it); Catapult never unused with steel;
    Aquifer Pumping and Water Import From Europa before the ocean of 18 M€; Caretaker Contract once the temperature is at its maximum (not Helion, not with Local Heat Trapping in hand); Security Fleet in the last generation;
    Hired Raiders' steel waits if it would lie idle until the next generation; free offers (Invention Contest, Business Contacts) are always taken in full.
    On 1200 paired deals no measurable change: score +0.005 +- 0.09, 98.08% wins both.
@@ -107,7 +107,7 @@ Two-ocean cards (Lake Marineris, Ice Asteroid, Giant Ice Asteroid): only the fir
 - Page shows each sale right before the paid move that needs it (`sell_late`), dead cards first. The search itself still sells first (see bundled sales).
 - No greenery of 23 M€ while plants can be converted, unless Electro Catapult may still want them (`narrow`): 800 paired deals -0.04 +- 0.10, neutral; NOT yet in the page's binary.
 
-**Tiles in hindsight (user's idea, 2026-12-27):** `solo hindsight` (`src/hindsight.hpp`, run `hindsight`, data and `table.py` in `data/hindsight`) replays finished games of w30 with the same cards, moves and order and looks for better spaces, knowing the whole game. See the table: `python3 data/hindsight/table.py data/hindsight/*.txt`.
+**Tiles in hindsight (user's idea, 2026-12-27):** `solo hindsight` (`src/solo/hindsight.hpp`, run `hindsight`, data and `table.py` in `data/hindsight`) replays finished games of w30 with the same cards, moves and order and looks for better spaces, knowing the whole game. See the table: `python3 data/hindsight/table.py data/hindsight/*.txt`.
 Gain about 0.5 VP with every payment kept possible, about 1.1 when 30 M€ may be borrowed. Check: scrambled tiles (7 to 8 VP lost) were repaired to within about 1 VP of the real game, so the search misses some and the true limit may be 1 or so higher. Not covered: when to place, other numbers of tiles, plans that would follow from more M€.
 So a tile net has little to win; "where" is nearly solved, "when" is not measured. Plants-first rule for greeneries (800 deals, -0.04 +- 0.10, neutral) goes on the page at its next restart.
 
@@ -159,7 +159,7 @@ What the neutral tiles say about the deck is ignored.
   the last greeneries are shown at the end (`last_greeneries()`; they were always counted) and now feed Herbivores;
   payments with steel, titanium or Helion's heat are shown (`payment()` in `cardgame.cpp`, the engine's fixed rule: metal first without waste, titanium before steel, then M€; it never saves metal);
   full search up to 3,000,000 positions (200,000 per set of cards) and `--spots 1` in search and play-outs. The page had no `--spots` before, though training used 1: worth about 4 points in quick play (79.9 to 84.0, 1500 deals); 3 is no better.
-- **`--convert` (user's rule, `must_convert()` in `src/solo.cpp`)**: 1 = never end a generation with 8 heat unless the step shuts out a card in hand or unseen by its highest temperature (steps 6, 8, 9, 10, plus slack), not for Helion; 2 = the same for plants to greenery (not with Herbivores in hand); 4 = never leave a pure-gain card action unused (Extreme-Cold Fungus, AI Central, free animals and microbes; not those that raise a parameter): +0.12 +- 0.03 points on 8,000 deals; default 7 = all.
+- **`--convert` (user's rule, `must_convert()` in `src/solo/solo.cpp`)**: 1 = never end a generation with 8 heat unless the step shuts out a card in hand or unseen by its highest temperature (steps 6, 8, 9, 10, plus slack), not for Helion; 2 = the same for plants to greenery (not with Herbivores in hand); 4 = never leave a pure-gain card action unused (Extreme-Cold Fungus, AI Central, free animals and microbes; not those that raise a parameter): +0.12 +- 0.03 points on 8,000 deals; default 7 = all.
   Exceptions for greenery: also while Herbivores is in hand or can still come (user). Where an exception leaves waiting open, it must look `--proof` points better (default 3; user's idea of a burden of proof). `solo delays` replays such choices both ways on the same decks:
   1000 games, the net claimed +0.88 (heat, 745 cases) and +0.71 (greenery, 1169), waiting really gave -0.41 +- 0.18 and -0.50 +- 0.20, with no sign that larger claims come true. In whole games (4000 deals) margins 1, 3, 100: +0.12, +0.20, +0.24 +- 0.20, so not proven there.
   The page tries every placement of up to three last greeneries; the engine's quick rule missed 14 points in 1236 games.
@@ -168,7 +168,7 @@ What the neutral tiles say about the deck is ignored.
   light w33 96.07% / 85.83 / 89.3 (wins / score / VP when won), light w34 92.49 / 81.13 / 87.7; usual w33 95.96 / 89.30 / 93.1, usual w34 95.68 / 89.23 / 93.3; usual nets played light 96.08 / 86.71 / 90.2 and 95.51 / 86.40 / 90.5.
   Light nets swing from round to round (2000 deals: 97.05, 94.85, 95.35, 92.05%). Before training, w30 with the light weights only, 4000 paired deals: wins +0.20 +- 0.31%, score -2.59 +- 0.26. The user does not want the test that bans single cards.
   Fresh deals (20,000, seed 940000000, no locks), wins / score: light w31 96.78 / 87.44 (picked after seeing results; the gain held), light w33 96.01 / 85.88, w30 96.07 / 89.35, w30 played light 95.91 / 86.62, usual w31 96.04 / 89.45, usual w33 96.19 / 89.65. So one good net, not steady progress.
-- **Locks (user's idea), `src/lock.hpp`, `--lock WIDTH` (10 in play, 0 = off)**: a plan that terraforms by gen 14 with the known cards and standard projects, whatever comes up (an unknown card counts as the 1 M€ it sells for). Once there is one, play only takes plans and purchases that keep one, else follows it. A found plan is a proof; none found proves nothing.
+- **Locks (user's idea), `src/solo/lock.hpp`, `--lock WIDTH` (10 in play, 0 = off)**: a plan that terraforms by gen 14 with the known cards and standard projects, whatever comes up (an unknown card counts as the 1 M€ it sells for). Once there is one, play only takes plans and purchases that keep one, else follows it. A found plan is a proof; none found proves nothing.
   `solo locks --seeds FILE --limit WIDTH` looks for them at the start of each generation of played games. Light w31: 47% of the lost games of CrediCor, Ecoline, Helion, ThorGate had one (width 200), 29% over all corporations (width 40); 59% of won games had one in generation 1. All plans replayed on the real decks.
   `eval` prints how often locks decided and "games lost after a lock", which must be 0.
 - **`--hold 1` (user's rule, default)**: no card is sold unless its money is used before the next cards are seen (`keep_unsold()`; for Helion not if it would cost heat): score +0.57 +- 0.12, wins +0.3 +- 0.15% (4000 paired deals).
@@ -239,13 +239,13 @@ What the neutral tiles say about the deck is ignored.
 - Later: two runs from scratch, with and without gone, for the same time. The version without gone, not started: `run-exp solo-map nice -n 10 train/solo_map.sh MINUTES` (40,000 games a round, `--spots 1`, folder `data/solo_map`). Not beside `solo-score`. Ask the user before starting.
 
 **Found from the user's game (2026-12-26, later):**
-- *Building Industries bought, sold a generation later.* Purchases were judged by the net alone, with no search. Now `--buy K` (`src/solo.cpp`) searches the turn after each of the K best sets
+- *Building Industries bought, sold a generation later.* Purchases were judged by the net alone, with no search. Now `--buy K` (`src/solo/solo.cpp`) searches the turn after each of the K best sets
   (user's idea too; 16 = every set of four cards). 2000 fixed deals, w5, `--full 30000`: **70.75% with `--buy 0`, 79.0% with `--buy 8`**; **79.80% with `--buy 16`**. Those runs predate the rule
   that drops a set when the plan sells one of its cards before anything new is known (`sells_any`). About 15 times the CPU per game (CPU eval, 2.7 s against 0.17 s in the search). Off by default: **self-play and training do not use it yet**.
 - *Greenery not placed (first line of `web/flags.jsonl`).* The net guessed 47% for power plant and 44 to 47% for the greenery plans; played out 1500 times each: Comet + greenery 76.5%, greenery 69.5%, power plant 65.9%.
-  The page now plays every plan and set out on shuffled decks for 4 s (`test GAMES ` before the game, `kSeconds` in `src/advisor.hpp`; at least 20 decks) and ranks by that. Steps within a plan reuse its result (`followed()` in `web/app.js`), undo is cached, and a question overtaken by a newer one is dropped. Play-outs use the net with quick search and `--buy 0`.
+  The page now plays every plan and set out on shuffled decks for 4 s (`test GAMES ` before the game, `kSeconds` in `src/solo/advisor.hpp`; at least 20 decks) and ranks by that. Steps within a plan reuse its result (`followed()` in `web/app.js`), undo is cached, and a question overtaken by a newer one is dropped. Play-outs use the net with quick search and `--buy 0`.
 - **New goal (user, 2026-12-26): points if won, 0 if lost**, instead of win first and points only once Mars is terraformed (that gave points no worth until then, and a jump for finishing early).
-  `--vp 1 --missing 0.2` in `src/solo.cpp`. 2000 fixed deals, w5, `--buy 0`: 70.8% wins either way, VP when won 69.0 to 71.6, mean score 48.9 to 50.7 (+1.8 +- 0.5); small weights (0.0005 to 0.004) gain 0.5 to 1.2.
+  `--vp 1 --missing 0.2` in `src/solo/solo.cpp`. 2000 fixed deals, w5, `--buy 0`: 70.8% wins either way, VP when won 69.0 to 71.6, mean score 48.9 to 50.7 (+1.8 +- 0.5); small weights (0.0005 to 0.004) gain 0.5 to 1.2.
   **Together with `--buy 8` no gain with w5**: old goal 78.65% wins, 70.9 VP when won; new goal 74.45%, 74.0 VP; score lower by 0.63 +- 0.58. More points per win, fewer wins: the net's estimates are too rough for the trade.
   `train/solo.py --score --buy K` trains for the new goal.
 - Open, second line of `web/flags.jsonl`: the page should say when a card is paid with steel or titanium.
@@ -253,18 +253,18 @@ What the neutral tiles say about the deck is ignored.
 - `tools/card_fate.py GAMES [show options]`: share of bought cards played or sold. `--buy 0`: 19% sold at once.
 - Ideas, not tested: play-out results as training targets; games without cards mixed into training (user asked; the warm net came from the ideal-luck card games, there is no net for play without cards).
 
-- `src/deal.*` the game on a real deck (wraps the card engine; also all points and extra microbes/animals), `src/solo.cpp` self-play, eval, show, count,
+- `src/deal.*` the game on a real deck (wraps the card engine; also all points and extra microbes/animals), `src/solo/solo.cpp` self-play, eval, show, count,
   `train/solo.py` the loop, `train/solo_net.py` the net (win, missing steps, VP, M€), `tests/test_deal.cpp`. Commands: `NOTES.md`.
 - Trial, 10 rounds of 15,000 games without search, one run each, 5 to 6 minutes: from scratch 15.1%, warm start from `data/alpha_net.bin` 24.7% (4000 fixed deals).
 - Same nets with search within the generation (`--width 30`), 2000 other deals: 52.1% and 57.2% (+- 1.1). Width 1000 gives 57.2% against 54.8% at 30 (scratch net, 600 deals, within noise).
 - Simplification left: tiles go to the top-ranked space.
-- **Full search** (user's idea; `--full L` in `src/solo.cpp`): every position up to the next draw or the end of the generation, transpositions merged,
+- **Full search** (user's idea; `--full L` in `src/solo/solo.cpp`): every position up to the next draw or the end of the generation, transpositions merged,
   dominated ones dropped (same cards and board, at least as much of everything; for Helion heat, and M€ + heat). Over L positions it falls back on `--width`.
   About 15 searches, 23,500 positions and 11,800 scored end points per game; 0.4 searches per game over 30,000. Sizes per generation: `build/solo count`.
   `build/solo check` compares with brute force: of 5.7 million end points 248 not covered; those looked at differ by 1 metal against 2 or 3 M€, or 1 M€ (how a payment is split).
   With the present net it wins as often as width 30 (57.2% and 57.2%): the net is the limit, not the search.
 - **Advisor page** (user, 2026-12-26: to look for holes in the play): `run-exp mars-advisor python3 web/server.py`, then http://127.0.0.1:8765. `web/` is the page,
-  `src/advisor.hpp` the engine side (whole game as a list of events, so undo is dropping the last). Takes the newest net of `data/solo_full`. Positions flagged by the user, with notes:
+  `src/solo/advisor.hpp` the engine side (whole game as a list of events, so undo is dropping the last). Takes the newest net of `data/solo_full`. Positions flagged by the user, with notes:
   `web/flags.jsonl`: **read it**. Tested in Node with a stub page, never seen in a browser. Clicking a plan plays tiles on the engine's top-ranked space; the user can move them.
   `make build/advise` after engine changes, then restart the page.
 - **Choice of target** (user, 2026-12-26): Imported Hydrogen, Large Convoy, Local Heat Trapping, Imported Nitrogen, Ammonia Asteroid, Eos Chasma, CEO's Favorite Project and the
@@ -272,7 +272,7 @@ What the neutral tiles say about the deck is ignored.
   (70.65%). Tile placement is still fixed.
 - `solo check` exits 1 on larger samples (710 of 11.3 million end points, seeds 900050000+): those looked at are splits between metal and a few M€; none involve the new choices, and the old rules give the same misses.
 - **Codex's optimisation** (`SOLO_SEARCH_PERFORMANCE.md`, with the overnight command): self-play about 141 games/s against 95, half the memory, same wins on the 2000 fixed deals.
-- **GPU** (`build/solo_gpu --gpu 1 --threads 96`, `src/gpu_value.cpp`), before that optimisation: about 120 games/s with full search, start-up included; hidden 512 about 94, 1024 about 73 (GPU about half used).
+- **GPU** (`build/solo_gpu --gpu 1 --threads 96`, `src/inference/gpu_value.cpp`), before that optimisation: about 120 games/s with full search, start-up included; hidden 512 about 94, 1024 about 73 (GPU about half used).
 - **20 minutes of training with full search** (`data/solo_full`, w1 to w5): 58.6% before, then 63.5, 68.1, 68.6, 69.5, **70.7%** (+- 1.0, 2000 fixed deals, full search).
   Win loss on held-out games 0.31 against 0.26 on training games: still some memorising. Best net: `data/solo_full/w5.bin`.
 - Next, **ask the user first**: a longer run (command in `SOLO_SEARCH_PERFORMANCE.md`; uses `build/solo_gpu`, which has the free choices), wider net (512), tile placement choices, flagged positions.
@@ -303,7 +303,7 @@ Next:
 1. Make `best_schedule_slack` report the schedules with slack 0 or more (only -10 found by hand so far), and tighten it, e.g. energy one generation later, the real
    lowest-production rule. If it drops below 0, gen 14 is ruled out for Robinson.
 2. If not: forward search for a gen 14 win with those schedules fixed (table per schedule, as `Need::raises`).
-3. With a win: check it on every neutral setup (`layouts()` in `src/exact_search.hpp`), then simplify it to rules for playing by hand.
+3. With a win: check it on every neutral setup (`layouts()` in `src/search/exact_search.hpp`), then simplify it to rules for playing by hand.
 4. Without one: a gen 15 plan plus a few cards; that needs testing on many random deals.
 
 ## State
@@ -320,7 +320,7 @@ our saved games, `viewer/`. The live files are in `data/alpha` (ignored). Left o
 
 ## The training run
 Beam search and training in turn (Gumbeldore recipe; no MCTS, in spite of the names). `train/alpha.py` is the loop, `train/alpha_net.py` the net,
-`src/az.cpp` the search (modes `import`, `search`, `export`, `lines`), `src/gpu_net.cpp` the net on the GPU. Numbers and dates: end of `NOTES.md`.
+`src/selfplay/az.cpp` the search (modes `import`, `search`, `export`, `lines`), `src/inference/gpu_net.cpp` the net on the GPU. Numbers and dates: end of `NOTES.md`.
 - Each round: 960 beams of width 300 with varied openings, aims, weights and bonus cards; the best 150 games per corporation train the policy (each also in
   another legal order). Finishing time (48 classes) and VP learn from positions sampled in the beams, labelled by a width 20 beam from there.
 - Ranking: old heuristic + 3 x log-probability - `mu` x predicted finishing time (mean of the best quarter). `mu` 100 is best so far.
@@ -331,7 +331,7 @@ Mean gen at width 4000, nothing forced, `mu` 100 (old net 7.92, with its best op
 round 20 **5.08**, round 25 **4.92**: still falling.
 Differences of about 0.2 may be noise.
 
-In `src/az.cpp` since the run started, **not in its binary** (`build/alpha_gpu_run`): UNMI's TR raise is always made last and passes at once, saved
+In `src/selfplay/az.cpp` since the run started, **not in its binary** (`build/alpha_gpu_run`): UNMI's TR raise is always made last and passes at once, saved
 games are reordered the same way for training (`raise_last`), and ties on VP go to M€ left. The raise rule can lose a rounding case: `pay()` overpays with metal
 only when money is short, so 2 of 150 UNMI pool games cannot be reordered; the export leaves them out ("did not replay 2").
 Also new (user's choice): **no card is banned for the neutral setup**. Any four unused cards that give the same tiles will do (`spare_for_setup`, `setup_cards`), so
@@ -345,9 +345,9 @@ Later (user agreed it can wait): vary the setup layout between training searches
 1. When the run ends: is the mean still falling or flat, and do the pool's games still differ (openings, cards)? Audit the best games
    (`build/alpha lines --games-in FILE --out DIR`, then `build/trace X | python3 tools/check_line.py`), copy them to `lines/alpha_*.txt`, `make viewer`, update the
    artifact (slug `6c7bed62-187c-4c07-9ae1-8d7edc256da7`, only `data.js` changes). The artifact has the games of the table below.
-2. If still improving: more rounds (`--iterations 60`). If flat: wider net (GPU time is mostly transfer, so it should cost little; `kHidden` in `src/az.cpp`,
+2. If still improving: more rounds (`--iterations 60`). If flat: wider net (GPU time is mostly transfer, so it should cost little; `kHidden` in `src/selfplay/az.cpp`,
    `HIDDEN` in `train/alpha_net.py`), more variety in the beam, or a full-width run when the user is away.
-3. **Do before the next run:** the time classes start at gen 4, and gen 3 games now exist, so they count the same as the best gen 4. Extend `kFirstTime` in `src/az.cpp`
+3. **Do before the next run:** the time classes start at gen 4, and gen 3 games now exist, so they count the same as the best gen 4. Extend `kFirstTime` in `src/selfplay/az.cpp`
    and `TIMES` in `train/alpha_net.py`; the time head and the old value tables (`vN.bin`) must be shifted or dropped with it.
 4. Long-term cards are still undervalued at times: Anti-Gravity Technology forced as first play of gen 2 gave Interplanetary gen 4 in 2 of 6 tries, 0 of 6
    without (small sample). Worth trying as an extra opening in `make_jobs`.
@@ -374,7 +374,7 @@ New records from it, audited: Ecoline, Mining Guild, PhoboLog gen 5; Tharsis, Th
    filter in `legal_moves`, GPU request limits, `--gpu` refused outside `search`. Games are byte-identical to before (111 CPU jobs, 2 GPU jobs up to width 4000).
    Not done: sharded hash tables, parallel work within a beam, `Terms` once per parent, async GPU requests.
 2. After any run: audit, `make viewer`, update the artifact (both files). Say "updated", not "published": it is private.
-3. Tile placement search that records the chosen space: `spot_value` (`src/game.cpp`) gives 0 for steel and titanium
+3. Tile placement search that records the chosen space: `spot_value` (`src/game/game.cpp`) gives 0 for steel and titanium
    bonuses. Changing the ranking alone breaks replay of saved lines.
 4. VP (Jovian tags, resources on cards), reshuffles, more orderings that use leftover metal.
 
@@ -445,7 +445,7 @@ Solo deadline is gen 14: only Ecoline is still open.
 1. `run-exp ecoline14 ./scripts/run_ecoline14.sh`, **only when the user leaves**: one gen 14 search for each of the 220 final ocean layouts. Not started.
    At most 9-10 hours expected, up to 6.5 GB, 16 threads: not beside a training run. Memory at width 100,000 is untested. See `NOTES.md` for what to check.
 2. If every layout runs dry: cities (`-DCITIES=3`, a larger table), more than 1 power plant (`E`), other neutral setups. Only then is gen 14 ruled out.
-3. Helion: in the `Need` constructor of `src/need.hpp` raise `kPower` 9 to 14 and `kHeats` 32 to 64 (2.5 GB instead of 0.9 for gen 14).
+3. Helion: in the `Need` constructor of `src/search/need.hpp` raise `kPower` 9 to 14 and `kHeats` 32 to 64 (2.5 GB instead of 0.9 for gen 14).
 
 - **Helion**: past 31 heat the table paid for a temperature step and 8 M€ as well, and power plants past the cap paid all their heat at once.
   Slack at gen 14 with (plants, heat tracked): (9, 31) 20, (14, 31) 15, (9, 47) 9, (14, 63) **-4**. Checks at (14, 63): known gen 15 game never negative,
@@ -454,16 +454,16 @@ Solo deadline is gen 14: only Ecoline is still open.
   Ecoline's slack 14 to 10; no other bound that was run again changed. All saved games, 440,231 random positions and 70,716 endgames clean. Not covered by the Lean proofs (`limits_valid` is about separate limits).
 - **Plant/money curve** (user's idea): the same per number of plants collected, with that number in the state. 10 to 7 (exact value between 7 and 13). The curve agrees with a second method on all 11,520 entries.
   Not letting oceans pay for older greeneries: only about 1 more, not worth it.
-- **`src/layout_search.cpp`**: fixes the final nine oceans, uses the curve for that layout, and credits a position only with what the free spaces can still pay (`owed`).
+- **`src/search/layout_search.cpp`**: fixes the final nine oceans, uses the curve for that layout, and credits a position only with what the free spaces can still pay (`owed`).
   Every cut is safe within its limits: no cities, at most 1 power plant, usual neutral setup. "RAN DRY (nothing cut)" is an answer; `FEW` above 0 is for finding wins only.
   Modes `find` (depth first), `beam` (by generation; `RANKS`: 0 slack, 1 time-aware as in `az.cpp`, 2 both, 3 as in `main.cpp`), `replay`, `check`.
 - Results: gen 15 control found at width 400 by all four rankings in seconds (`lines/cardless/deadline/1_gen15_nocity_*.txt`). Gen 14: nothing on the 28 layouts with
   slack 4 to 7 (best one at width 4000, the others 1000, choices cut). Three low-slack layouts tried ran dry in seconds. 139 of 220 layouts have negative slack in a cut-down table; the script checks all again.
 - Memory: a Helion or UNMI table for gen 14 takes about 0.9 GB. Put `ulimit -v` around searches and tests: one test used 8 GB and was killed.
 
-- `src/need.hpp`: backward DP, least money needed per position (flat arrays). Slack = money - need; negative
+- `src/search/need.hpp`: backward DP, least money needed per position (flat arrays). Slack = money - need; negative
   slack is a proof of failure. Caps on power plants and cities matter a lot: too low is valid but weak.
-- `src/exact_search.hpp`, `build/exact corp T width threads alpha seconds layouts out spaces early`: forward search with
+- `src/search/exact_search.hpp`, `build/exact corp T width threads alpha seconds layouts out spaces early`: forward search with
   slack and dominance pruning. `layouts 2` covers every neutral setup. `spaces` above 0 is quick mode, for finding wins only
   (few spaces per tile, 20,000 positions per expansion). The first line printed is the start slack, so width 1 gives a bound.
 - Helion: the DP tracks up to 31 heat, since heat is money. UNMI: it counts skipped TR actions (up to 3) and ignores that TR must rise

@@ -21,7 +21,7 @@ SCALARS, CARDS = 64, 208
 
 
 def columns():
-    names = re.findall(r'c\.name = "([^"]+)"', (Path(__file__).parent.parent / 'src/cards_data.cpp').read_text())
+    names = re.findall(r'c\.name = "([^"]+)"', (Path(__file__).parent.parent / 'src/game/cards_data.cpp').read_text())
     assert len(names) == CARDS
     return [SCALARS + CARDS + names.index(n) for n in ('Indentured Workers', 'Dust Seals')]
 

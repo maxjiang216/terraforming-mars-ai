@@ -18,7 +18,7 @@ FEATURES, MOVES, HIDDEN, TIMES = 64 + 3 * 208, 2 + 9 + 4 * 208, 256, 48
 
 
 class Table:
-    """Samples as columns on the GPU; see `Table` in src/az.cpp."""
+    """Samples as columns on the GPU; see `Table` in src/selfplay/az.cpp."""
 
     def __init__(self, path, device):
         with open(path, 'rb') as f:

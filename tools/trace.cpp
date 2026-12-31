@@ -8,7 +8,7 @@
 #include <sstream>
 #include <string>
 
-#include "../src/cardgame.hpp"
+#include "../src/game/cardgame.hpp"
 using namespace mars;
 
 static void print_tiles(const char* name, Mask m) {

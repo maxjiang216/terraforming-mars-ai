@@ -26,8 +26,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include "cardgame.hpp"
-#include "gpu_net.hpp"
+#include "../game/cardgame.hpp"
+#include "../inference/gpu_net.hpp"
 
 using namespace mars;
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Training with locks (src/lock.hpp, user's idea, 2026-12-27): once a plan wins whatever cards come up, play never gives
+"""Training with locks (src/solo/lock.hpp, user's idea, 2026-12-27): once a plan wins whatever cards come up, play never gives
 that up, so every such position is learned as a win.
 
 From the last net of data/solo_night, rounds in turn for data/solo_lock_usual (1 + 1 per point) and data/solo_lock_light (a win 83.8 + 0.1 per

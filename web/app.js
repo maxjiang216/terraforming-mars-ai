@@ -1,5 +1,5 @@
 'use strict';
-// The game is a list of events (see src/advisor.hpp); every change asks the engine again with the
+// The game is a list of events (see src/solo/advisor.hpp); every change asks the engine again with the
 // whole list, so undo is simply dropping the last step.
 const $ = id => document.getElementById(id);
 const PARTS = ['money', 'steel', 'titanium', 'plants', 'energy', 'heat'];

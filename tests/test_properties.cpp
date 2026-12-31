@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <random>
 
-#include "../src/game.hpp"
+#include "../src/game/game.hpp"
 
 using namespace mars;
 

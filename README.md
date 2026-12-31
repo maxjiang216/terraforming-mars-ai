@@ -38,7 +38,12 @@ commands, checkpoint details, and CUDA build requirements, see the
 
 | Path | Contents |
 | --- | --- |
-| [src/](src/) and [tests/](tests/) | C++ engines and regression tests |
+| [src/game/](src/game/) | Board, rules, cards, and deals |
+| [src/search/](src/search/) | Cardless solvers, bounds, and exact search |
+| [src/solo/](src/solo/) | Solo search, evaluation, and adviser |
+| [src/selfplay/](src/selfplay/) | Card-aware self-play executable |
+| [src/inference/](src/inference/) | LibTorch GPU inference |
+| [tests/](tests/) | C++ and Python regression tests |
 | [cards/](cards/) | Card list used to generate the engine data |
 | [train/](train/) and [data/](data/) | Self-play, model training, and tracked checkpoints |
 | [web/](web/) and [viewer/](viewer/) | Local adviser and recorded-game viewer |

@@ -2,7 +2,7 @@
 """Local page that advises during a solo game: python3 web/server.py [--net FILE] [--port 8765]
 
 Serves web/index.html and web/app.js on this machine only, and passes each question to
-`build/advise advise` (src/advisor.hpp). Advice you flag on the page goes to web/flags.jsonl.
+`build/advise advise` (src/solo/advisor.hpp). Advice you flag on the page goes to web/flags.jsonl.
 """
 import argparse
 import json

@@ -15,7 +15,7 @@ from torch.nn import functional as F
 
 CARDS, SCALAR = 208, 128
 FEATURES, OUTPUTS = SCALAR + 5 * CARDS, 4  # the old inputs; --features for others (SCALAR + 3 * CARDS + 366 now)
-SCALE = (1, 10, 50, 100)  # as kScale in src/solo.cpp
+SCALE = (1, 10, 50, 100)  # as kScale in src/solo/solo.cpp
 
 
 class Table:

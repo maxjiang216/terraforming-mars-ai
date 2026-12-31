@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-#include "../src/cardgame.hpp"
+#include "../src/game/cardgame.hpp"
 using namespace mars;
 
 constexpr size_t kFront = 6;

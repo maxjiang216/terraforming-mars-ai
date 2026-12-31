@@ -48,7 +48,7 @@ def main():
     ap.add_argument('--spots', type=int, default=0, help='other spaces to try for each tile, up to 3')
     ap.add_argument('--spread', type=float, default=0, help='share of self-play games that try the best spaces of each kind of bonus for each tile')
     ap.add_argument('--explore', type=float, default=0, help='in those games: chance that a tile goes to a random legal space')
-    ap.add_argument('--lock', type=int, default=0, help='width of the search for a certain win, which is then never given up (src/lock.hpp)')
+    ap.add_argument('--lock', type=int, default=0, help='width of the search for a certain win, which is then never given up (src/solo/lock.hpp)')
     ap.add_argument('--rescue', type=int, default=0, help='self-play: lost games in which a search of this width finds a lock are played again from there, and both endings learned')
     args = ap.parse_args()
     if args.binary is None:
@@ -71,7 +71,7 @@ def main():
         search += ['--spots', args.spots]
     if args.lock:
         search += ['--lock', args.lock]
-    features = 1118  # kFeatures in src/solo.cpp; a folder begun with older inputs keeps them
+    features = 1118  # kFeatures in src/solo/solo.cpp; a folder begun with older inputs keeps them
     if (folder / 'w0.bin').exists():
         features = struct.unpack('<4i', (folder / 'w0.bin').open('rb').read(16))[1]
     worth = 70 if args.score else 1  # of a win, on the scale of the search

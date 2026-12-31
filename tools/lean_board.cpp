@@ -2,7 +2,7 @@
 // Land spaces and ocean areas are numbered separately, in reading order.
 #include <cstdio>
 
-#include "../src/need.hpp"
+#include "../src/search/need.hpp"
 using namespace mars;
 
 int main() {
@@ -34,7 +34,7 @@ int main() {
     rows("seaLand", land);
     std::printf("/-- Row a: which ocean areas touch ocean area a. -/\n");
     rows("seaSea", sea);
-    std::printf("/-! Most that the first n tiles can pay, as used by src/need.hpp. -/\n");
+    std::printf("/-! Most that the first n tiles can pay, as used by src/search/need.hpp. -/\n");
     list("landMoneyMax", [&](size_t k) { return t.land_money[k]; }, land.size() + 1);
     list("landPlantsMax", [&](size_t k) { return t.land_plants[k]; }, land.size() + 1);
     list("seaMoneyMax", [&](size_t k) { return t.ocean_money[k]; }, kMaxOceans + 1);

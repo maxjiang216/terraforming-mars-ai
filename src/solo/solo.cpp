@@ -1,14 +1,14 @@
-// Plays the real solo game (src/deal.hpp): the highest chance of terraforming Mars by the end of
+// Plays the real solo game (src/game/deal.hpp): the highest chance of terraforming Mars by the end of
 // generation 14, and once that is done, the most points.
 //
 //   solo selfplay --games N --out FILE [--weights W] [--missing M] [--noise X] [--random E] [--keep K]
 //   solo beams --games N --limit L                     what beams miss against the full search
 //   solo eval --games N [--weights W] [--width B]      results on fixed deals, seeds from --seed
 //   solo show --seed S --weights W [--width B]         prints one game
-//   solo advise --weights W                            answers for web/server.py; see src/advisor.hpp
+//   solo advise --weights W                            answers for web/server.py; see src/solo/advisor.hpp
 //   solo check --games N --weights W                   the full search against brute force
-//   solo locks --seeds FILE --weights W --limit B      from when on a win was certain; see src/lock.hpp
-//   solo hindsight --games N --weights W --out FILE [--limit KICKS]  points lost by where tiles went; see src/hindsight.hpp
+//   solo locks --seeds FILE --weights W --limit B      from when on a win was certain; see src/solo/lock.hpp
+//   solo hindsight --games N --weights W --out FILE [--limit KICKS]  points lost by where tiles went; see src/solo/hindsight.hpp
 //   solo count --games N --weights W [--limit L]       how many positions a full search has
 //
 // The net predicts the win, the steps missing at the end, points and M€ left, for positions in
@@ -45,8 +45,8 @@
 #include <unordered_set>
 #include <vector>
 
-#include "deal.hpp"
-#include "gpu_value.hpp"
+#include "../game/deal.hpp"
+#include "../inference/gpu_value.hpp"
 
 using namespace mars;
 
@@ -267,7 +267,7 @@ struct Options {
     int convert = 7;  // never end a generation with heat (1) or plants (2) that could be converted, or a free action (4); see must_convert()
     double proof = 3;  // where waiting with a conversion is left open: the points it must seem to gain to be chosen
     bool hold = true;  // cards are sold only for money that is used before the next cards are seen
-    int lock = 0;  // width of the search for a certain win (src/lock.hpp), which is then never given up; 0: off
+    int lock = 0;  // width of the search for a certain win (src/solo/lock.hpp), which is then never given up; 0: off
     int rescue = 0;  // self-play: width of the search for a lock in lost games, played on from there as a win; see selfplay()
     int lock_tries = 8;  // plans, and sets of cards, looked at for one that keeps or gives such a win
     int spots = 0;  // other spaces tried for each tile, at most 3; 0: the engine's fixed rule
@@ -275,7 +275,7 @@ struct Options {
     int bundle = 0;  // cards are sold together with the move that needs their money, not one by one: 1 in the beam, 2 in the full search, 3 both
     int blank = 0;  // a card still to come is worth at least the 1 M€ it sells for: 1 before the last generation (floors()), 2 in it (drawn_blank()), 3 both
     double explore = 0;  // self-play: chance that a tile goes to a random legal space, in the games of --spread, so that every space is learned in the end
-    int loan = 0;  // hindsight: see src/hindsight.hpp
+    int loan = 0;  // hindsight: see src/solo/hindsight.hpp
     double spread = 0;  // self-play: share of games that try the best spaces by kind of bonus (spots 4) for each tile, so that the net learns what they are worth
     std::string weights, out, seeds;
 };
@@ -1811,7 +1811,7 @@ int show(const Net* net, const Options& o) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 2) return std::fprintf(stderr, "see the top of src/solo.cpp\n"), 2;
+    if (argc < 2) return std::fprintf(stderr, "see the top of src/solo/solo.cpp\n"), 2;
     Options o;
     bool gpu = false;
     for (int i = 2; i + 1 < argc; i += 2) {

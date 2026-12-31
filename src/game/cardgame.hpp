@@ -90,7 +90,7 @@ struct Game {
     std::array<uint8_t, 2> mined{};  // resource + 1 raised by Mining Rights, Mining Area
     bool research = true, over = false;
     bool indentured = false, special_design = false;
-    // Real cards (src/deal.hpp): the setup cards are known, so none need be kept back, and points count.
+    // Real cards (src/game/deal.hpp): the setup cards are known, so none need be kept back, and points count.
     bool dealt = false;
 
     bool won() const { return over && s.terraformed(); }
