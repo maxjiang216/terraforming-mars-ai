@@ -18,7 +18,7 @@ build/test_properties: tests/test_properties.cpp src/game.cpp src/board.cpp src/
 CARD_SRC := src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
 CARD_DEPS := $(CARD_SRC) src/cardgame.hpp src/game.hpp src/board.hpp
 
-src/cards_data.cpp: tools/gen_cards.py cards.html
+src/cards_data.cpp: tools/gen_cards.py cards/cards.html
 	python3 tools/gen_cards.py
 
 build/test_cards: tests/test_cards.cpp $(CARD_DEPS) | build
@@ -94,7 +94,7 @@ lean/Board.lean: tools/lean_board.cpp src/need.hpp src/board.cpp | build
 	$(CXX) $(CXXFLAGS) -march=native -pthread -o build/lean_board tools/lean_board.cpp src/game.cpp src/board.cpp
 	./build/lean_board > $@
 
-# Checks the proofs; see HANDOFF.md. Only files that changed are checked again.
+# Checks the proofs; see docs/HANDOFF.md. Only files that changed are checked again.
 lean: build/lean/Tharsis.olean
 build/lean/Tharsis.olean: build/lean/Mars.olean build/lean/Board.olean
 build/lean/%.olean: lean/%.lean
@@ -125,7 +125,7 @@ advise: build/advise
 	python3 web/server.py
 .PHONY: advise
 
-# Two players (src/duel.*); see DUEL.md.
+# Two players (src/duel.*); see docs/DUEL.md.
 DUEL_SRC := src/duel.cpp $(CARD_SRC)
 DUEL_DEPS := src/duel.hpp src/card_sets.hpp $(DUEL_SRC) $(CARD_DEPS)
 build/test_duel: tests/test_duel.cpp $(DUEL_DEPS) | build

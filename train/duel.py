@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-play and training in turn (DUEL.md). Restarting resumes.
+"""Self-play and training in turn (docs/DUEL.md). Restarting resumes.
 
 duel.py --dir data/duel_x [--rounds 20] [--games 20000] [--minutes 480]
 With --table 2 to 5 players in turn, from a net made by train/widen.py (--start w0.bin model.pt), tested for each number.
@@ -27,7 +27,7 @@ def main():
     ap.add_argument('--first', type=int, help='games of round 0 (default: as --games)')
     ap.add_argument('--minutes', type=float, default=1e9, help='start no round that would end later than this')
     ap.add_argument('--window', type=int, default=4, help='rounds of games to train on')
-    ap.add_argument('--passes', type=float, default=0.6, help='over the window, a round; more memorises the results of games (DUEL.md)')
+    ap.add_argument('--passes', type=float, default=0.6, help='over the window, a round; more memorises the results of games (docs/DUEL.md)')
     ap.add_argument('--hidden', type=int, default=512)
     ap.add_argument('--keep', type=float, default=0.2, help='share of positions saved')
     ap.add_argument('--decay', type=float, default=0.95, help='lambda from round 3 on; 1: the final result alone')

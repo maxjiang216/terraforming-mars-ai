@@ -25,7 +25,7 @@ def main():
     write = lambda name, value: json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').join((f'const {name} = ', ';\n'))
     (ROOT / 'viewer/duel_games.js').write_text(write('DATA', data))
     texts, corps = {}, {}
-    for line in (ROOT / 'cards.md').read_text().splitlines():
+    for line in (ROOT / 'cards/cards.md').read_text().splitlines():
         cells = [c.strip() for c in re.split(r'(?<!\\)\|', line)]
         if len(cells) > 8 and cells[4] in ('EVENT', 'AUTOMATED', 'ACTIVE') and cells[3].isdigit():
             texts[cells[2]] = dict(cost=int(cells[3]), type=cells[4].lower(), tags=cells[5].lower(), text=cells[8])

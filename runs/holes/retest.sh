@@ -1,6 +1,6 @@
 #!/bin/sh
 # Retest in 4 parts, low memory; a restart skips finished parts. Game index = line within the part.
-cd /home/max/projects/terrforming-mars-ai/runs/holes || exit 1
+cd /home/max/projects/terraforming-mars-ai/runs/holes || exit 1
 [ -f part.00 ] || split -d -l 396 retest.jobs part.
 for i in 00 01 02 03; do
   [ -s part.$i.done ] && continue

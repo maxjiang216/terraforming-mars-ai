@@ -46,7 +46,7 @@ def pack(path):
 
 def cards():
     found = {}
-    for line in (ROOT / "cards.md").read_text().splitlines():
+    for line in (ROOT / "cards/cards.md").read_text().splitlines():
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)]
         if len(cells) > 8 and cells[4] in ("EVENT", "AUTOMATED", "ACTIVE") and cells[3].isdigit():
             found[cells[2]] = dict(cost=int(cells[3]), type=cells[4].lower(), tags=cells[5].lower(), text=cells[8])

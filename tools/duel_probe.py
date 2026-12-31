@@ -2,7 +2,7 @@
 """Does a net see how two things go together? duel_probe.py POSITIONS NET.. (positions: one list of events a line, src/duel_advisor.hpp)
 
 Each probe changes one thing with and without the other thing that matters, and gives the average difference of the
-score (100 x chance to win + margin), from the flags of the phone game of 2026-12-28 (DUEL.md). `right` is what it should be.
+score (100 x chance to win + margin), from the flags of the phone game of 2026-12-28 (docs/DUEL.md). `right` is what it should be.
 """
 import json
 import subprocess

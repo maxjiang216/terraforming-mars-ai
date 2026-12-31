@@ -795,7 +795,7 @@ def neutral_layout(costs):
 
 def check_setup(head, played):
     """The four cards set aside have the costs that place the tiles, and are not played."""
-    text = (Path(__file__).parent.parent / "cards.md").read_text()
+    text = (Path(__file__).parent.parent / "cards/cards.md").read_text()
     cost = {name: int(c) for name, c in re.findall(
         r"^\|[^|]*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(?:EVENT|AUTOMATED|ACTIVE)\s*\|", text, re.M)}
     setup = head["setup"]
@@ -919,7 +919,7 @@ def main():
     records = [json.loads(l) for l in sys.stdin]
     a, failed = audit(records, print)
     # Real cards for the setup and the filler slots, none used twice.
-    data = (Path(__file__).parent.parent / "cards.md").read_text()
+    data = (Path(__file__).parent.parent / "cards/cards.md").read_text()
     rows = re.findall(r"^\|[^|]*\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*(?:EVENT|AUTOMATED|ACTIVE)\s*\|", data, re.M)
     if a:
         setup = records[0].get("setup", [])  # checked in audit()

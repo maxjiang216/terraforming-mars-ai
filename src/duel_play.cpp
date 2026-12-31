@@ -1,5 +1,5 @@
 // Two-player self-play with a value net: brute force over every turn of one or two actions,
-// dominated turns dropped, the net scores what is left. See DUEL.md.
+// dominated turns dropped, the net scores what is left. See docs/DUEL.md.
 //
 //   duel selfplay --out FILE [--weights W] [--pool W1,W2,..] [--games N] [--seed S] ...
 //   duel match --a W --b W [--pairs N] ...     (W = "none": the hand-made score)

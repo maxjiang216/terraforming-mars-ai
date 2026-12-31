@@ -312,7 +312,7 @@ The user runs the real solo mode on the night of 2026-12-26; the full-width run 
 Next training run: do the steps under "Before the next run" and the time classes ("Next", 3), add the five new records to the pool and the opening
 Earth Catapult gen 1, Quantum Extractor gen 2, Anti-Gravity gen 3 to `make_jobs` (needs `--loose 1`: the strict mode only allows a card as the next move).
 
-Another chat works on the cardless solver at the same time (`need.hpp`, `exact*`, `layout_search.cpp`, `run_ecoline14.sh`, `lean/`, their tests) and shares
+Another chat works on the cardless solver at the same time (`need.hpp`, `exact*`, `layout_search.cpp`, `scripts/run_ecoline14.sh`, `lean/`, their tests) and shares
 this folder and branch (`main`); do not edit or commit its files, or stop its jobs (`curve*`, `exact`). Its jobs can take most of the CPU and memory: each
 step of our loop waits for 4.5 to 6 GB free. No remote: commits exist only on this machine.
 In git since this handoff: the pool and seed after round 30 (`data/alpha_pool.txt`, `alpha_seed.txt`), the net of round 30 converted for the freed setup cards (`data/alpha_net30.bin`) and of round 15 (`data/alpha_net.bin`), `data/w40.bin`, `cards.html`,
@@ -492,7 +492,7 @@ Solo deadline is gen 14: only Ecoline is still open.
 - Viewer: `make viewer`, `viewer/index.html` and `viewer/data.js`; private artifact https://claude.ai/artifact/EPyQaZZei8K4PEihdT8AMc.
   Three columns on one screen (map, state, move list), icons, only played cards listed. The user dislikes scrolling and things
   that jump or disappear. Tested only in a Node stub, never seen in a browser (none may be installed for this).
-- `src/`: `board`, `game` (cardless rules), `cardgame` (cards), `cards_data.cpp` (generated from `cards.html`),
+- `src/`: `board`, `game` (cardless rules), `cardgame` (cards), `cards_data.cpp` (generated from `cards/cards.html`),
   `az.cpp` (selfplay, imitate, beam), `bound.cpp`, `main.cpp`. `NOTES.md`: run log. 
 
 ## Known gaps
