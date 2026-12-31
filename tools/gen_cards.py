@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates src/cards_data.cpp from the card list embedded in cards.html.
+"""Generates src/cards_data.cpp from the card list embedded in cards/cards.html.
 
 A card is included only if everything about it that matters for terraforming is
 expressed here: by its structured data, or by a hand-written entry below. Cards
@@ -10,7 +10,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-page = (ROOT / 'cards.html').read_text()
+page = (ROOT / 'cards/cards.html').read_text()
 CARDS = [c for c in json.loads(re.search(r'const CARDS = (\[.*?\]);\n', page, re.S).group(1))
          if c['type'] != 'CORPORATION']
 

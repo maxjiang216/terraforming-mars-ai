@@ -18,7 +18,7 @@ build/test_properties: tests/test_properties.cpp src/game.cpp src/board.cpp src/
 CARD_SRC := src/cardgame.cpp src/cards_data.cpp src/game.cpp src/board.cpp
 CARD_DEPS := $(CARD_SRC) src/cardgame.hpp src/game.hpp src/board.hpp
 
-src/cards_data.cpp: tools/gen_cards.py cards.html
+src/cards_data.cpp: tools/gen_cards.py cards/cards.html
 	python3 tools/gen_cards.py
 
 build/test_cards: tests/test_cards.cpp $(CARD_DEPS) | build

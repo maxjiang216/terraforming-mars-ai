@@ -53,7 +53,7 @@ class Engine:
 
 def card_info(engine):
     info = json.loads(engine.ask('cards'))
-    known = {c['name']: c for c in json.loads(re.search(r'const CARDS = (\[.*?\]);\n', (ROOT / 'cards.html').read_text(), re.S).group(1))}
+    known = {c['name']: c for c in json.loads(re.search(r'const CARDS = (\[.*?\]);\n', (ROOT / 'cards/cards.html').read_text(), re.S).group(1))}
     pick = lambda name: {'name': name, **{k: known[name][k] for k in ('cost', 'type', 'tags', 'text')}}
     return json.dumps({'cards': [pick(n) for n in info['cards']], 'corps': [pick(n) for n in info['corps']],
                        'board': info['board'], 'net': f'{engine.net.parent.name}/{engine.net.name}'})

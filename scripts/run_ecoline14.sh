@@ -5,7 +5,7 @@
 # Limits of the search: no cities, at most 1 power plant, usual neutral setup.
 # Settings: THREADS, W1, W2 (widths), S1, S2 (seconds per ranking), MEM (KB), ONLY (layouts), OUT.
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 OUT=${OUT:-runs/ecoline14}; export THREADS=${THREADS:-16} MALLOC_ARENA_MAX=4 OMP_WAIT_POLICY=passive
 mkdir -p "$OUT"
 g++ -std=c++20 -O3 -march=native -fopenmp -pthread -Isrc -o "$OUT/search" src/layout_search.cpp src/game.cpp src/board.cpp || exit 1
