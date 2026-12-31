@@ -28,7 +28,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include "game.hpp"
+#include "../game/game.hpp"
 
 using mars::Corp;
 

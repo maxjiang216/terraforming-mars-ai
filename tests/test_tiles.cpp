@@ -7,7 +7,7 @@
 #include <random>
 #include <string>
 
-#include "../src/cardgame.hpp"
+#include "../src/game/cardgame.hpp"
 using namespace mars;
 
 static Mask around(int i) { return board()[i].neighbours; }

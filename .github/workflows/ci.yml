@@ -21,6 +21,6 @@ jobs:
       - name: Check generated card data
         run: |
           python3 tools/gen_cards.py
-          git diff --exit-code -- src/cards_data.cpp
+          git diff --exit-code -- src/game/cards_data.cpp
       - name: Check adviser JavaScript
         run: node --check web/app.js

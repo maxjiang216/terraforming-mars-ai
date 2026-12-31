@@ -25,7 +25,7 @@
 #include <thread>
 #include <vector>
 
-#include "game.hpp"
+#include "../game/game.hpp"
 
 namespace mars {
 

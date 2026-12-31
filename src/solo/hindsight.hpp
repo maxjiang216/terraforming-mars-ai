@@ -1,4 +1,4 @@
-// Part of src/solo.cpp (included inside its namespace, after Player).
+// Part of src/solo/solo.cpp (included inside its namespace, after Player).
 // How many points better placed tiles would have given in finished games, everything else equal (user's idea): the same cards,
 // moves and order, only other spaces, chosen knowing the whole game. No player can reach that; it is an upper limit for
 // "where", as far as the search below finds it, and says nothing about "when".

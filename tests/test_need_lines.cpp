@@ -5,7 +5,7 @@
 #include <fstream>
 #include <sstream>
 
-#include "../src/exact_search.hpp"
+#include "../src/search/exact_search.hpp"
 using namespace mars;
 
 int main(int argc, char** argv) {

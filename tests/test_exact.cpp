@@ -4,7 +4,7 @@
 #include <random>
 #include <unordered_set>
 
-#include "../src/exact_search.hpp"
+#include "../src/search/exact_search.hpp"
 
 int main(int argc, char** argv) {
     Corp corp = Corp(std::atoi(argv[1]));

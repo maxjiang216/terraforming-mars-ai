@@ -7,7 +7,7 @@
 #include <unordered_set>
 #include <vector>
 
-#include "game.hpp"
+#include "../game/game.hpp"
 
 namespace {
 

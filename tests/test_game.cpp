@@ -2,7 +2,7 @@
 #include <cstdio>
 #include <cstdlib>
 
-#include "../src/game.hpp"
+#include "../src/game/game.hpp"
 
 #define CHECK(x)                                                \
     do {                                                        \

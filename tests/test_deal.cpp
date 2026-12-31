@@ -4,7 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 
-#include "../src/deal.hpp"
+#include "../src/game/deal.hpp"
 
 using namespace mars;
 

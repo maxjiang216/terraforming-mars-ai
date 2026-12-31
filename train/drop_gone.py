@@ -16,7 +16,7 @@ import solo_net
 from solo_net import CARDS, SCALAR
 
 FIRST, LAST = SCALAR + 3 * CARDS, SCALAR + 4 * CARDS  # inputs of the gone cards
-COUNT = 123                                            # their number / 30, as in features() of src/solo.cpp
+COUNT = 123                                            # their number / 30, as in features() of src/solo/solo.cpp
 
 
 def convert(old, new):

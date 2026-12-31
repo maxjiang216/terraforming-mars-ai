@@ -1,4 +1,4 @@
-// Part of src/solo.cpp (included inside its namespace, after Player).
+// Part of src/solo/solo.cpp (included inside its namespace, after Player).
 // Advice for a game played elsewhere. Each line on stdin holds the whole game so far as events
 // separated by ';', and is answered by one line of JSON. Events:
 //   setup CORP CORP CITY CITY GREENERY GREENERY CARD...   (spaces of the neutral tiles; the first ten cards)
@@ -238,7 +238,7 @@ struct Advisor {
             if (twice) plans.erase(plans.begin() + i);
             else ++i;
         }
-        // Plans after which a win is certain come first (src/lock.hpp); if none is found but there is one from
+        // Plans after which a win is certain come first (src/solo/lock.hpp); if none is found but there is one from
         // here, its own moves are added.
         auto certain = [](Player::Plan& plan) {
             Deal at = plan.end;

@@ -7,7 +7,7 @@
 #include <cstring>
 #include <random>
 
-#include "../src/cardgame.hpp"
+#include "../src/game/cardgame.hpp"
 
 using namespace mars;
 

@@ -22,7 +22,7 @@ GPU = os.environ.get('ALPHA_GPU') == '1'  # needs build/alpha_gpu as ALPHA_BIN
 def names():
     """Card names by position, from the generated card table."""
     import re
-    return re.findall(r'c\.name = "([^"]+)"', Path('src/cards_data.cpp').read_text())
+    return re.findall(r'c\.name = "([^"]+)"', Path('src/game/cards_data.cpp').read_text())
 
 
 def read_games(path):

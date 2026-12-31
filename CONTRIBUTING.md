@@ -13,7 +13,7 @@ Change the source card list in [cards/](cards/) or the rules in
 
 ```sh
 python3 tools/gen_cards.py
-git diff -- src/cards_data.cpp
+git diff -- src/game/cards_data.cpp
 ```
 
 For search and training changes, record the seed range, checkpoint, and search

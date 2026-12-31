@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <random>
 
-#include "../src/need.hpp"
+#include "../src/search/need.hpp"
 using namespace mars;
 
 int main(int argc, char** argv) {

@@ -5,7 +5,7 @@
 #include <cstdlib>
 #include <cstring>
 
-#include "../src/cardgame.hpp"
+#include "../src/game/cardgame.hpp"
 using namespace mars;
 
 static int g_failed = 0;
